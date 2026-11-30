@@ -3423,18 +3423,23 @@ Kind regards,</div>
 
   // UNSW 2026 Academic Calendar – key dates
   const UNSW_DATES_BASE = {
-    '2026-02-02':[{type:'ipt-open', label:'IPT Opens H2'}],
     '2026-03-06':[{type:'ipt-close', label:'IPT Deadline H2 (12pm Friday, week 7)'}],
-    '2026-03-30':[{type:'ipt-open', label:'IPT Opens H3'}],
     '2026-05-01':[{type:'ipt-close', label:'IPT Deadline H3 (12pm Friday, week 7)'}],
-    '2026-05-25':[{type:'ipt-open', label:'IPT Opens H4'}],
     '2026-06-26':[{type:'ipt-close', label:'IPT Deadline H4 (12pm Friday, week 7)'}],
-    '2026-07-20':[{type:'ipt-open', label:'IPT Opens H5'}],
     '2026-08-21':[{type:'ipt-close', label:'IPT Deadline H5 (12pm Friday, week 7)'}],
-    '2026-09-14':[{type:'ipt-open', label:'IPT Opens H6'}],
     '2026-10-16':[{type:'ipt-close', label:'IPT Deadline H6 (12pm Friday, week 7)'}],
-    '2026-11-09':[{type:'ipt-open', label:'IPT Opens H7'}],
-    '2026-12-11':[{type:'ipt-close', label:'IPT Deadline H7 (12pm Friday, week 7)'}],
+    // 2027 runs to a different rule: applications close midnight Wednesday.
+    '2026-12-16':[{type:'ipt-close', label:'IPT Deadline H1 27 (midnight Wednesday)'}],
+    '2027-02-01':[{type:'ipt-open', label:'IPT Opens H2 27'}],
+    '2027-03-10':[{type:'ipt-close', label:'IPT Deadline H2 27 (midnight Wednesday)'}],
+    '2027-03-29':[{type:'ipt-open', label:'IPT Opens H3 27'}],
+    '2027-05-05':[{type:'ipt-close', label:'IPT Deadline H3 27 (midnight Wednesday)'}],
+    '2027-05-24':[{type:'ipt-open', label:'IPT Opens H4 27'}],
+    '2027-06-30':[{type:'ipt-close', label:'IPT Deadline H4 27 (midnight Wednesday)'}],
+    '2027-07-19':[{type:'ipt-open', label:'IPT Opens H5 27'}],
+    '2027-08-25':[{type:'ipt-close', label:'IPT Deadline H5 27 (midnight Wednesday)'}],
+    '2027-09-13':[{type:'ipt-open', label:'IPT Opens H6 27'}],
+    '2027-10-20':[{type:'ipt-close', label:'IPT Deadline H6 27 (midnight Wednesday)'}],
     '2026-12-04':[{type:'aw-deadline', label:'AW Deadline H6'}],
     '2026-10-09':[{type:'aw-deadline', label:'AW Deadline H5'}],
     '2026-08-14':[{type:'aw-deadline', label:'AW Deadline H4'}],
@@ -3451,7 +3456,8 @@ Kind regards,</div>
     '2026-01-20':[{type:'late-enrol', label:'Late Enrol H1 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H1'}],
     '2026-01-21':[{type:'standing-report', label:'First Academic Standing Report H1'}],
 
-    '2026-02-02':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H1 (9am Monday, week 3)'}],
+    '2026-02-02':[{type:'ipt-open', label:'IPT Opens H2'},
+                 {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H1 (9am Monday, week 3)'}],
     '2026-02-10':[{type:'wadm-drop', label:'WADM Students Dropped H1'}],
     // SEM block applied to students — Monday of Week 5
     '2026-02-16':[{type:'sem-block', label:'SEM Block Applied H1'}],
@@ -3471,7 +3477,8 @@ Kind regards,</div>
     '2026-03-17':[{type:'late-enrol', label:'Late Enrol H2 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H2'}],
     '2026-03-18':[{type:'standing-report', label:'First Academic Standing Report H2'}],
 
-    '2026-03-30':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H2 (9am Monday, week 3)'}],
+    '2026-03-30':[{type:'ipt-open', label:'IPT Opens H3'},
+                 {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H2 (9am Monday, week 3)'}],
     '2026-04-07':[{type:'wadm-drop', label:'WADM Students Dropped H2'}],
     '2026-03-26':[{type:'census', label:'Census H2'}],
     // ── Hexa 3 ──
@@ -3484,7 +3491,8 @@ Kind regards,</div>
     '2026-05-12':[{type:'late-enrol', label:'Late Enrol H3 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H3'}],
     '2026-05-13':[{type:'standing-report', label:'First Academic Standing Report H3'}],
 
-    '2026-05-25':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H3 (9am Monday, week 3)'}],
+    '2026-05-25':[{type:'ipt-open', label:'IPT Opens H4'},
+                 {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H3 (9am Monday, week 3)'}],
     '2026-06-02':[{type:'wadm-drop', label:'WADM Students Dropped H3'}],
     '2026-05-21':[{type:'census', label:'Census H3'}],
     // ── Hexa 4 ──
@@ -3497,7 +3505,8 @@ Kind regards,</div>
     '2026-07-07':[{type:'late-enrol', label:'Late Enrol H4 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H4'}],
     '2026-07-08':[{type:'standing-report', label:'First Academic Standing Report H4'}],
 
-    '2026-07-20':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H4 (9am Monday, week 3)'}],
+    '2026-07-20':[{type:'ipt-open', label:'IPT Opens H5'},
+                 {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H4 (9am Monday, week 3)'}],
     '2026-07-28':[{type:'wadm-drop', label:'WADM Students Dropped H4'}],
     '2026-07-16':[{type:'census', label:'Census H4'}],
     // ── Hexa 5 ──
@@ -3510,7 +3519,8 @@ Kind regards,</div>
     '2026-09-01':[{type:'late-enrol', label:'Late Enrol H5 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H5'}],
     '2026-09-02':[{type:'standing-report', label:'First Academic Standing Report H5'}],
 
-    '2026-09-14':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H5 (9am Monday, week 3)'}],
+    '2026-09-14':[{type:'ipt-open', label:'IPT Opens H6'},
+                 {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H5 (9am Monday, week 3)'}],
     '2026-09-22':[{type:'wadm-drop', label:'WADM Students Dropped H5'}],
     '2026-09-10':[{type:'census', label:'Census H5'}],
     // ── Hexa 6 ──
@@ -3523,7 +3533,8 @@ Kind regards,</div>
     '2026-10-27':[{type:'late-enrol', label:'Late Enrol H6 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H6'}],
     '2026-10-28':[{type:'standing-report', label:'First Academic Standing Report H6'}],
 
-    '2026-11-09':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H6 (9am Monday, week 3)'}],
+    '2026-11-09':[{type:'ipt-open', label:'IPT Opens H1 27'},
+                 {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H6 (9am Monday, week 3)'}],
     '2026-11-05':[{type:'census', label:'Census H6'}],
     '2026-12-18':[{type:'results',label:'Results H6'}],
   };
@@ -3560,7 +3571,7 @@ Kind regards,</div>
   // on module payment and adds orientation and module enrolment.
   // SP2 to SP6 are from the 2027 SIM Academic Calendar.
   const SIM_DATES_BASE = {
-    '2026-12-18': [{ type:'sim-admin',  label:'SIM SP1 Module Enrolment due (23:59 SGT)' }],
+    '2026-12-18': [{ type:'sim-admin',  label:'SIM SP1 Self-Service Enrolment (SSCE) due, 23:59 SGT' }],
     '2026-12-21': [{ type:'sim-admin',  label:'SIM SP1 Application deadline' },
                    { type:'sim-start',  label:'SIM SP1 Orientation, Zoom 6:30pm to 7pm' }],
     '2026-12-31': [{ type:'sim-admin',  label:'SIM SP1 Module payment due' }],
@@ -11844,7 +11855,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-11-26-02";
+  const HUB_BUILD = "2026-11-30-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
