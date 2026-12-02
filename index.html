@@ -6402,6 +6402,9 @@ draft.slice(0, 6000),
   let activeKanbanHex  = 'H6'; // default hex
   let activeKanbanYear = '26';
   let activeKanbanSchool = 'UNSW';
+  // Set once someone steps to another hexamester, so the auto-detect below
+  // stops dragging them back to this year.
+  let kanbanPinned = false;
   function getKanbanDB() {
     if (activeKanbanSchool === 'MBS') return `${KANBAN_BASE}/kanban_MBS.json`;
     if (activeKanbanSchool === 'UoM') return `${KANBAN_BASE}/kanban_UoM.json`;
@@ -6418,7 +6421,6 @@ draft.slice(0, 6000),
     { id: 'o-week',  label: 'O-Week' },
     { id: 'week-1',  label: 'Week 1' },
     { id: 'week-2',  label: 'Week 2' }];
-  const KANBAN_HEXES = ['H5','H6'];
   const KANBAN_YEARS = ['25','26','27'];
 
   const SIM_COLS = [
@@ -6765,14 +6767,33 @@ draft.slice(0, 6000),
               : activeKanbanSchool === 'SIM'
               ? 'Singapore Institute of Management · enrol and pay, and GC to M articulation'
               : 'Melbourne Business School · one study period') + `</span>`
-        : `<span style="font-size:0.72rem;font-weight:700;color:#6b7280;padding:0 4px;align-self:center;">20${activeKanbanYear}</span>` +
-          KANBAN_HEXES.map(hx =>
-            `<button class="hex-btn${hx === activeKanbanHex ? ' active' : ''}" data-khex="${hx}">${hx} 20${activeKanbanYear}</button>`
-          ).join(''));
+        : `<button class="hex-btn" data-kstep="-1" title="Previous hexamester">&#8592;</button>` +
+          `<button class="hex-btn active" data-khexnow="1" title="Back to the current hexamester">${activeKanbanHex} 20${activeKanbanYear}</button>` +
+          `<button class="hex-btn" data-kstep="1" title="Next hexamester">&#8594;</button>`);
 
-    nav.querySelectorAll('[data-khex]').forEach(btn => {
+    nav.querySelectorAll('[data-kstep]').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeKanbanHex = btn.dataset.khex;
+        let h = parseInt(activeKanbanHex.slice(1), 10) + parseInt(btn.dataset.kstep, 10);
+        let y = parseInt(activeKanbanYear, 10);
+        if (h > 6) { h = 1; y += 1; }
+        if (h < 1) { h = 6; y -= 1; }
+        activeKanbanHex = 'H' + h;
+        activeKanbanYear = String(y).padStart(2, '0');
+        kanbanPinned = true;
+        kanbanBoard = null;
+        loadKanban();
+      });
+    });
+    nav.querySelectorAll('[data-khexnow]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const now = new Date();
+        const k = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        const wk = UNSW_WEEKS[k];
+        if (!wk) return;
+        activeKanbanHex = 'H' + wk.hex;
+        activeKanbanYear = String(now.getFullYear()).slice(2);
+        kanbanPinned = false;
+        kanbanBoard = null;
         loadKanban();
       });
     });
@@ -6791,7 +6812,7 @@ draft.slice(0, 6000),
     const now = new Date();
     const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
     const todayWk = UNSW_WEEKS[todayKey];
-    if (todayWk && !kanbanBoard) {
+    if (todayWk && !kanbanBoard && !kanbanPinned) {
       activeKanbanYear = String(now.getFullYear()).slice(2);
     }
     renderKanbanHexNav();
@@ -11906,7 +11927,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-02-01";
+  const HUB_BUILD = "2026-12-02-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
