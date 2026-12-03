@@ -523,8 +523,10 @@
 
     .event-chip .event-text {
       flex: 1;
+      min-width: 0;
       white-space: normal;
       word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .event-chip .delete-btn {
@@ -813,7 +815,8 @@
     .cat-other_resp { background: linear-gradient(135deg,#faf5ff,#f3e8ff); color: #6b21a8; border-color: #c084fc; border-left-width: 4px; }
     /* UNSW Key Date badges */
     .unsw-dates-row { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:4px; }
-    .unsw-badge { display:inline-flex; align-items:center; gap:3px; font-size:0.66rem; font-weight:700; padding:2px 6px 2px 5px; border-radius:6px; white-space:nowrap; letter-spacing:0.1px; }
+    .unsw-badge { display:inline-flex; align-items:flex-start; gap:3px; font-size:0.66rem; font-weight:700; padding:2px 6px 2px 5px; border-radius:6px; letter-spacing:0.1px;
+      white-space:normal; overflow-wrap:anywhere; max-width:100%; min-width:0; line-height:1.35; text-align:left; }
     .unsw-badge.o-week          { background:#FFF8D6; color:#7A5700; border-left:3px solid var(--accent); }
     .unsw-badge.census          { background:#FEE2E2; color:#991B1B; border-left:3px solid #EF4444; }
     .unsw-badge.results         { background:#DCFCE7; color:#14532D; border-left:3px solid #22C55E; }
@@ -4137,11 +4140,11 @@ Kind regards,</div>
 
         cell.appendChild(labelEl);
 
-        // Key date badges. Every partner's dates sit on the one calendar and
-        // carry their own tag, so the UNSW/MBS switch no longer hides them.
+        // Key date badges. SIM sits on the UNSW side of the business, so its
+        // dates come off when the hub is switched to MBS.
         const unswItems = []
           .concat(UNSW_DATES[key] || [])
-          .concat(SIM_DATES[key] || []);
+          .concat(isMbs() ? [] : (SIM_DATES[key] || []));
         if (unswItems && unswItems.length) {
           const row = document.createElement('div');
           row.className = 'unsw-dates-row';
@@ -11907,7 +11910,9 @@ ${cardsHTML}
     if (sw) [...sw.querySelectorAll("[data-inst-btn]")].forEach(function (b) {
       b.classList.toggle("on", b.dataset.instBtn === inst);
     });
-    // The calendar is shared across partners now, so it does not reload here.
+    // The events are shared across partners, so they do not reload here, but
+    // the grid still redraws because SIM key dates come off under MBS.
+    try { render(); } catch (e) {}
     // Notices are still per institution.
     try { nbLoad(); } catch (e) {}
     try { if (typeof loadKanban === "function") {
@@ -11927,7 +11932,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-03-02";
+  const HUB_BUILD = "2026-12-03-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
