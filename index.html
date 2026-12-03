@@ -6424,6 +6424,9 @@ draft.slice(0, 6000),
     { id: 'o-week',  label: 'O-Week' },
     { id: 'week-1',  label: 'Week 1' },
     { id: 'week-2',  label: 'Week 2' }];
+  // H6 runs into the Christmas shutdown before H1 O-Week, so the H6 board gets
+  // one extra column after Week 7. No other hexamester has a gap to plan for.
+  const KANBAN_EOY_COL = { id: 'eoy', label: 'EOY Period' };
   const KANBAN_YEARS = ['25','26','27'];
 
   const SIM_COLS = [
@@ -6508,7 +6511,14 @@ draft.slice(0, 6000),
     { id: 'week-5',  label: 'Week 5' },
     { id: 'week-6',  label: 'Week 6' },
     { id: 'week-7',  label: 'Week 7' }];
-  function kanbanCols()     { return activeKanbanSchool === 'MBS' ? MBS_COLS : activeKanbanSchool === 'UoM' ? UOM_COLS : activeKanbanSchool === 'SIM' ? SIM_COLS : KANBAN_COLS; }
+  function unswKanbanCols() {
+    if (activeKanbanHex !== 'H6') return KANBAN_COLS;
+    const cols = KANBAN_COLS.slice();
+    const at = cols.findIndex(c => c.id === 'week-7');
+    cols.splice(at < 0 ? cols.length : at + 1, 0, KANBAN_EOY_COL);
+    return cols;
+  }
+  function kanbanCols()     { return activeKanbanSchool === 'MBS' ? MBS_COLS : activeKanbanSchool === 'UoM' ? UOM_COLS : activeKanbanSchool === 'SIM' ? SIM_COLS : unswKanbanCols(); }
   function kanbanTemplate() { return activeKanbanSchool === 'MBS' ? MBS_INITIAL : activeKanbanSchool === 'UoM' ? UOM_INITIAL : activeKanbanSchool === 'SIM' ? SIM_INITIAL : KANBAN_INITIAL; }
 
   const KANBAN_CATS = {
@@ -11932,7 +11942,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-03-03";
+  const HUB_BUILD = "2026-12-04-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
