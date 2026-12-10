@@ -128,7 +128,7 @@
     .tab-btn[data-tab="wishlist"]::before  { content: '💡'; }
     .tab-btn[data-tab="actions"]::before   { content: '📋'; }
     .tab-btn[data-tab="issues"]::before    { content: '🔎'; }
-    .tab-btn[data-tab="overload"]::before  { content: '⬆️'; }
+    .tab-btn[data-tab="overload"]::before  { content: '🎓'; }
 
     .ov-wrap { padding:18px 22px 50px; max-width:1180px; }
     .ov-head h2 { margin:0 0 4px; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
@@ -160,6 +160,17 @@
     .ov-note { font-size:0.68rem; color:#6b7280; display:block; margin-top:4px; }
     .ov-tbl ul { margin:5px 0 0; padding-left:17px; }
     .ov-tbl li { margin-bottom:2px; }
+    .ov-cl { display:block; font-size:0.68rem; color:#6b7280; margin-top:2px; line-height:1.4; }
+    .ov-cl b, .ov-tgt b { color:#16202b; font-weight:800; margin-right:3px; }
+    .ov-cl i { font-style:normal; color:#9ca3af; }
+    .ov-tgt { display:block; font-size:0.76rem; color:#374151; }
+    .ov-or { margin-top:7px; }
+    .ov-wam { display:inline-block; font-size:0.72rem; font-weight:800; }
+    .ov-wam.req { color:#1e3a8a; }
+    .ov-wam.none { color:#9ca3af; font-weight:700; }
+    .ov-gone { color:#15803d; font-weight:700; }
+    .ov-crit { display:block; margin-top:6px; }
+    .ov-foot { font-size:0.68rem; color:#6b7280; font-style:italic; background:#fffdf5; }
     .ov-band td { background:#f1f5f9 !important; font-size:0.68rem; font-weight:800; text-transform:uppercase;
       letter-spacing:0.5px; color:#475569; }
 
@@ -2455,7 +2466,7 @@
   <button class="tab-btn" data-tab="email">Email Assistant</button>
   <button class="tab-btn" data-tab="schedule">Daily Schedule</button>
   <button class="tab-btn" data-tab="issues">Carousel and DP Issues</button>
-  <button class="tab-btn" data-tab="overload">Overloading</button>
+  <button class="tab-btn" data-tab="overload">Program Cheat Sheet</button>
   <!-- Wishlist retired Oct 2026, nobody was using it. Uncomment this and the panel below to bring it back.
   <button class="tab-btn" data-tab="wishlist">Wishlist</button> -->
   <div class="theme-picker-wrap">
@@ -2960,99 +2971,46 @@
     </div>
   </div>
 </div>
-<!-- Overloading tab -->
+<!-- Program Cheat Sheet tab -->
 <div class="tab-panel" id="tab-overload">
   <div class="mbs-only mbs-soon">
     <span class="tagline">MBS</span>
-    <h3>Overloading</h3>
+    <h3>Program Cheat Sheet</h3>
     <p>MBS runs its own enrolment rules. Nothing on this page applies there.</p>
   </div>
   <div class="ov-wrap">
     <div class="ov-head">
-      <h2>⬆️ Overloading Cheat Sheet</h2>
-      <p class="ov-sub">Check eligibility here before advising any student to apply to overload. Overloading is more than 6 UOC, which is one course, in a hexamester.</p>
+      <h2>🎓 Program Cheat Sheet</h2>
+      <p class="ov-sub">Each program's pathway into its Masters, the WAM a student needs to move up, and whether they can overload. Check here before advising. Overloading is more than 6 UOC, which is one course, in a hexamester.</p>
       <div class="ov-src">UNSW ONLINE · SSA &amp; SEA QUICK REFERENCE</div>
     </div>
 
     <div class="ov-key">
+      <span class="ov-keytxt"><b>Overloading:</b></span>
       <span class="ov-pill no">Not permitted</span><span class="ov-keytxt">do not advise to apply</span>
       <span class="ov-pill cri">Criteria apply</span><span class="ov-keytxt">student must meet all criteria</span>
       <span class="ov-pill tbc">To be confirmed</span><span class="ov-keytxt">check before advising</span>
     </div>
 
-    <div class="ov-hd">1. Can the student overload?</div>
+    <div class="ov-hd">1. Pathways and overloading by program</div>
     <div class="ov-tbl">
       <table>
         <thead>
-          <tr><th style="width:27%">Program</th><th style="width:16%">Faculty</th><th style="width:14%">Status</th><th>Criteria</th></tr>
+          <tr><th style="width:25%">Program and current codes</th><th style="width:19%">Moves up to</th><th style="width:14%">WAM to move up</th><th>Overloading</th></tr>
         </thead>
         <tbody>
-          <tr class="cri">
-            <td>
-              <span class="ov-prog">Business School programs</span>
-              <span class="ov-note">Analytics<span class="ov-codes">7457, 7450, 5437, 8437</span></span>
-              <span class="ov-note">Applied Finance<span class="ov-codes">7430, 5436, 8436</span></span>
-              <span class="ov-note">FinTech<span class="ov-codes">7434, 5433, 8433</span></span>
-              <span class="ov-note">Human Resource Management<span class="ov-codes">7452, 7453, 7454, 7458, 8451</span></span>
-              <span class="ov-note">Management<span class="ov-codes">7413 GC Business, 8431 Master of Management</span></span>
-            </td>
-            <td>UNSW Business School</td>
-            <td><span class="ov-pill cri">Criteria apply</span></td>
-            <td>
-              <b>Masters only.</b> The student must meet all of:
-              <ul>
-                <li>42 UOC or less remaining in the program</li>
-                <li>WAM of 65 or above</li>
-                <li>Good Academic Standing</li>
-                <li>Once per academic year only</li>
-              </ul>
-              <span class="ov-note">Graduate Certificate and Graduate Diploma students are not permitted to overload.</span>
-            </td>
-          </tr>
-          <tr class="cri">
-            <td><span class="ov-prog">Data Science</span><span class="ov-codes">7446, 5646, 8646</span></td>
-            <td>Faculty of Science</td>
-            <td><span class="ov-pill cri">Criteria apply</span></td>
-            <td>
-              <b>Maximum 12 UOC.</b> The student must meet all of:
-              <ul>
-                <li>12 UOC already completed in a UNSW postgraduate online program</li>
-                <li>Overall WAM of 75 or above</li>
-              </ul>
-              <span class="ov-note">Advanced standing does not count towards the 12 UOC completed.</span>
-            </td>
-          </tr>
-          <tr class="no">
-            <td><span class="ov-prog">Graduate Diploma in Psychology</span><span class="ov-codes">5334</span></td>
-            <td>Faculty of Science</td>
-            <td><span class="ov-pill no">Not permitted</span></td>
-            <td>No exceptions.</td>
-          </tr>
-          <tr class="no">
-            <td><span class="ov-prog">Cyber Security</span><span class="ov-codes">7649, 5649, 8649</span></td>
-            <td>Faculty of Engineering</td>
-            <td><span class="ov-pill no">Not permitted</span></td>
-            <td>Confirmed 5 May 2026.</td>
-          </tr>
-          <tr class="ov-band"><td colspan="4">New programs, position still being confirmed</td></tr>
-          <tr class="no">
-            <td><span class="ov-prog">AI Strategy</span><span class="ov-codes">7494 Graduate Certificate</span></td>
-            <td></td>
-            <td><span class="ov-pill no">Not permitted</span></td>
-            <td>Graduate Certificate, so not permitted.</td>
-          </tr>
-          <tr class="no">
-            <td><span class="ov-prog">Business Psychology</span><span class="ov-codes">7513, 5513, 8513</span></td>
-            <td></td>
-            <td><span class="ov-pill no">Not permitted</span></td>
-            <td>Expected to follow the Business School position. Do not advise a student to apply.</td>
-          </tr>
+          <tr class="ov-band"><td colspan="4">Arts, Design &amp; Architecture</td></tr>
           <tr class="tbc">
-            <td><span class="ov-prog">Counselling</span><span class="ov-codes">7970, 5970, 8970</span></td>
-            <td>Arts, Design &amp; Architecture, Social Sciences</td>
-            <td><span class="ov-pill tbc">To be confirmed</span></td>
             <td>
-              Indicative criteria only:
+              <span class="ov-prog">Counselling</span>
+              <span class="ov-cl"><b>7970</b> Counselling</span>
+              <span class="ov-cl"><b>5970</b> Counselling</span>
+            </td>
+            <td><span class="ov-tgt"><b>8970</b> Counselling</span></td>
+            <td><span class="ov-wam none">None</span></td>
+            <td>
+              <span class="ov-pill tbc">To be confirmed</span>
+              <span class="ov-crit">Indicative criteria only:</span>
               <ul>
                 <li>36 UOC completed at UNSW</li>
                 <li>WAM of 65 or above</li>
@@ -3062,34 +3020,224 @@
               <span class="ov-note">Placements add significant workload, so weigh this up carefully before raising it with a student.</span>
             </td>
           </tr>
+
+          <tr class="ov-band"><td colspan="4">Law &amp; Justice</td></tr>
           <tr class="tbc">
-            <td><span class="ov-prog">Business Law</span><span class="ov-codes">7301 Graduate Certificate</span></td>
-            <td>Law &amp; Justice</td>
-            <td><span class="ov-pill tbc">To be confirmed</span></td>
-            <td>Treat as not permitted until the faculty confirms.</td>
+            <td>
+              <span class="ov-prog">Business Law</span>
+              <span class="ov-cl"><b>7301</b> Business Law</span>
+            </td>
+            <td>
+              <span class="ov-tgt"><b>8301</b> Business Law</span><span class="ov-note">From H2 2027</span>
+              <span class="ov-tgt ov-or">or <b>8431</b> Management</span><span class="ov-note">Current students only</span>
+            </td>
+            <td><span class="ov-wam none">None</span></td>
+            <td>
+              <span class="ov-pill tbc">To be confirmed</span>
+              <span class="ov-crit">Treat as not permitted until the faculty confirms.</span>
+            </td>
           </tr>
+
+          <tr class="ov-band"><td colspan="4">UNSW Business School</td></tr>
           <tr class="tbc">
-            <td><span class="ov-prog">Project Management</span><span class="ov-codes">7876, 7877, 5876, 8876</span></td>
-            <td>UNSW Canberra</td>
-            <td><span class="ov-pill tbc">To be confirmed</span></td>
-            <td>Canberra sets its own rules. Check before advising.</td>
+            <td>
+              <span class="ov-prog">AI Leadership and Strategy</span>
+              <span class="ov-cl"><b>7494</b> AI Strategy</span>
+              <span class="ov-cl"><b>5494</b> AI Leadership and Strategy</span>
+            </td>
+            <td><span class="ov-tgt"><b>8494</b> AI Leadership and Strategy</span></td>
+            <td><span class="ov-wam req">65 or greater</span></td>
+            <td>
+              <span class="ov-pill tbc">To be confirmed</span>
+              <span class="ov-crit">Graduate Certificate 7494 is not permitted. 5494 and 8494 are new and not yet confirmed, so check before advising.</span>
+            </td>
           </tr>
+          <tr class="cri">
+            <td>
+              <span class="ov-prog">Human Resource Management</span>
+              <span class="ov-cl"><b>7452</b> Human Resource Management</span>
+              <span class="ov-cl"><b>7453</b> Human Resource Analytics</span>
+              <span class="ov-cl"><b>7454</b> Leadership and Organisational Development</span>
+              <span class="ov-cl"><b>7458</b> Diversity, Equity and Inclusion</span>
+            </td>
+            <td><span class="ov-tgt"><b>8451</b> Human Resource Management</span></td>
+            <td><span class="ov-wam none">None</span><span class="ov-note ov-gone">WAM requirement removed</span></td>
+            <td>
+              <span class="ov-pill cri">Criteria apply</span>
+              <span class="ov-crit"><b>Masters only.</b> 42 UOC or less remaining, WAM of 65 or above, Good Academic Standing, once per academic year.</span>
+            </td>
+          </tr>
+          <tr class="cri">
+            <td>
+              <span class="ov-prog">Analytics</span>
+              <span class="ov-cl"><b>7450</b> Marketing Analytics</span>
+              <span class="ov-cl"><b>7453</b> Human Resource Analytics</span>
+              <span class="ov-cl"><b>7457</b> Analytics</span>
+              <span class="ov-cl"><b>5437</b> Analytics</span>
+            </td>
+            <td><span class="ov-tgt"><b>8437</b> Analytics</span></td>
+            <td><span class="ov-wam req">65 or greater</span></td>
+            <td>
+              <span class="ov-pill cri">Criteria apply</span>
+              <span class="ov-crit"><b>Masters only.</b> 42 UOC or less remaining, WAM of 65 or above, Good Academic Standing, once per academic year.</span>
+            </td>
+          </tr>
+          <tr class="cri">
+            <td>
+              <span class="ov-prog">Applied Finance</span>
+              <span class="ov-cl"><b>7406</b> Finance</span>
+              <span class="ov-cl"><b>7430</b> Applied Finance</span>
+              <span class="ov-cl"><b>5436</b> Applied Finance</span>
+            </td>
+            <td><span class="ov-tgt"><b>8436</b> Applied Finance</span></td>
+            <td><span class="ov-wam req">65 or greater</span></td>
+            <td>
+              <span class="ov-pill cri">Criteria apply</span>
+              <span class="ov-crit"><b>Masters only.</b> 42 UOC or less remaining, WAM of 65 or above, Good Academic Standing, once per academic year.</span>
+            </td>
+          </tr>
+          <tr class="cri">
+            <td>
+              <span class="ov-prog">Financial Technology</span>
+              <span class="ov-cl"><b>7434</b> Financial Technology</span>
+              <span class="ov-cl"><b>5433</b> Financial Technology</span>
+            </td>
+            <td><span class="ov-tgt"><b>8433</b> Financial Technology</span></td>
+            <td><span class="ov-wam req">65 or greater</span></td>
+            <td>
+              <span class="ov-pill cri">Criteria apply</span>
+              <span class="ov-crit"><b>Masters only.</b> 42 UOC or less remaining, WAM of 65 or above, Good Academic Standing, once per academic year.</span>
+            </td>
+          </tr>
+          <tr class="cri">
+            <td>
+              <span class="ov-prog">Management</span>
+              <span class="ov-cl"><b>7413</b> Business</span>
+              <span class="ov-cl"><b>7454</b> Leadership and Organisational Development</span>
+              <span class="ov-cl"><b>7301</b> Business Law</span>
+            </td>
+            <td><span class="ov-tgt"><b>8431</b> Management</span></td>
+            <td><span class="ov-wam none">None</span></td>
+            <td>
+              <span class="ov-pill cri">Criteria apply</span>
+              <span class="ov-crit"><b>Masters only.</b> 42 UOC or less remaining, WAM of 65 or above, Good Academic Standing, once per academic year.</span>
+            </td>
+          </tr>
+          <tr><td colspan="4" class="ov-foot">Business School: Graduate Certificate and Graduate Diploma students are not permitted to overload.</td></tr>
+
+          <tr class="ov-band"><td colspan="4">Faculty of Science</td></tr>
+          <tr class="cri">
+            <td>
+              <span class="ov-prog">Data Science</span>
+              <span class="ov-cl"><b>7446</b> Data Science</span>
+              <span class="ov-cl"><b>5646</b> Data Science</span>
+            </td>
+            <td><span class="ov-tgt"><b>8646</b> Data Science</span></td>
+            <td><span class="ov-wam req">65 or greater</span></td>
+            <td>
+              <span class="ov-pill cri">Criteria apply</span>
+              <span class="ov-crit"><b>Maximum 12 UOC.</b> The student must meet all of:</span>
+              <ul>
+                <li>12 UOC already completed in a UNSW postgraduate online program</li>
+                <li>Overall WAM of 75 or above</li>
+              </ul>
+              <span class="ov-note">Advanced standing does not count towards the 12 UOC completed.</span>
+            </td>
+          </tr>
+          <tr class="no">
+            <td>
+              <span class="ov-prog">Business Psychology</span>
+              <span class="ov-cl"><b>7513</b> Business Psychology</span>
+              <span class="ov-cl"><b>5513</b> Business Psychology</span>
+            </td>
+            <td><span class="ov-tgt"><b>8513</b> Business Psychology</span></td>
+            <td><span class="ov-wam none">None</span></td>
+            <td>
+              <span class="ov-pill no">Not permitted</span>
+              <span class="ov-crit">Expected to follow the Business School position. Do not advise a student to apply.</span>
+            </td>
+          </tr>
+          <tr class="no">
+            <td>
+              <span class="ov-prog">Psychology</span>
+              <span class="ov-cl"><b>5334</b> Graduate Diploma in Psychology</span>
+            </td>
+            <td><span class="ov-note">No Masters pathway listed</span></td>
+            <td></td>
+            <td>
+              <span class="ov-pill no">Not permitted</span>
+              <span class="ov-crit">No exceptions.</span>
+            </td>
+          </tr>
+
+          <tr class="ov-band"><td colspan="4">Medicine &amp; Health</td></tr>
+          <tr class="tbc">
+            <td>
+              <span class="ov-prog">Healthcare Project Management</span>
+              <span class="ov-cl"><b>7877</b> Healthcare Project Management</span>
+            </td>
+            <td><span class="ov-tgt"><b>8876</b> Project Management</span></td>
+            <td><span class="ov-wam none">None</span></td>
+            <td>
+              <span class="ov-pill tbc">To be confirmed</span>
+              <span class="ov-crit">Check before advising.</span>
+            </td>
+          </tr>
+
+          <tr class="ov-band"><td colspan="4">UNSW Canberra</td></tr>
+          <tr class="tbc">
+            <td>
+              <span class="ov-prog">Project Management</span>
+              <span class="ov-cl"><b>7876</b> Project Management</span>
+              <span class="ov-cl"><b>7878</b> IT Project Management <i>(from H2 2027)</i></span>
+              <span class="ov-cl"><b>5876</b> Project Management</span>
+            </td>
+            <td><span class="ov-tgt"><b>8876</b> Project Management</span></td>
+            <td><span class="ov-wam none">None</span></td>
+            <td>
+              <span class="ov-pill tbc">To be confirmed</span>
+              <span class="ov-crit">Canberra sets its own rules. Check before advising.</span>
+            </td>
+          </tr>
+
+          <tr class="ov-band"><td colspan="4">Faculty of Engineering</td></tr>
+          <tr class="no">
+            <td>
+              <span class="ov-prog">Cyber Security</span>
+              <span class="ov-cl"><b>7649</b> Cyber Security</span>
+              <span class="ov-cl"><b>5649</b> Cyber Security</span>
+            </td>
+            <td><span class="ov-tgt"><b>8649</b> Cyber Security</span></td>
+            <td>
+              <span class="ov-pill tbc">December decision</span>
+              <span class="ov-note">Expected to be 18 UOC completed and a WAM of 65 or greater.</span>
+            </td>
+            <td>
+              <span class="ov-pill no">Not permitted</span>
+              <span class="ov-crit">Confirmed 5 May 2026.</span>
+            </td>
+          </tr>
+
+          <tr class="ov-band"><td colspan="4">Anything else</td></tr>
           <tr class="tbc">
             <td><span class="ov-prog">Any program not listed here</span></td>
             <td></td>
-            <td><span class="ov-pill tbc">To be confirmed</span></td>
-            <td>Check with the faculty before advising a student to apply.</td>
+            <td></td>
+            <td>
+              <span class="ov-pill tbc">To be confirmed</span>
+              <span class="ov-crit">Check with the faculty before advising a student.</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="ov-hd">2. The process</div>
+    <div class="ov-hd">2. Overloading: the process</div>
     <div class="ov-steps">
       <div class="ov-step">
         <b>Step 1</b>
         <h4>Check eligibility</h4>
-        <p>Use the table above. If the program is not permitted, say so plainly and do not send the form.</p>
+        <p>Check the Overloading column above. If the program is not permitted, say so plainly and do not send the form.</p>
       </div>
       <div class="ov-step">
         <b>Step 2</b>
@@ -3108,7 +3256,7 @@
       </div>
     </div>
 
-    <div class="ov-hd">3. What to tell the student</div>
+    <div class="ov-hd">3. Overloading: what to tell the student</div>
     <ul class="ov-list">
       <li>Course sites open on the Monday of O Week, not before.</li>
       <li>They are responsible for the full workload of both courses from day one.</li>
@@ -3130,7 +3278,7 @@
       <div class="ov-link"><b>Student Success</b><span>1300 501 037 · current-students@studyonline.unsw.edu.au</span></div>
     </div>
 
-    <div class="ov-hd">5. Email template</div>
+    <div class="ov-hd">5. Overloading email template</div>
     <div class="ov-warn">Fill in every highlighted date before you send. Copy it out of here and into Outlook.</div>
     <div class="ov-email">
       <div class="ov-email-hd"><b>Subject: UNSW Online | Request to overload process</b><button class="ci-btn-ghost" id="ov-copy">Copy the email</button></div>
@@ -11983,7 +12131,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-08-01";
+  const HUB_BUILD = "2026-12-11-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
