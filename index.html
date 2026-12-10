@@ -160,6 +160,25 @@
     .ov-note { font-size:0.68rem; color:#6b7280; display:block; margin-top:4px; }
     .ov-tbl ul { margin:5px 0 0; padding-left:17px; }
     .ov-tbl li { margin-bottom:2px; }
+    .ov-cards { overflow:visible; border:none; background:none; border-radius:0; }
+    .ov-cards table { border-collapse:separate; border-spacing:0 10px; min-width:0; margin-top:-10px; }
+    .ov-cards thead th { position:sticky; top:0; z-index:5; background:#1b2b3d; color:#fff; border:none;
+      padding:12px 18px; font-size:0.62rem; letter-spacing:0.7px; box-shadow:0 6px 14px -4px rgba(16,42,67,0.35); }
+    .ov-cards thead th:first-child { border-radius:12px 0 0 12px; }
+    .ov-cards thead th:last-child  { border-radius:0 12px 12px 0; }
+    .ov-cards tbody tr:not(.ov-band):not(.ov-plain) { box-shadow:0 1px 3px rgba(16,42,67,0.07), 0 4px 14px rgba(16,42,67,0.05); border-radius:14px; transition:box-shadow .15s; }
+    .ov-cards tbody tr:not(.ov-band):not(.ov-plain):hover { box-shadow:0 2px 6px rgba(16,42,67,0.10), 0 10px 24px rgba(16,42,67,0.09); }
+    .ov-cards tbody tr:not(.ov-band):not(.ov-plain) td { background:#fff; border-top:1px solid #e5e7eb; border-bottom:1px solid #e5e7eb; padding:15px 18px; }
+    .ov-cards tbody tr:not(.ov-band):not(.ov-plain) td:first-child { border-left:5px solid #9ca3af; border-radius:14px 0 0 14px; }
+    .ov-cards tbody tr:not(.ov-band):not(.ov-plain) td:last-child  { border-right:1px solid #e5e7eb; border-radius:0 14px 14px 0; }
+    .ov-cards tbody tr.no  td:first-child { border-left-color:#ef4444 !important; }
+    .ov-cards tbody tr.cri td:first-child { border-left-color:#f59e0b !important; }
+    .ov-cards tbody tr.tbc td:first-child { border-left-color:#9ca3af !important; }
+    .ov-cards tbody tr:last-child td { border-bottom:1px solid #e5e7eb; }
+    .ov-cards .ov-band td { background:transparent !important; border:none; padding:20px 4px 0; font-size:0.66rem;
+      color:#64748b; letter-spacing:0.8px; }
+    .ov-cards .ov-plain td { background:transparent; border:none; padding:0 6px 4px; }
+    .ov-cards .ov-prog { font-size:0.86rem; }
     .ov-cl { display:block; font-size:0.68rem; color:#6b7280; margin-top:2px; line-height:1.4; }
     .ov-cl b, .ov-tgt b { color:#16202b; font-weight:800; margin-right:3px; }
     .ov-cl i { font-style:normal; color:#9ca3af; }
@@ -2993,7 +3012,7 @@
     </div>
 
     <div class="ov-hd">1. Pathways and overloading by program</div>
-    <div class="ov-tbl">
+    <div class="ov-tbl ov-cards">
       <table>
         <thead>
           <tr><th style="width:25%">Program and current codes</th><th style="width:19%">Moves up to</th><th style="width:14%">WAM to move up</th><th>Overloading</th></tr>
@@ -3123,7 +3142,7 @@
               <span class="ov-crit"><b>Masters only.</b> 42 UOC or less remaining, WAM of 65 or above, Good Academic Standing, once per academic year.</span>
             </td>
           </tr>
-          <tr><td colspan="4" class="ov-foot">Business School: Graduate Certificate and Graduate Diploma students are not permitted to overload.</td></tr>
+          <tr class="ov-plain"><td colspan="4" class="ov-foot">Business School: Graduate Certificate and Graduate Diploma students are not permitted to overload.</td></tr>
 
           <tr class="ov-band"><td colspan="4">Faculty of Science</td></tr>
           <tr class="cri">
@@ -12131,7 +12150,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-11-01";
+  const HUB_BUILD = "2026-12-11-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
