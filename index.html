@@ -1174,6 +1174,7 @@
     .nb-ack-btn { border:1px solid rgba(0,0,0,0.18); background:rgba(255,255,255,0.55); border-radius:999px;
       font-size:0.6rem; font-weight:700; padding:2px 9px; cursor:pointer; color:rgba(0,0,0,0.6); font-family:inherit; }
     .nb-ack-btn:hover { border-color:rgba(0,0,0,0.45); color:rgba(0,0,0,0.85); }
+    .nb-ack-off .nb-ack-h { margin-bottom:0; text-transform:none; letter-spacing:0; font-size:0.62rem; }
     .nb-ack-btn.on { background:#15803d; border-color:#15803d; color:#fff; }
     .nb-wrap { padding:18px 22px 50px; }
     .nb-flip { position:relative; perspective:2400px; }
@@ -6363,6 +6364,7 @@ draft.slice(0, 6000),
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      try { sessionStorage.setItem('hub-tab', btn.dataset.tab); } catch (e) {}
       // Show calendar nav only on the calendar tab
       document.getElementById('nav-controls').style.visibility =
         btn.dataset.tab === 'calendar' ? 'visible' : 'hidden';
@@ -11611,6 +11613,10 @@ ${cardsHTML}
   function nbAckRow(n) {
     const a = nbAcks(n);
     const done = NB_SSAS.filter(function (p) { return a[p]; });
+    if (n.pinned === false) {
+      return '<div class="nb-ack nb-ack-off"><div class="nb-ack-h">Taken down, nothing to acknowledge. ' +
+        '<b>' + done.length + ' of ' + NB_SSAS.length + '</b> ticked it while it was up.</div></div>';
+    }
     return '<div class="nb-ack">' +
       '<div class="nb-ack-h">Read and understood ' +
         '<b>' + done.length + ' of ' + NB_SSAS.length + '</b></div>' +
@@ -11643,7 +11649,7 @@ ${cardsHTML}
 
   function nbUnreadCount() {
     const seen = nbSeen();
-    return Object.keys(nbNotices).filter(k => !seen[k]).length;
+    return Object.keys(nbNotices).filter(k => !seen[k] && nbNotices[k] && nbNotices[k].pinned !== false).length;
   }
 
   function nbBadge() {
@@ -11718,7 +11724,7 @@ ${cardsHTML}
       const d = n.ts ? new Date(n.ts) : null;
       const when = d ? d.toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' }) : '';
       return '<div class="nb-note nb-c-' + (n.colour || 'yellow') +
-        (n.pinned ? ' nb-pinned' : '') + (seen[n.id] ? '' : ' nb-unread') + '" data-nbid="' + n.id + '">' +
+        (n.pinned ? ' nb-pinned' : '') + (seen[n.id] || n.pinned === false ? '' : ' nb-unread') + '" data-nbid="' + n.id + '">' +
         '<span class="nb-pin">' + (NB_PINS[n.tag] || '📌') + '</span>' +
         (n.tag ? '<span class="nb-tag">' + nbEsc(n.tag) + '</span>' : '') +
         '<h4>' + nbEsc(n.title || 'Untitled') + '</h4>' +
@@ -12180,7 +12186,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-02";
+  const HUB_BUILD = "2026-12-15-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12339,6 +12345,13 @@ ${cardsHTML}
   let aiWho = 'all';
   let aiList = '';
   let aiBatch = 'all';
+  try {
+    const keep = JSON.parse(sessionStorage.getItem('hub-ai') || '{}');
+    if (keep.filter) aiFilter = keep.filter;
+    if (keep.who) aiWho = keep.who;
+    if (keep.list) aiList = keep.list;
+    if (keep.batch) aiBatch = keep.batch;
+  } catch (e) {}
   let aiPick = null;
   let aiOpen = {};
   let aiCmt = {};
@@ -12387,6 +12400,9 @@ ${cardsHTML}
   function aiRender() {
     const list = document.getElementById('ai-list');
     if (!list) return;
+    try {
+      sessionStorage.setItem('hub-ai', JSON.stringify({ filter: aiFilter, who: aiWho, list: aiList, batch: aiBatch }));
+    } catch (e) {}
 
     const all = AI_ROWS.map(function (r) {
       const s = aiState[r.id] || {};
@@ -12462,6 +12478,7 @@ ${cardsHTML}
     }).join('');
 
     const who = [...new Set(scope.map(function (i) { return i.assignee; }).filter(Boolean))].sort();
+    if (aiWho !== 'all' && who.indexOf(aiWho) === -1) aiWho = 'all';
     const wf = document.getElementById('ai-whofilters');
     if (wf) wf.innerHTML = who.length
       ? ['<button class="ai-fbtn' + (aiWho === 'all' ? ' active' : '') + '" data-aiwho="all">Everyone</button>']
@@ -12950,6 +12967,14 @@ ${cardsHTML}
   })();
   initTriage();
   nbLoad();
+
+  (function () {
+    let t = '';
+    try { t = sessionStorage.getItem('hub-tab') || ''; } catch (e) {}
+    if (!t || t === 'calendar') return;
+    const b = document.querySelector('.tab-btn[data-tab="' + t + '"]');
+    if (b && b.offsetParent !== null) b.click();
+  })();
 
 </script>
 
