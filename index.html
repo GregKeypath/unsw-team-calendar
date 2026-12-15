@@ -12197,7 +12197,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-07";
+  const HUB_BUILD = "2026-12-15-08";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12378,11 +12378,20 @@ ${cardsHTML}
     });
   }
 
+  function hubSigners() { return NB_SSAS.concat(['Greg']); }
+
   let hubName = '';
-  try { hubName = localStorage.getItem('unsw-me') || ''; } catch (e) {}
+  try {
+    const saved = localStorage.getItem('unsw-me') || '';
+    if (hubSigners().indexOf(saved) > -1) hubName = saved;
+  } catch (e) {}
 
   function hubNameField() {
-    return '<input class="hub-name" list="hub-ssas" data-hubname value="' + aiEsc(hubName) + '" placeholder="Your name">';
+    return '<select class="hub-name" data-hubname>' +
+      '<option value=""' + (hubName ? '' : ' selected') + '>Choose your name</option>' +
+      hubSigners().map(function (p) {
+        return '<option value="' + aiEsc(p) + '"' + (p === hubName ? ' selected' : '') + '>' + aiEsc(p) + '</option>';
+      }).join('') + '</select>';
   }
 
   function hubTakeName() {
@@ -12667,10 +12676,6 @@ ${cardsHTML}
   }
 
   function initActions() {
-    if (!document.getElementById('hub-ssas')) {
-      document.body.insertAdjacentHTML('beforeend', '<datalist id="hub-ssas">' +
-        NB_SSAS.map(function (p) { return '<option value="' + aiEsc(p) + '"></option>'; }).join('') + '</datalist>');
-    }
     if (!document.getElementById('ai-list')) return;
 
     document.getElementById('ai-filters').addEventListener('click', function (e) {
