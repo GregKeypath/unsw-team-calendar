@@ -1160,6 +1160,7 @@
     .ci-acts { margin-left:auto; display:flex; gap:5px; }
     .ci-acts button { border:1px solid #e5e7eb; background:#fff; border-radius:6px; font-size:0.64rem; font-weight:700; padding:3px 9px; cursor:pointer; color:#4b5563; font-family:inherit; }
     .ci-acts button:hover { border-color:#16202b; color:#16202b; }
+    .ci-acts button.on { background:#16202b; border-color:#16202b; color:#fff; }
     .ci-acts button.go { background:#fff; border-color:#10b981; color:#047857; font-weight:800; }
     .ci-acts button.go:hover { background:#10b981; border-color:#10b981; color:#fff; }
     .ci-empty { text-align:center; padding:56px 20px; color:#9ca3af; font-size:0.85rem; }
@@ -12196,7 +12197,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-06";
+  const HUB_BUILD = "2026-12-15-07";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12803,6 +12804,14 @@ ${cardsHTML}
     resolved: { label: 'Resolved',    cls: 'st-resolved' },
     noissue:  { label: 'Not an issue', cls: 'st-noissue' }
   };
+  const CI_EMPTY = {
+    live: 'Nothing is still open right now.',
+    open: 'Nothing is sitting at Open right now. Anything waiting on someone is under With UNSW or With SDIT.',
+    unsw: 'Nothing is with UNSW right now.',
+    sdit: 'Nothing is with SDIT right now.',
+    resolved: 'Nothing has been resolved yet.',
+    noissue: 'Nothing has been marked as not an issue yet.'
+  };
   let ciItems = {};
   let ciFilter = 'live';
   let ciProg = 'all';
@@ -12890,6 +12899,7 @@ ${cardsHTML}
                      ' for ' + ciEsc(ciProg) + '. ' +
                      (all.filter(i => i.program === ciProg).length === 1 ? 'Its one issue is' : 'Its issues are') +
                      ' under Everything.'
+                   : (ciProg === 'all' && CI_EMPTY[ciFilter]) ? CI_EMPTY[ciFilter]
                    : 'Nothing under those filters.') + '</div>';
       return;
     }
@@ -12937,8 +12947,12 @@ ${cardsHTML}
           (i.closedBy ? '<span>\u00b7 signed off by ' + ciEsc(i.closedBy) + '</span>' : '') +
           '<span class="ci-acts">' +
             '<button data-cicmt="' + i.id + '">Comment</button>' +
-            (done ? '' : '<button data-cistat="' + i.id + '|unsw">With UNSW</button>') +
-            (done ? '' : '<button data-cistat="' + i.id + '|sdit">With SDIT</button>') +
+            (done ? '' : '<button' + (i.status === 'unsw' ? ' class="on" title="Click again to set back to Open"' : '') +
+              ' data-cistat="' + i.id + '|' + (i.status === 'unsw' ? 'open' : 'unsw') + '">' +
+              (i.status === 'unsw' ? '✓ With UNSW' : 'With UNSW') + '</button>') +
+            (done ? '' : '<button' + (i.status === 'sdit' ? ' class="on" title="Click again to set back to Open"' : '') +
+              ' data-cistat="' + i.id + '|' + (i.status === 'sdit' ? 'open' : 'sdit') + '">' +
+              (i.status === 'sdit' ? '✓ With SDIT' : 'With SDIT') + '</button>') +
             (done ? '<button data-cistat="' + i.id + '|open">Reopen</button>'
                   : '<button class="go" data-cistat="' + i.id + '|resolved">Mark resolved</button>') +
             (done ? '' : '<button data-cistat="' + i.id + '|noissue">Not an issue</button>') +
