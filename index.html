@@ -1064,14 +1064,15 @@
     .ai-card { background:#fff; border:1px solid #e5e7eb; border-left:4px solid #ef4444; border-radius:11px; padding:13px 16px; }
     .ai-card.st-chasing { border-left-color:#f59e0b; }
     .ai-card.st-done { border-left-color:#10b981; background:#f8fdfa; }
-    .ai-top { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:8px; }
+    .ai-top { display:flex; align-items:flex-start; gap:12px; margin-bottom:8px; }
+    .ai-tags { display:flex; align-items:center; gap:9px; flex-wrap:wrap; flex:1; min-width:0; }
     .ai-sid { font-size:0.86rem; font-weight:900; color:#16202b; letter-spacing:-0.2px; }
     .ai-chip { font-size:0.68rem; font-weight:700; color:#6b7280; background:#f3f4f6; border-radius:5px; padding:2px 8px; }
     .ai-chip.term { color:#4338ca; background:#eef2ff; font-weight:800; }
     .ai-chip.late { color:#991b1b; background:#fee2e2; font-weight:800; }
     .ai-chip.warn { color:#92400e; background:#fef3c7; font-weight:800; }
     .ai-type { font-size:0.68rem; font-weight:800; color:#0369a1; background:#e0f2fe; border-radius:5px; padding:2px 8px; }
-    .ai-status { margin-left:auto; font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; border-radius:999px; padding:3px 10px; }
+    .ai-status { margin-left:auto; flex-shrink:0; margin-top:1px; font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; border-radius:999px; padding:3px 10px; }
     .ai-status.st-todo { background:#fee2e2; color:#991b1b; }
     .ai-status.st-chasing { background:#fef3c7; color:#92400e; }
     .ai-status.st-done { background:#d1fae5; color:#065f46; }
@@ -1094,6 +1095,14 @@
     .ai-cmts { margin-top:9px; display:flex; flex-direction:column; gap:6px; }
     .ai-cmt { background:#f8fafc; border-radius:8px; padding:7px 11px; font-size:0.74rem; color:#1f2937; line-height:1.5; white-space:pre-wrap; }
     .ai-cmt i { display:block; font-style:normal; font-size:0.6rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#9ca3af; margin-bottom:2px; }
+    .ai-cbox { margin-top:10px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:9px; padding:9px; }
+    .ai-cbox textarea { width:100%; box-sizing:border-box; border:1px solid #d1d5db; border-radius:7px; padding:8px 10px;
+      font-family:inherit; font-size:0.78rem; color:#1f2937; line-height:1.5; resize:vertical; min-height:62px; background:#fff; }
+    .ai-cbox textarea:focus { outline:none; border-color:#0369a1; box-shadow:0 0 0 3px rgba(3,105,161,0.12); }
+    .ai-cbox-acts { display:flex; gap:6px; margin-top:7px; }
+    .ai-cbox-acts button { border:1px solid #e5e7eb; background:#fff; border-radius:6px; font-size:0.68rem; font-weight:700; padding:4px 11px; cursor:pointer; color:#4b5563; font-family:inherit; }
+    .ai-cbox-acts button.go { border-color:#10b981; color:#047857; font-weight:800; }
+    .ai-cbox-acts button.go:hover { background:#10b981; color:#fff; }
     .ai-empty { text-align:center; padding:56px 20px; color:#9ca3af; font-size:0.85rem; }
     .ci-wrap { padding:18px 22px 50px; max-width:1200px; }
     .ci-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
@@ -12171,7 +12180,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-01";
+  const HUB_BUILD = "2026-12-15-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12332,6 +12341,7 @@ ${cardsHTML}
   let aiBatch = 'all';
   let aiPick = null;
   let aiOpen = {};
+  let aiCmt = {};
 
   function aiEsc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -12488,7 +12498,7 @@ ${cardsHTML}
       }).join('');
       const done = i.status === 'done';
       return '<div class="ai-card ' + st.cls + '">' +
-        '<div class="ai-top">' +
+        '<div class="ai-top"><div class="ai-tags">' +
           '<span class="ai-sid">' + aiEsc(i.sid) + '</span>' +
           '<span class="ai-chip term">' + aiEsc(i.term) + '</span>' +
           (i.prog ? '<span class="ai-chip">Program ' + aiEsc(i.prog) + '</span>' : '') +
@@ -12496,9 +12506,8 @@ ${cardsHTML}
           (i.enrol ? '<span class="ai-chip' + (/not/i.test(i.enrol) ? ' warn' : '') + '">' + aiEsc(i.enrol) + '</span>' : '') +
           (i.appl ? '<span class="ai-chip">Appl ' + aiEsc(i.appl) + '</span>' : '') +
           (i.fac ? '<span class="ai-chip">' + aiEsc(i.fac) + '</span>' : '') +
-          (i.ssa ? '<span class="ai-chip">SSA ' + aiEsc(i.ssa) + '</span>' : '') +
           (i.sea ? '<span class="ai-chip">SEA ' + aiEsc(i.sea) + '</span>' : '') +
-          '<span class="ai-type">' + aiEsc(i.type) + '</span>' +
+          '<span class="ai-type">' + aiEsc(i.type) + '</span></div>' +
           '<span class="ai-status ' + st.cls + '">' + st.label + '</span>' +
         '</div>' +
         '<div class="ai-need">' + aiEsc(i.need) + '</div>' +
@@ -12528,6 +12537,12 @@ ${cardsHTML}
             : '') +
         '</div>' +
         (cmts ? '<div class="ai-cmts">' + cmts + '</div>' : '') +
+        (aiCmt[i.id] !== undefined
+          ? '<div class="ai-cbox"><textarea data-aicdraft="' + i.id + '" rows="3" placeholder="Add a comment for the team">' +
+              aiEsc(aiCmt[i.id]) + '</textarea><div class="ai-cbox-acts">' +
+              '<button class="go" data-aicsave="' + i.id + '">Save comment</button>' +
+              '<button data-aiccancel="' + i.id + '">Cancel</button></div></div>'
+          : '') +
         '<div class="ai-foot">' +
           '<span>' + (i.action ? aiEsc(i.action) + ' \u00b7 ' + aiEsc(i.reason) + ' \u00b7 Online Acceptance Process'
                                 : aiEsc(i.foot || 'Offer condition')) + '</span>' +
@@ -12560,6 +12575,16 @@ ${cardsHTML}
         : '') +
         b.rows.map(aiCard).join('');
     }).join('');
+  }
+
+  function aiSaveCmt(id) {
+    const text = (aiCmt[id] || '').trim();
+    if (!text) return;
+    const me = aiMe();
+    if (!me) return;
+    aiRec(id).comments.push({ by: me, text: text, ts: Date.now() });
+    delete aiCmt[id];
+    aiSave(); aiRender();
   }
 
   function initActions() {
@@ -12617,14 +12642,21 @@ ${cardsHTML}
 
       const cm = e.target.closest('[data-aicmt]');
       if (cm) {
-        const me = aiMe();
-        if (!me) return;
-        const t = prompt('Add a comment');
-        if (t === null || !t.trim()) return;
-        aiRec(cm.dataset.aicmt).comments.push({ by: me, text: t.trim(), ts: Date.now() });
-        aiSave(); aiRender();
+        const cid = cm.dataset.aicmt;
+        if (aiCmt[cid] !== undefined) { delete aiCmt[cid]; aiRender(); return; }
+        if (!aiMe()) return;
+        aiCmt[cid] = '';
+        aiRender();
+        const ta = document.querySelector('[data-aicdraft="' + cid + '"]');
+        if (ta) ta.focus();
         return;
       }
+
+      const cs = e.target.closest('[data-aicsave]');
+      if (cs) { aiSaveCmt(cs.dataset.aicsave); return; }
+
+      const cc = e.target.closest('[data-aiccancel]');
+      if (cc) { delete aiCmt[cc.dataset.aiccancel]; aiRender(); return; }
 
       const st = e.target.closest('[data-aistat]');
       if (st) {
@@ -12646,10 +12678,22 @@ ${cardsHTML}
       }
     });
 
+    document.getElementById('ai-list').addEventListener('input', function (e) {
+      const ta = e.target.closest('[data-aicdraft]');
+      if (ta) aiCmt[ta.dataset.aicdraft] = ta.value;
+    });
+
+    document.getElementById('ai-list').addEventListener('keydown', function (e) {
+      const ta = e.target.closest('[data-aicdraft]');
+      if (!ta) return;
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aiSaveCmt(ta.dataset.aicdraft); }
+      else if (e.key === 'Escape') { delete aiCmt[ta.dataset.aicdraft]; aiRender(); }
+    });
+
     setInterval(function () {
       fetch(AI_DB).then(function (r) { return r.json(); }).then(function (d) {
         const next = (d && typeof d === 'object') ? d : {};
-        if (JSON.stringify(next) !== JSON.stringify(aiState)) { aiState = next; aiRender(); }
+        if (JSON.stringify(next) !== JSON.stringify(aiState)) { aiState = next; if (!Object.keys(aiCmt).length) aiRender(); }
       }).catch(function () {});
     }, 25000);
 
