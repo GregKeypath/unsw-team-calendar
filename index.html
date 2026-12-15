@@ -3293,7 +3293,32 @@
       </table>
     </div>
 
-    <div class="ov-hd">2. Overloading: the process</div>
+    <div class="ov-hd">2. Secure assessments from H1 2027</div>
+    <div class="ov-warn">Which courses have a secure task is still being confirmed. Check the course outline and the 2027 tabs of the carousel before you tell a student anything about a specific course.</div>
+    <ul class="ov-list">
+      <li><b>What it is:</b> from Hexamester 1, 2027, some courses include one secure task, written or oral. A course never has more than one, and not every course or task is secure.</li>
+      <li><b>Written exams:</b> sat at the scheduled time online through Inspera, with online invigilation. A student who cannot attend can apply for a supplementary exam.</li>
+      <li><b>Oral exams:</b> booked directly between the student and the assessor through Teams, so the timing is more flexible.</li>
+      <li><b>Set times:</b> some tasks now run at a set time. Raise it early so the student can plan around work and family.</li>
+    </ul>
+    <div class="ov-links" style="margin-top:12px;">
+      <div class="ov-link"><b>Inspera (written exams)</b><a href="https://www.unsw.edu.au/student/managing-your-studies/academic-life/assessments-exams-resources/exams/delivery/inspera" target="_blank" rel="noopener">Inspera assessment platform</a></div>
+      <div class="ov-link"><b>The policy behind it</b><a href="https://www.unsw.edu.au/governance/policy/policy-hub/assessmentandprogressionpolicy" target="_blank" rel="noopener">Assessment and Progression Policy</a></div>
+      <div class="ov-link"><b>Using AI at UNSW</b><a href="https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit/ai" target="_blank" rel="noopener">Using AI in university</a></div>
+      <div class="ov-link"><b>Referencing AI</b><a href="https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit/referencing/ai-referencing" target="_blank" rel="noopener">Referencing Artificial Intelligence (AI)</a></div>
+      <div class="ov-link"><b>Read before your calls</b><a href="https://www.education.unsw.edu.au/news-events/news/permissions-purpose-program-level-approach-assessment-ai-integrated-university" target="_blank" rel="noopener">From permissions to purpose (UNSW article)</a></div>
+    </div>
+
+    <div class="ov-hd">3. Secure assessments: reassuring a wary student</div>
+    <ul class="ov-list">
+      <li>Universities everywhere are responding to AI, and UNSW has chosen the most flexible option it could for online study.</li>
+      <li>Secure assessments protect the value of their UNSW qualification, by confirming that key capabilities are genuinely theirs.</li>
+      <li>They are part of a whole-of-program approach. Skills build across the program, and key outcomes are shown independently.</li>
+      <li>AI is still part of their learning. Some tasks allow it, some require it, and "Can't use AI" is for showing what they can do on their own.</li>
+      <li>Not every course or task is secure, and where a course has one, there is a maximum of one secure task.</li>
+    </ul>
+
+    <div class="ov-hd">4. Overloading: the process</div>
     <div class="ov-steps">
       <div class="ov-step">
         <b>Step 1</b>
@@ -3317,7 +3342,7 @@
       </div>
     </div>
 
-    <div class="ov-hd">3. Overloading: what to tell the student</div>
+    <div class="ov-hd">5. Overloading: what to tell the student</div>
     <ul class="ov-list">
       <li>Course sites open on the Monday of O Week, not before.</li>
       <li>They are responsible for the full workload of both courses from day one.</li>
@@ -3326,7 +3351,7 @@
       <li>Book a check-in call so someone is watching how they are travelling.</li>
     </ul>
 
-    <div class="ov-hd">4. Key links</div>
+    <div class="ov-hd">6. Key links</div>
     <div class="ov-links">
       <div class="ov-link"><b>Overload request form</b><a href="https://portal.insight.unsw.edu.au/web-forms/" target="_blank" rel="noopener">portal.insight.unsw.edu.au/web-forms</a></div>
       <div class="ov-link"><b>Key dates calendar</b><a href="https://studyonline.unsw.edu.au/sites/default/files/UNSW-Key-Dates-Calendar.pdf" target="_blank" rel="noopener">UNSW Key Dates Calendar (PDF)</a></div>
@@ -3339,7 +3364,7 @@
       <div class="ov-link"><b>Student Success</b><span>1300 501 037 · current-students@studyonline.unsw.edu.au</span></div>
     </div>
 
-    <div class="ov-hd">5. Overloading email template</div>
+    <div class="ov-hd">7. Overloading email template</div>
     <div class="ov-warn">Fill in every highlighted date before you send. Copy it out of here and into Outlook.</div>
     <div class="ov-email">
       <div class="ov-email-hd"><b>Subject: UNSW Online | Request to overload process</b><button class="ci-btn-ghost" id="ov-copy">Copy the email</button></div>
@@ -5759,6 +5784,8 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
         });
       }
     } catch(e) {}
+
+    lines.push('\nSECURE ASSESSMENTS FROM HEXAMESTER 1, 2027 (authoritative): some courses include one secure task, written or oral, never more than one per course. Not every course or task is secure. Which courses have one is still being confirmed, so never tell a student that a specific course does or does not have one; point them to the course outline. Written secure exams are sat at a scheduled time online through Inspera with online invigilation, and a student who cannot attend can apply for a supplementary exam. Oral secure tasks are scheduled directly between the student and the assessor through Teams. If a student is wary: secure assessments protect the value of their UNSW qualification by confirming key capabilities are genuinely theirs, they are part of a whole-of-program approach, AI is still part of learning (some tasks allow it, some require it, and "Can\'t use AI" tasks show what they can do on their own), and UNSW chose the most flexible option it could for online study.');
 
     try {
       if (typeof EA_LINKS !== 'undefined' && EA_LINKS.length) {
@@ -9927,6 +9954,7 @@ ${cardsHTML}
       }
 
       let html = bannerHTML + plannedHTML;
+      if (!filterSP || Number(filterSP.split(' ')[1]) >= 27) html += '<div class="tr-slots-banner">🔒 <strong>Secure assessments from H1 2027.</strong> Some courses now have one secure task: a written exam at a set time in Inspera, or an oral booked through Teams. Check the course outline for any unit you recommend. The Program Cheat Sheet has how to talk it through.</div>';
       const spLabel = filterSP ? ' · ' + filterSP.split(' ')[0] + ' 20' + filterSP.split(' ')[1] : '';
       const hd = top.length === 1 ? '1 Available Elective' : 'Top ' + top.length + ' Recommended Electives';
       html += '<div class="tr-results-hd">' + hd + ' — ' + progName + spLabel + '</div>';
@@ -10420,6 +10448,10 @@ ${cardsHTML}
     { name:'Special consideration & short extensions', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/special-consideration', when:'Illness, bereavement or anything that stopped them meeting a deadline' },
     { name:'Grades, results & academic standing', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/grades-results-academic-standing', when:'Results, a fail, academic standing or a suspension conversation' },
     { name:'Assessments & exams resources', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/assessments-exams-resources', when:'How an assessment or exam runs, including invigilated exams' },
+    { name:'Secure exams in Inspera', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/assessments-exams-resources/exams/delivery/inspera', when:'A student asking how a written secure exam works from H1 2027' },
+    { name:'Assessment and Progression Policy', url:'https://www.unsw.edu.au/governance/policy/policy-hub/assessmentandprogressionpolicy', when:'A student who wants the policy behind secure assessments' },
+    { name:'Using AI in university', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit/ai', when:'Questions about when AI is allowed, required or not allowed in a task' },
+    { name:'Referencing AI', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit/referencing/ai-referencing', when:'How to acknowledge or reference AI they have used' },
     { name:'Academic skills', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support', when:'Writing, referencing, study technique, or feeling academically out of depth' },
     { name:'Study success toolkit', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit', when:'A student who wants to work on it themselves at their own pace' },
     { name:'Academic skills workshops & Study Hacks', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/events', when:'When a live session would suit them better than a document' },
@@ -12193,7 +12225,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-10";
+  const HUB_BUILD = "2026-12-15-11";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
