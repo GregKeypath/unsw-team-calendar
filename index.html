@@ -5752,9 +5752,9 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
     } catch(e) {}
 
     try {
-      if (typeof CANVAS_COURSES !== 'undefined') {
-        Object.entries(CANVAS_COURSES).forEach(function(entry) {
-          lines.push('\nRUNNING IN CANVAS (our LMS) ' + entry[0] + ': ' +
+      if (typeof BRIGHTSPACE_COURSES !== 'undefined') {
+        Object.entries(BRIGHTSPACE_COURSES).forEach(function(entry) {
+          lines.push('\nRUNNING IN BRIGHTSPACE, NOT MOODLE (our LMS) ' + entry[0] + ': ' +
             entry[1].map(function(c) { return c.code + ' ' + c.name; }).join('; '));
         });
       }
@@ -10408,7 +10408,7 @@ ${cardsHTML}
     }
   };
 
-  // Courses running in Canvas (our LMS), by study period
+  // Courses running in Brightspace (our LMS), by study period
   const EA_LINKS = [
     { name:'Census dates & enrolment deadlines', url:'https://www.unsw.edu.au/student/managing-your-studies/key-dates/census-date-enrolment-deadlines', when:'Any email about census, dropping without penalty, or an enrolment deadline' },
     { name:'Academic calendar', url:'https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar', when:'When a student asks when a period starts or finishes' },
@@ -10436,34 +10436,30 @@ ${cardsHTML}
     { name:'Student Essentials module', url:'https://www.unsw.edu.au/student/getting-started/first-year-checklist/student-essentials-module', when:'Chasing the Student Essentials module' },
     { name:'Deferment', url:'https://www.unsw.edu.au/student/getting-started/first-year-checklist/accepting-your-offer/defer', when:'A student who HAS AN OFFER but has not started yet and wants to push their start back. This is deferment, not program leave. Only valid before the census date of the term they were offered' },
     { name:'Program leave', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/changing-your-enrolment/discontinuation-leave', when:'A CONTINUING student who has already completed at least one teaching period and wants a break of up to a year, or an offer holder who has missed the deferment deadline. Never offer this as the opening option' },
-    { name:'Moodle', url:'https://moodle.telt.unsw.edu.au/login/index.php', when:'Sending them straight to the LMS. Check the unit is not on Canvas first' }];
+    { name:'Moodle', url:'https://moodle.telt.unsw.edu.au/login/index.php', when:'Sending them straight to the LMS. Check the unit is not on Brightspace first' }];
 
-  const CANVAS_COURSES = {
-    'H5 26': [
-      { code:'ZZCA8147', name:'Business of Managing Projects' },
-      { code:'ZZCA8303', name:'Project Management Body of Knowledge' },
-      { code:'ZZLJ8100', name:'Law, Regulation and Ethics' },
-      { code:'ZZBU0031', name:'AI Fluency' }
-    ],
-    'H6 26': [
-      { code:'ZZBU0032', name:'Responsible AI for Business and Society', status:'New' },
-      { code:'ZZCA8203', name:'Project Change Management',               status:'New' },
-      { code:'ZZCA8302', name:'Project Administration',                  status:'Rollover' },
-      { code:'ZZCO5001', name:'Foundational Counselling Skills',         status:'New' },
-      { code:'ZZSC5113', name:'Behavioural Science and Decision Making', status:'New' }
+  const BRIGHTSPACE_COURSES = {
+    'H1 27': [
+      { code:'ZZBU0033', name:'Developing Strategy for AI' },
+      { code:'ZZBU6502', name:'Analytics and Business' },
+      { code:'ZZCA8101', name:'Strategic Leadership' },
+      { code:'ZZCA8301', name:'Project Risk Management' },
+      { code:'ZZCO5004', name:'Counselling in a Diverse World' },
+      { code:'ZZLJ8211', name:'Corporate Governance and Leadership' },
+      { code:'ZZHE5001', name:'Healthcare Governance for Project Management' }
     ]
   };
 
-  function isCanvasCourse(sp, code) {
-    return (CANVAS_COURSES[sp] || []).some(c => c.code === code);
+  function isBrightspaceCourse(sp, code) {
+    return (BRIGHTSPACE_COURSES[sp] || []).some(c => c.code === code);
   }
 
-  function buildCanvasPanel(sp) {
-    const terms = Object.keys(CANVAS_COURSES);
-    const total = terms.reduce((s, t) => s + CANVAS_COURSES[t].length, 0);
+  function buildBrightspacePanel(sp) {
+    const terms = Object.keys(BRIGHTSPACE_COURSES);
+    const total = terms.reduce((s, t) => s + BRIGHTSPACE_COURSES[t].length, 0);
     if (!total) return '';
     const groups = terms.map(t => {
-      const list = CANVAS_COURSES[t];
+      const list = BRIGHTSPACE_COURSES[t];
       if (!list.length) return '';
       const tLabel = t.split(' ')[0] + ' 20' + t.split(' ')[1];
       const isCurrent = t === sp;
@@ -10480,8 +10476,8 @@ ${cardsHTML}
     }).join('');
     return `<div style="grid-column:1/-1;background:#fff7f5;border:1px solid #f6c9bd;border-left:4px solid #e4060f;border-radius:10px;padding:14px 16px;margin-bottom:6px;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-        <span style="font-size:0.8rem;font-weight:800;color:#b91c1c;">🎨 Offered in Canvas (LMS)</span>
-        <span style="font-size:0.66rem;color:#9ca3af;">${total} courses across ${terms[0].split(' ')[0]}–${terms[terms.length-1].split(' ')[0]} 20${terms[0].split(' ')[1]}</span>
+        <span style="font-size:0.8rem;font-weight:800;color:#b91c1c;">Running in Brightspace (LMS), not Moodle</span>
+        <span style="font-size:0.66rem;color:#9ca3af;">${total} course${total!==1?'s':''} · ${terms.map(t => t.split(' ')[0] + ' 20' + t.split(' ')[1]).join(', ')}</span>
       </div>
       ${groups}
     </div>`;
@@ -10544,7 +10540,7 @@ ${cardsHTML}
             <div class="dr-name">${u.name}</div>
           </div>
           ${isHighDrop ? `<span class="dr-high-badge">⚠️ High Drop Risk</span>` : ''}
-          ${isCanvasCourse(sp, u.code) ? `<span style="display:inline-block;margin-top:4px;background:#fff1ee;color:#b91c1c;border:1px solid #f6c9bd;border-radius:4px;padding:1px 7px;font-size:0.58rem;font-weight:700;white-space:nowrap;">🎨 In Canvas</span>` : ''}
+          ${isBrightspaceCourse(sp, u.code) ? `<span style="display:inline-block;margin-top:4px;background:#fff1ee;color:#b91c1c;border:1px solid #f6c9bd;border-radius:4px;padding:1px 7px;font-size:0.58rem;font-weight:700;white-space:nowrap;">In Brightspace</span>` : ''}
         </div>
         <div style="flex-shrink:0;text-align:right;min-width:95px;">
           <div class="dr-field-label" style="margin-bottom:4px;white-space:nowrap;">${spLabel}</div>
@@ -10598,8 +10594,8 @@ ${cardsHTML}
     if (srch) srch.value = '';
     if (!sp) { grid.innerHTML = '<div class="dr-empty">Select a study period to see units running that hex.</div>'; return; }
     const units = getUnitsForSP(sp);
-    const canvasHtml = buildCanvasPanel(sp);
-    if (!units.length) { grid.innerHTML = canvasHtml + '<div class="dr-empty">No units found for ' + sp.split(' ')[0] + ' 20' + sp.split(' ')[1] + '.</div>'; return; }
+    const bsHtml = buildBrightspacePanel(sp);
+    if (!units.length) { grid.innerHTML = bsHtml + '<div class="dr-empty">No units found for ' + sp.split(' ')[0] + ' 20' + sp.split(' ')[1] + '.</div>'; return; }
 
     // Filter out units with a known drop rate of 5% or lower
     const filteredUnits = units.filter(u => {
@@ -10607,7 +10603,7 @@ ${cardsHTML}
       return rate === null || rate > 5; // keep unknowns and anything above 5%
     });
 
-    if (!filteredUnits.length) { grid.innerHTML = canvasHtml + '<div class="dr-empty">No units with a drop rate above 5% for this period.</div>'; return; }
+    if (!filteredUnits.length) { grid.innerHTML = bsHtml + '<div class="dr-empty">No units with a drop rate above 5% for this period.</div>'; return; }
 
     // Group by primary program
     const byProgram = {};
@@ -10639,7 +10635,7 @@ ${cardsHTML}
       progUnits.forEach(u => grid.appendChild(buildDrCard(u, sp)));
     });
 
-    grid.insertAdjacentHTML('afterbegin', canvasHtml);
+    grid.insertAdjacentHTML('afterbegin', bsHtml);
   }
 
   function initDropRate() {
@@ -12197,7 +12193,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-09";
+  const HUB_BUILD = "2026-12-15-10";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
