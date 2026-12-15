@@ -1099,7 +1099,17 @@
     .ai-cbox textarea { width:100%; box-sizing:border-box; border:1px solid #d1d5db; border-radius:7px; padding:8px 10px;
       font-family:inherit; font-size:0.78rem; color:#1f2937; line-height:1.5; resize:vertical; min-height:62px; background:#fff; }
     .ai-cbox textarea:focus { outline:none; border-color:#0369a1; box-shadow:0 0 0 3px rgba(3,105,161,0.12); }
-    .ai-cbox-acts { display:flex; gap:6px; margin-top:7px; }
+    .ai-cbox-acts { display:flex; align-items:center; gap:6px; margin-top:7px; flex-wrap:wrap; }
+    .ai-cbox-h { font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#6b7280; margin-bottom:4px; }
+    .ai-closebox { border-color:#a7f3d0; background:#f6fdf9; }
+    .hub-lbl { display:block; font-size:0.68rem; font-weight:700; color:#4b5563; margin:7px 0 3px; }
+    .hub-lbl i { font-style:normal; font-weight:600; color:#9ca3af; }
+    .hub-name { border:1px solid #d1d5db; border-radius:7px; padding:5px 9px; font-family:inherit; font-size:0.76rem;
+      color:#1f2937; background:#fff; width:180px; box-sizing:border-box; }
+    .hub-name:focus { outline:none; border-color:#0369a1; box-shadow:0 0 0 3px rgba(3,105,161,0.12); }
+    .hub-name.need { border-color:#ef4444; box-shadow:0 0 0 3px rgba(239,68,68,0.15); }
+    .hub-as { margin-left:auto; display:flex; align-items:center; gap:6px; font-size:0.68rem; color:#6b7280; }
+    .hub-as .hub-name { width:150px; padding:4px 8px; font-size:0.72rem; }
     .ai-cbox-acts button { border:1px solid #e5e7eb; background:#fff; border-radius:6px; font-size:0.68rem; font-weight:700; padding:4px 11px; cursor:pointer; color:#4b5563; font-family:inherit; }
     .ai-cbox-acts button.go { border-color:#10b981; color:#047857; font-weight:800; }
     .ai-cbox-acts button.go:hover { background:#10b981; color:#fff; }
@@ -12186,7 +12196,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-04";
+  const HUB_BUILD = "2026-12-15-05";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12355,6 +12365,7 @@ ${cardsHTML}
   let aiPick = null;
   let aiOpen = {};
   let aiCmt = {};
+  let aiClose = {};
 
   function aiEsc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -12364,6 +12375,32 @@ ${cardsHTML}
     return aiEsc(s).replace(/(https?:\/\/[^\s]+)/g, function (u) {
       return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
     });
+  }
+
+  let hubName = '';
+  try { hubName = localStorage.getItem('unsw-me') || ''; } catch (e) {}
+
+  function hubNameField() {
+    return '<input class="hub-name" list="hub-ssas" data-hubname value="' + aiEsc(hubName) + '" placeholder="Your name">';
+  }
+
+  function hubTakeName() {
+    const n = (hubName || '').trim();
+    if (!n) {
+      const fld = document.querySelector('[data-hubname]');
+      if (fld) { fld.classList.add('need'); fld.focus(); }
+      return '';
+    }
+    try { localStorage.setItem('unsw-me', n); } catch (e) {}
+    return n;
+  }
+
+  function hubNameInput(e) {
+    const fld = e.target.closest('[data-hubname]');
+    if (!fld) return false;
+    hubName = fld.value;
+    fld.classList.remove('need');
+    return true;
   }
 
   function aiMe() {
@@ -12558,7 +12595,17 @@ ${cardsHTML}
           ? '<div class="ai-cbox"><textarea data-aicdraft="' + i.id + '" rows="3" placeholder="Add a comment for the team">' +
               aiEsc(aiCmt[i.id]) + '</textarea><div class="ai-cbox-acts">' +
               '<button class="go" data-aicsave="' + i.id + '">Save comment</button>' +
-              '<button data-aiccancel="' + i.id + '">Cancel</button></div></div>'
+              '<button data-aiccancel="' + i.id + '">Cancel</button>' +
+              '<span class="hub-as">as ' + hubNameField() + '</span></div></div>'
+          : '') +
+        (aiClose[i.id]
+          ? '<div class="ai-cbox ai-closebox"><div class="ai-cbox-h">Closing this off</div>' +
+              '<label class="hub-lbl">Closed off by</label>' + hubNameField() +
+              '<label class="hub-lbl">What happened? <i>optional</i></label>' +
+              '<textarea data-aiclnote="' + i.id + '" rows="2" placeholder="For example, completed FDS in H5">' +
+              aiEsc(aiClose[i.id].note || '') + '</textarea><div class="ai-cbox-acts">' +
+              '<button class="go" data-aiclok="' + i.id + '">Mark done</button>' +
+              '<button data-aiclcancel="' + i.id + '">Cancel</button></div></div>'
           : '') +
         '<div class="ai-foot">' +
           '<span>' + (i.action ? aiEsc(i.action) + ' \u00b7 ' + aiEsc(i.reason) + ' \u00b7 Online Acceptance Process'
@@ -12594,10 +12641,24 @@ ${cardsHTML}
     }).join('');
   }
 
+  function aiConfirmClose(id) {
+    const who = hubTakeName();
+    if (!who) return;
+    const rec = aiRec(id);
+    const note = ((aiClose[id] || {}).note || '').trim();
+    rec.status = 'done';
+    rec.closedBy = who;
+    rec.closedAt = Date.now();
+    rec.comments.push({ by: who, text: note ? 'Closed off. ' + note : 'Closed off.', ts: Date.now() });
+    if (!rec.assignee) rec.assignee = who;
+    delete aiClose[id];
+    aiSave(); aiRender();
+  }
+
   function aiSaveCmt(id) {
     const text = (aiCmt[id] || '').trim();
     if (!text) return;
-    const me = aiMe();
+    const me = hubTakeName();
     if (!me) return;
     aiRec(id).comments.push({ by: me, text: text, ts: Date.now() });
     delete aiCmt[id];
@@ -12605,6 +12666,10 @@ ${cardsHTML}
   }
 
   function initActions() {
+    if (!document.getElementById('hub-ssas')) {
+      document.body.insertAdjacentHTML('beforeend', '<datalist id="hub-ssas">' +
+        NB_SSAS.map(function (p) { return '<option value="' + aiEsc(p) + '"></option>'; }).join('') + '</datalist>');
+    }
     if (!document.getElementById('ai-list')) return;
 
     document.getElementById('ai-filters').addEventListener('click', function (e) {
@@ -12661,7 +12726,6 @@ ${cardsHTML}
       if (cm) {
         const cid = cm.dataset.aicmt;
         if (aiCmt[cid] !== undefined) { delete aiCmt[cid]; aiRender(); return; }
-        if (!aiMe()) return;
         aiCmt[cid] = '';
         aiRender();
         const ta = document.querySelector('[data-aicdraft="' + cid + '"]');
@@ -12675,32 +12739,46 @@ ${cardsHTML}
       const cc = e.target.closest('[data-aiccancel]');
       if (cc) { delete aiCmt[cc.dataset.aiccancel]; aiRender(); return; }
 
+      const ok = e.target.closest('[data-aiclok]');
+      if (ok) { aiConfirmClose(ok.dataset.aiclok); return; }
+
+      const cx = e.target.closest('[data-aiclcancel]');
+      if (cx) { delete aiClose[cx.dataset.aiclcancel]; aiRender(); return; }
+
       const st = e.target.closest('[data-aistat]');
       if (st) {
         const parts = st.dataset.aistat.split('|');
+        if (parts[1] === 'done') {
+          if (aiClose[parts[0]]) { delete aiClose[parts[0]]; aiRender(); return; }
+          aiClose[parts[0]] = { note: '' };
+          aiRender();
+          const fld = document.querySelector('[data-aiclnote="' + parts[0] + '"]');
+          if (fld) fld.focus();
+          return;
+        }
         const rec = aiRec(parts[0]);
         rec.status = parts[1];
-        if (parts[1] === 'done') {
-          const who = prompt('Closed off by? (your name)', rec.closedBy || localStorage.getItem('unsw-me') || '');
-          if (who === null) { rec.status = 'todo'; return; }
-          rec.closedBy = who.trim();
-          rec.closedAt = Date.now();
-          rec.comments.push({ by: rec.closedBy || 'Unknown', text: 'Closed off.', ts: Date.now() });
-          if (rec.closedBy && !rec.assignee) rec.assignee = rec.closedBy;
-        } else {
-          rec.closedBy = '';
-          rec.closedAt = 0;
-        }
+        rec.closedBy = '';
+        rec.closedAt = 0;
         aiSave(); aiRender();
       }
     });
 
     document.getElementById('ai-list').addEventListener('input', function (e) {
+      if (hubNameInput(e)) return;
+      const cl = e.target.closest('[data-aiclnote]');
+      if (cl) { if (aiClose[cl.dataset.aiclnote]) aiClose[cl.dataset.aiclnote].note = cl.value; return; }
       const ta = e.target.closest('[data-aicdraft]');
       if (ta) aiCmt[ta.dataset.aicdraft] = ta.value;
     });
 
     document.getElementById('ai-list').addEventListener('keydown', function (e) {
+      const cl = e.target.closest('[data-aiclnote]');
+      if (cl) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aiConfirmClose(cl.dataset.aiclnote); }
+        else if (e.key === 'Escape') { delete aiClose[cl.dataset.aiclnote]; aiRender(); }
+        return;
+      }
       const ta = e.target.closest('[data-aicdraft]');
       if (!ta) return;
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aiSaveCmt(ta.dataset.aicdraft); }
@@ -12710,7 +12788,7 @@ ${cardsHTML}
     setInterval(function () {
       fetch(AI_DB).then(function (r) { return r.json(); }).then(function (d) {
         const next = (d && typeof d === 'object') ? d : {};
-        if (JSON.stringify(next) !== JSON.stringify(aiState)) { aiState = next; if (!Object.keys(aiCmt).length) aiRender(); }
+        if (JSON.stringify(next) !== JSON.stringify(aiState)) { aiState = next; if (!Object.keys(aiCmt).length && !Object.keys(aiClose).length) aiRender(); }
       }).catch(function () {});
     }, 25000);
 
@@ -12731,6 +12809,7 @@ ${cardsHTML}
   let ciQuery = '';
   let ciEditId = null;
   let ciCmt = {};
+  let ciCloseBox = {};
 
   function ciEsc(s) {
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -12829,7 +12908,19 @@ ${cardsHTML}
           ? '<div class="ai-cbox"><textarea data-cicdraft="' + i.id + '" rows="3" placeholder="Add a comment for the team">' +
               ciEsc(ciCmt[i.id]) + '</textarea><div class="ai-cbox-acts">' +
               '<button class="go" data-cicsave="' + i.id + '">Save comment</button>' +
-              '<button data-ciccancel="' + i.id + '">Cancel</button></div></div>'
+              '<button data-ciccancel="' + i.id + '">Cancel</button>' +
+              '<span class="hub-as">as ' + hubNameField() + '</span></div></div>'
+          : '') +
+        (ciCloseBox[i.id]
+          ? '<div class="ai-cbox ai-closebox"><div class="ai-cbox-h">' +
+              (ciCloseBox[i.id].to === 'noissue' ? 'Marking this as not an issue' : 'Marking this resolved') + '</div>' +
+              '<label class="hub-lbl">Signed off by</label>' + hubNameField() +
+              '<label class="hub-lbl">What happened? <i>optional</i></label>' +
+              '<textarea data-ciclnote="' + i.id + '" rows="2" placeholder="For example, UNSW updated the carousel">' +
+              ciEsc(ciCloseBox[i.id].note || '') + '</textarea><div class="ai-cbox-acts">' +
+              '<button class="go" data-ciclok="' + i.id + '">' +
+              (ciCloseBox[i.id].to === 'noissue' ? 'Not an issue' : 'Mark resolved') + '</button>' +
+              '<button data-ciclcancel="' + i.id + '">Cancel</button></div></div>'
           : '') +
         '<div class="ci-foot">' +
           '<span>' + ciEsc(i.by || 'Unknown') + (when ? ' \u00b7 ' + when : '') + '</span>' +
@@ -12854,10 +12945,24 @@ ${cardsHTML}
     return Array.isArray(c) ? c.filter(Boolean) : (c && typeof c === 'object' ? Object.values(c) : []);
   }
 
+  function ciConfirmClose(id) {
+    const it = ciItems[id];
+    const c = ciCloseBox[id];
+    if (!it || !c) return;
+    const who = hubTakeName();
+    if (!who) return;
+    const note = (c.note || '').trim();
+    it.status = c.to;
+    it.closedBy = who;
+    if (note) it.comments = ciComments(it).concat([{ by: who, text: note, ts: Date.now() }]);
+    delete ciCloseBox[id];
+    ciSave(); ciRender();
+  }
+
   function ciSaveCmt(id) {
     const text = (ciCmt[id] || '').trim();
     if (!text || !ciItems[id]) return;
-    const me = aiMe();
+    const me = hubTakeName();
     if (!me) return;
     ciItems[id].comments = ciComments(ciItems[id]).concat([{ by: me, text: text, ts: Date.now() }]);
     delete ciCmt[id];
@@ -12939,7 +13044,6 @@ ${cardsHTML}
       if (cm) {
         const cid = cm.dataset.cicmt;
         if (ciCmt[cid] !== undefined) { delete ciCmt[cid]; ciRender(); return; }
-        if (!aiMe()) return;
         ciCmt[cid] = '';
         ciRender();
         const ta = document.querySelector('[data-cicdraft="' + cid + '"]');
@@ -12958,18 +13062,22 @@ ${cardsHTML}
         if (!it) return;
         const closing = (parts[1] === 'resolved' || parts[1] === 'noissue');
         if (closing) {
-          // A cancelled prompt, or one the browser has blocked after a few
-          // dialogs, used to throw the whole change away and leave the item
-          // sitting in Still open. Take the name if we get one, carry on
-          // either way.
-          let who = null;
-          try { who = prompt('Signed off by? (your name)', it.closedBy || localStorage.getItem('unsw-me') || ''); } catch (e) { who = null; }
-          it.closedBy = (who === null) ? (it.closedBy || '') : who.trim();
-        } else { it.closedBy = ''; }
+          if (ciCloseBox[parts[0]] && ciCloseBox[parts[0]].to === parts[1]) { delete ciCloseBox[parts[0]]; ciRender(); return; }
+          ciCloseBox[parts[0]] = { to: parts[1], note: (ciCloseBox[parts[0]] || {}).note || '' };
+          ciRender();
+          const fld = document.querySelector('[data-ciclnote="' + parts[0] + '"]');
+          if (fld) fld.focus();
+          return;
+        }
+        it.closedBy = '';
         it.status = parts[1];
         ciSave(); ciRender();
         return;
       }
+      const cok = e.target.closest('[data-ciclok]');
+      if (cok) { ciConfirmClose(cok.dataset.ciclok); return; }
+      const ccx = e.target.closest('[data-ciclcancel]');
+      if (ccx) { delete ciCloseBox[ccx.dataset.ciclcancel]; ciRender(); return; }
       const ed = e.target.closest('[data-ciedit]');
       if (ed) { ciOpen(ed.dataset.ciedit); return; }
       const del = e.target.closest('[data-cidel]');
@@ -12983,11 +13091,20 @@ ${cardsHTML}
     });
 
     document.getElementById('ci-list').addEventListener('input', e => {
+      if (hubNameInput(e)) return;
+      const cl = e.target.closest('[data-ciclnote]');
+      if (cl) { if (ciCloseBox[cl.dataset.ciclnote]) ciCloseBox[cl.dataset.ciclnote].note = cl.value; return; }
       const ta = e.target.closest('[data-cicdraft]');
       if (ta) ciCmt[ta.dataset.cicdraft] = ta.value;
     });
 
     document.getElementById('ci-list').addEventListener('keydown', e => {
+      const cl = e.target.closest('[data-ciclnote]');
+      if (cl) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ciConfirmClose(cl.dataset.ciclnote); }
+        else if (e.key === 'Escape') { delete ciCloseBox[cl.dataset.ciclnote]; ciRender(); }
+        return;
+      }
       const ta = e.target.closest('[data-cicdraft]');
       if (!ta) return;
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ciSaveCmt(ta.dataset.cicdraft); }
@@ -12997,7 +13114,7 @@ ${cardsHTML}
     setInterval(() => {
       fetch(CI_DB).then(r => r.json()).then(d => {
         const next = (d && typeof d === 'object') ? d : {};
-        if (JSON.stringify(next) !== JSON.stringify(ciItems)) { ciItems = next; if (!Object.keys(ciCmt).length) ciRender(); }
+        if (JSON.stringify(next) !== JSON.stringify(ciItems)) { ciItems = next; if (!Object.keys(ciCmt).length && !Object.keys(ciCloseBox).length) ciRender(); }
       }).catch(() => {});
     }, 25000);
 
