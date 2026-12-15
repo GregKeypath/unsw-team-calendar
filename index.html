@@ -12186,7 +12186,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-03";
+  const HUB_BUILD = "2026-12-15-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12730,6 +12730,7 @@ ${cardsHTML}
   let ciProg = 'all';
   let ciQuery = '';
   let ciEditId = null;
+  let ciCmt = {};
 
   function ciEsc(s) {
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -12820,10 +12821,21 @@ ${cardsHTML}
           '<div class="ci-side"><b>Other source says</b><span>' + (ciEsc(i.other) || '\u2014') + '</span></div>' +
         '</div>' +
         (i.notes ? '<div class="ci-notes">' + ciEsc(i.notes) + '</div>' : '') +
+        (ciComments(i).length ? '<div class="ai-cmts">' + ciComments(i).map(c =>
+          '<div class="ai-cmt"><i>' + ciEsc(c.by || 'Unknown') + ' · ' +
+          new Date(c.ts || 0).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) +
+          '</i>' + ciEsc(c.text) + '</div>').join('') + '</div>' : '') +
+        (ciCmt[i.id] !== undefined
+          ? '<div class="ai-cbox"><textarea data-cicdraft="' + i.id + '" rows="3" placeholder="Add a comment for the team">' +
+              ciEsc(ciCmt[i.id]) + '</textarea><div class="ai-cbox-acts">' +
+              '<button class="go" data-cicsave="' + i.id + '">Save comment</button>' +
+              '<button data-ciccancel="' + i.id + '">Cancel</button></div></div>'
+          : '') +
         '<div class="ci-foot">' +
           '<span>' + ciEsc(i.by || 'Unknown') + (when ? ' \u00b7 ' + when : '') + '</span>' +
           (i.closedBy ? '<span>\u00b7 signed off by ' + ciEsc(i.closedBy) + '</span>' : '') +
           '<span class="ci-acts">' +
+            '<button data-cicmt="' + i.id + '">Comment</button>' +
             (done ? '' : '<button data-cistat="' + i.id + '|unsw">With UNSW</button>') +
             (done ? '' : '<button data-cistat="' + i.id + '|sdit">With SDIT</button>') +
             (done ? '<button data-cistat="' + i.id + '|open">Reopen</button>'
@@ -12835,6 +12847,21 @@ ${cardsHTML}
         '</div>' +
       '</div>';
     }).join('');
+  }
+
+  function ciComments(i) {
+    const c = i && i.comments;
+    return Array.isArray(c) ? c.filter(Boolean) : (c && typeof c === 'object' ? Object.values(c) : []);
+  }
+
+  function ciSaveCmt(id) {
+    const text = (ciCmt[id] || '').trim();
+    if (!text || !ciItems[id]) return;
+    const me = aiMe();
+    if (!me) return;
+    ciItems[id].comments = ciComments(ciItems[id]).concat([{ by: me, text: text, ts: Date.now() }]);
+    delete ciCmt[id];
+    ciSave(); ciRender();
   }
 
   function ciOpen(id) {
@@ -12881,7 +12908,8 @@ ${cardsHTML}
         by: v('ci-f-by'), carousel: v('ci-f-carousel'), other: v('ci-f-other'),
         notes: v('ci-f-notes'), status: status,
         ts: prev.ts || Date.now(),
-        closedBy: prev.closedBy || ''
+        closedBy: prev.closedBy || '',
+        comments: ciComments(prev)
       };
       ciSave(); ciClose(); ciRender();
     });
@@ -12907,6 +12935,22 @@ ${cardsHTML}
     });
 
     document.getElementById('ci-list').addEventListener('click', e => {
+      const cm = e.target.closest('[data-cicmt]');
+      if (cm) {
+        const cid = cm.dataset.cicmt;
+        if (ciCmt[cid] !== undefined) { delete ciCmt[cid]; ciRender(); return; }
+        if (!aiMe()) return;
+        ciCmt[cid] = '';
+        ciRender();
+        const ta = document.querySelector('[data-cicdraft="' + cid + '"]');
+        if (ta) ta.focus();
+        return;
+      }
+      const cs = e.target.closest('[data-cicsave]');
+      if (cs) { ciSaveCmt(cs.dataset.cicsave); return; }
+      const cc = e.target.closest('[data-ciccancel]');
+      if (cc) { delete ciCmt[cc.dataset.ciccancel]; ciRender(); return; }
+
       const st = e.target.closest('[data-cistat]');
       if (st) {
         const parts = st.dataset.cistat.split('|');
@@ -12938,10 +12982,22 @@ ${cardsHTML}
       }
     });
 
+    document.getElementById('ci-list').addEventListener('input', e => {
+      const ta = e.target.closest('[data-cicdraft]');
+      if (ta) ciCmt[ta.dataset.cicdraft] = ta.value;
+    });
+
+    document.getElementById('ci-list').addEventListener('keydown', e => {
+      const ta = e.target.closest('[data-cicdraft]');
+      if (!ta) return;
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ciSaveCmt(ta.dataset.cicdraft); }
+      else if (e.key === 'Escape') { delete ciCmt[ta.dataset.cicdraft]; ciRender(); }
+    });
+
     setInterval(() => {
       fetch(CI_DB).then(r => r.json()).then(d => {
         const next = (d && typeof d === 'object') ? d : {};
-        if (JSON.stringify(next) !== JSON.stringify(ciItems)) { ciItems = next; ciRender(); }
+        if (JSON.stringify(next) !== JSON.stringify(ciItems)) { ciItems = next; if (!Object.keys(ciCmt).length) ciRender(); }
       }).catch(() => {});
     }, 25000);
 
