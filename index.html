@@ -12196,7 +12196,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-15-05";
+  const HUB_BUILD = "2026-12-15-06";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -12853,18 +12853,22 @@ ${cardsHTML}
     if (fl) fl.innerHTML = tabs.map(t =>
       '<button class="ci-fbtn' + (ciFilter === t[0] ? ' active' : '') + '" data-cif="' + t[0] + '">' + t[1] + '</button>').join('');
 
-    const progs = [...new Set(all.map(i => i.program).filter(Boolean))].sort();
+    let byStatus = all;
+    if (ciFilter === 'live') byStatus = all.filter(i => i.status === 'open' || i.status === 'unsw' || i.status === 'sdit');
+    else if (ciFilter !== 'all') byStatus = all.filter(i => i.status === ciFilter);
+    if (ciProg !== 'all' && !byStatus.some(i => i.program === ciProg)) ciProg = 'all';
+
+    const progs = [...new Set(all.map(i => i.program).filter(Boolean))].sort()
+      .filter(p => p === ciProg || byStatus.some(i => i.program === p));
     const pf = document.getElementById('ci-progfilters');
     if (pf) pf.innerHTML = progs.length
-      ? ['<button class="ci-fbtn' + (ciProg === 'all' ? ' active' : '') + '" data-ciprog="all">All programs</button>']
+      ? ['<button class="ci-fbtn' + (ciProg === 'all' ? ' active' : '') + '" data-ciprog="all">All programs ' + byStatus.length + '</button>']
           .concat(progs.map(p =>
             '<button class="ci-fbtn' + (ciProg === p ? ' active' : '') + '" data-ciprog="' + ciEsc(p) + '">' +
-            ciEsc(p) + ' ' + all.filter(i => i.program === p).length + '</button>')).join('')
+            ciEsc(p) + ' ' + byStatus.filter(i => i.program === p).length + '</button>')).join('')
       : '';
 
-    let items = all;
-    if (ciFilter === 'live') items = all.filter(i => i.status === 'open' || i.status === 'unsw' || i.status === 'sdit');
-    else if (ciFilter !== 'all') items = all.filter(i => i.status === ciFilter);
+    let items = byStatus;
     if (ciProg !== 'all') items = items.filter(i => i.program === ciProg);
 
     if (ciQuery) {
@@ -12880,7 +12884,13 @@ ${cardsHTML}
     if (!items.length) {
       list.innerHTML = '<div class="ci-empty">' +
         (ciQuery ? 'Nothing matches \u201c' + ciEsc(ciQuery) + '\u201d. Try Everything as well, in case it is closed.'
-                 : (all.length ? 'Nothing under those filters.' : 'Nothing logged yet. Add the first one.')) + '</div>';
+                 : !all.length ? 'Nothing logged yet. Add the first one.'
+                 : (ciProg !== 'all' && ciFilter !== 'all' && all.some(i => i.program === ciProg))
+                   ? 'Nothing ' + ((tabs.filter(t => t[0] === ciFilter)[0] || ['', 'under that filter'])[1]).toLowerCase() +
+                     ' for ' + ciEsc(ciProg) + '. ' +
+                     (all.filter(i => i.program === ciProg).length === 1 ? 'Its one issue is' : 'Its issues are') +
+                     ' under Everything.'
+                   : 'Nothing under those filters.') + '</div>';
       return;
     }
 
