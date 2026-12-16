@@ -6578,10 +6578,11 @@ draft.slice(0, 6000),
 'RULES',
 '1. Use only what is in the notes. Never invent, assume or infer a fact, an answer or a choice. If the notes do not cover a field, return an empty string for it.',
 '2. Fix spelling and grammar and expand shorthand into short, clear phrases. Write about the student in the third person, for example "Student works full time" or "Explained the SSA role". Keep it brief, as a CRM note, not an essay.',
-'3. Keep every name, date, time, time zone, unit code and number exactly as given. Write dates like "20th January".',
+'3. Keep every name, time, time zone, unit code and number exactly as written, for example "5pm" stays "5pm". Write dates like "20th January".',
 '4. Australian English. Never use em dashes. Never use the word "unfortunately".',
 '5. Choice fields: start the value with exactly one of the allowed options, then add detail after a comma if the notes give any. Only choose an option the notes clearly support; otherwise return an empty string.',
-'6. Put each note under the field it best belongs to. Anything that fits no field goes in "unplaced" as a short phrase. Do not drop anything.',
+'6. Read lines that sit together, such as a heading followed by bullet points, as one thought. For example "RPL", "Check on RPL" and "Emma" mean "Check on RPL with Emma". A name on its own is a person to follow up with, so attach it to the task it sits under.',
+'7. Put each note under the field it best belongs to. Anything that fits no field goes in "unplaced" as a short phrase. Do not drop anything.',
 '',
 'FIELDS (the template line each one fills, and what to return)',
 fields.map(function (r) { return '"' + r.k + '": ' + r.l + (r.ai ? '. Allowed options: ' + r.ai : '') ; }).join('\n'),
@@ -12638,7 +12639,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-16-03";
+  const HUB_BUILD = "2026-12-16-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
