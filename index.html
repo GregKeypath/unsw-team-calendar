@@ -2975,7 +2975,7 @@
       <div class="ea-sub">Type rough notes during the call, in any order. Tidy turns them into the CRM welcome call note. It only uses what you wrote, so anything you did not cover stays blank for you to fill.</div>
       <div class="wcn-grid">
         <div class="ea-card">
-          <div class="ea-card-hd">✍️ Scratch pad <span class="wcn-saved" id="wcn-saved"></span></div>
+          <div class="ea-card-hd">✍️ Scratch pad <span class="wcn-saved" id="wcn-saved"></span><button class="ea-btn-sm" id="wcn-tpl" type="button" title="Adds the CRM welcome call template to your notes so you can fill it in as you go">📄 Add template</button></div>
           <textarea class="ea-textarea wcn-pad" id="wcn-pad" placeholder="Rough is fine. Shorthand, half sentences, any order.&#10;&#10;e.g. career change into data, nervous about maths, works full time + 2 kids, plans to study weekends, enrolled H1 and H2, wants GC first then decide on masters, Perth, best after 5pm"></textarea>
           <div class="wcn-btns">
             <button class="ea-btn" id="wcn-tidy">✨ Tidy into the CRM note</button>
@@ -6583,6 +6583,7 @@ draft.slice(0, 6000),
 '5. Choice fields: start the value with exactly one of the allowed options, then add detail after a comma if the notes give any. Only choose an option the notes clearly support; otherwise return an empty string.',
 '6. Read lines that sit together, such as a heading followed by bullet points, as one thought. For example "RPL", "Check on RPL" and "Emma" mean "Check on RPL with Emma". A name on its own is a person to follow up with, so attach it to the task it sits under.',
 '7. Put each note under the field it best belongs to. Anything that fits no field goes in "unplaced" as a short phrase. Do not drop anything.',
+'8. The notes may be the template itself, partly filled in. Take the adviser\'s answers from it, and treat a line still showing only the options (such as "Y / N") or nothing after the colon as not covered.',
 '',
 'FIELDS (the template line each one fills, and what to return)',
 fields.map(function (r) { return '"' + r.k + '": ' + r.l + (r.ai ? '. Allowed options: ' + r.ai : '') ; }).join('\n'),
@@ -6655,6 +6656,15 @@ notes,
       pad.focus();
       pad.selectionStart = pad.selectionEnd = pad.value.length;
       pad.scrollTop = pad.scrollHeight;
+      wcnLS('wcn-pad', pad.value);
+      wcnSaved();
+    });
+    document.getElementById('wcn-tpl').addEventListener('click', function () {
+      const cur = pad.value.replace(/\s+$/, '');
+      pad.value = (cur ? cur + '\n\n' : '') + wcnBuild({}).replace(/:$/gm, ': ') + '\n';
+      pad.focus();
+      const at = pad.value.indexOf(': ', cur.length);
+      pad.selectionStart = pad.selectionEnd = at > 0 ? at + 2 : pad.value.length;
       wcnLS('wcn-pad', pad.value);
       wcnSaved();
     });
@@ -12639,7 +12649,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-16-04";
+  const HUB_BUILD = "2026-12-16-05";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
