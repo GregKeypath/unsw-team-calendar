@@ -123,7 +123,7 @@
     .tab-btn[data-tab="planner"]::before   { content: '🗺️'; }
     .tab-btn[data-tab="triage"]::before    { content: '🩺'; }
     .tab-btn[data-tab="droprate"]::before  { content: '📉'; }
-    .tab-btn[data-tab="email"]::before     { content: '✉️'; }
+    .tab-btn[data-tab="email"]::before     { content: '🧰'; }
     .tab-btn[data-tab="schedule"]::before  { content: '⏰'; }
     .tab-btn[data-tab="wishlist"]::before  { content: '💡'; }
     .tab-btn[data-tab="actions"]::before   { content: '📋'; }
@@ -2280,6 +2280,40 @@
     /* ── Drop Rate Insight Tab ─────────────────────────── */
 
     /* ── Email Assistant Tab ───────────────────────────── */
+    .aa-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
+    .aa-navbtn { padding:8px 16px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.8rem; font-weight:700; cursor:pointer; font-family:inherit; color:#6b7280; transition:all .12s; }
+    .aa-navbtn:hover { border-color:#1e3a5f; color:#1e3a5f; }
+    .aa-navbtn.active { border-color:#1e3a5f; background:#1e3a5f; color:#fff; }
+    .wcn-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; align-items:start; }
+    @media (max-width:1000px){ .wcn-grid { grid-template-columns:1fr; } }
+    .wcn-pad { min-height:400px; font-size:0.86rem; }
+    .wcn-btns { display:flex; gap:8px; align-items:stretch; }
+    .wcn-btns .ea-btn { flex:1; }
+    .wcn-btns .ea-btn-sm { margin-top:14px; padding:0 16px; font-size:0.76rem; }
+    .wcn-saved { margin-left:auto; text-transform:none; letter-spacing:0; font-weight:600; color:#10b981; font-size:0.68rem; }
+    .wcn-msg { font-size:0.76rem; color:#b45309; margin-top:8px; line-height:1.5; }
+    .wcn-msg:empty { display:none; }
+    .wcn-talk { margin-top:10px; font-size:0.8rem; color:#374151; line-height:1.55; }
+    .wcn-talk-empty { font-size:0.76rem; color:#9ca3af; padding:6px 0; }
+    .wcn-unit-hd { font-size:0.88rem; font-weight:800; color:#16202b; margin-bottom:4px; }
+    .wcn-unit-hd span { color:#1e3a5f; }
+    .wcn-prog { display:inline-block; font-size:0.68rem; font-weight:700; color:#1e3a5f; background:#eef3f9; border-radius:20px; padding:2px 10px; margin-bottom:6px; }
+    .wcn-tp { padding:8px 0; border-top:1px solid #f1f3f6; }
+    .wcn-tp b { display:block; font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin-bottom:2px; }
+    .wcn-tp ul { margin:2px 0 0; padding-left:18px; }
+    .wcn-tp li { margin:1px 0; }
+    .wcn-tp summary { cursor:pointer; font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; }
+    .wcn-cover-hint { font-size:0.7rem; color:#9ca3af; margin:-6px 0 6px; }
+    .wcn-cover h6 { font-size:0.72rem; font-weight:800; color:#1e3a5f; margin:10px 0 3px; }
+    .wcn-cover h6:first-child { margin-top:0; }
+    .wcn-cover button { display:block; width:100%; text-align:left; border:none; background:none; padding:3px 8px; border-radius:6px; font-size:0.77rem; color:#4b5563; cursor:pointer; font-family:inherit; line-height:1.4; }
+    .wcn-cover button:hover { background:#f3f6fa; color:#1e3a5f; }
+    .wcn-cover a { font-size:0.72rem; color:#1e3a5f; padding:3px 8px; display:inline-block; }
+    .wcn-outcard { margin-top:16px; }
+    .wcn-out-hint { font-size:0.74rem; color:#6b7280; margin:-4px 0 10px; }
+    .wcn-out { min-height:460px; font-size:0.84rem; }
+    .wcn-unplaced { margin-top:12px; border:1px solid #fde68a; background:#fffbeb; border-radius:10px; padding:10px 14px; font-size:0.78rem; color:#78350f; line-height:1.5; }
+    .wcn-unplaced ul { margin:4px 0 0; padding-left:18px; }
     .ea-wrap { padding:24px 32px; max-width:1500px; margin:0 auto; }
     .ea-header { display:flex; align-items:center; gap:14px; margin-bottom:6px; flex-wrap:wrap; }
     .ea-header h2 { font-size:1.1rem; font-weight:800; color:#111; margin:0; }
@@ -2524,7 +2558,7 @@
   <button class="tab-btn" data-tab="planner">Course Planner</button>
   <button class="tab-btn" data-tab="triage">Student Triage</button>
   <button class="tab-btn" data-tab="droprate">Historical Drop Rate</button>
-  <button class="tab-btn" data-tab="email">Email Assistant</button>
+  <button class="tab-btn" data-tab="email">Admin Assistant</button>
   <button class="tab-btn" data-tab="schedule">Daily Schedule</button>
   <button class="tab-btn" data-tab="issues">Carousel and DP Issues</button>
   <button class="tab-btn" data-tab="overload">Program Cheat Sheet</button>
@@ -2885,6 +2919,12 @@
     <p>Needs the MBS resource links, policy rules and subject names before it can write anything safe.</p>
   </div>
   <div class="ea-wrap">
+    <div class="aa-nav" id="aa-nav">
+      <button class="aa-navbtn active" data-aasec="email">✉️ Email Assistant</button>
+      <button class="aa-navbtn" data-aasec="answers">📋 Common Answers</button>
+      <button class="aa-navbtn" data-aasec="wc">📞 Welcome Call Notes</button>
+    </div>
+    <div class="aa-sec" id="aa-sec-email">
     <div class="ea-header">
       <h2>Email Assistant</h2>
     </div>
@@ -2920,6 +2960,44 @@
         <div id="ea-output">
           <div class="ea-out-empty">Your rewritten email will appear here,<br>along with what changed and why.</div>
         </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="aa-sec" id="aa-sec-answers" hidden>
+      <div class="ea-header"><h2>Common Answers</h2></div>
+      <div class="ea-sub">Ready-made answers to the questions students ask most, to copy straight into an email or chat.</div>
+      <div class="ea-card"><div class="ea-out-empty">Coming soon.<br>Greg is putting the answers together.</div></div>
+    </div>
+
+    <div class="aa-sec" id="aa-sec-wc" hidden>
+      <div class="ea-header"><h2>Welcome Call Notes</h2></div>
+      <div class="ea-sub">Type rough notes during the call, in any order. Tidy turns them into the CRM welcome call note. It only uses what you wrote, so anything you did not cover stays blank for you to fill.</div>
+      <div class="wcn-grid">
+        <div class="ea-card">
+          <div class="ea-card-hd">✍️ Scratch pad <span class="wcn-saved" id="wcn-saved"></span></div>
+          <textarea class="ea-textarea wcn-pad" id="wcn-pad" placeholder="Rough is fine. Shorthand, half sentences, any order.&#10;&#10;e.g. career change into data, nervous about maths, works full time + 2 kids, plans to study weekends, enrolled H1 and H2, wants GC first then decide on masters, Perth, best after 5pm"></textarea>
+          <div class="wcn-btns">
+            <button class="ea-btn" id="wcn-tidy">✨ Tidy into the CRM note</button>
+            <button class="ea-btn-sm" id="wcn-new">New call</button>
+          </div>
+          <div class="wcn-msg" id="wcn-msg"></div>
+        </div>
+        <div class="ea-card">
+          <div class="ea-card-hd">🎓 First unit</div>
+          <input class="ea-input" id="wcn-unit" list="wcn-units" placeholder="Search by code or name, e.g. ZZBU6501 or data" autocomplete="off">
+          <datalist id="wcn-units"></datalist>
+          <div class="wcn-talk" id="wcn-talk"></div>
+          <div class="ea-card-hd" style="margin-top:18px;">✅ Cover on the call</div>
+          <div class="wcn-cover-hint">Click an item to add it to your notes.</div>
+          <div class="wcn-cover" id="wcn-cover"></div>
+        </div>
+      </div>
+      <div class="ea-card wcn-outcard" id="wcn-outcard" hidden>
+        <div class="ea-card-hd"><span>📋 CRM note</span><button class="ea-btn-sm" id="wcn-copy" style="margin-left:auto;">📋 Copy note</button></div>
+        <div class="wcn-out-hint">Check it, fill any blanks, then paste it into the CRM. You can edit it here.</div>
+        <textarea class="ea-textarea wcn-out" id="wcn-out"></textarea>
+        <div id="wcn-unplaced"></div>
       </div>
     </div>
   </div>
@@ -6332,9 +6410,292 @@ draft.slice(0, 6000),
     document.getElementById('ea-copy').style.display = '';
   }
 
+  const WCN_TEMPLATE = [
+    { h:'Settling in', rows:[
+      { k:'motivation', s:'Motivation', l:"Motivation / what's driving them (confirm from SEA notes)" },
+      { k:'feeling', s:'How they feel about starting', l:"How they're feeling about starting" },
+      { k:'ssaRole', s:'SSA role explained', l:'SSA role – ongoing, after census support' } ]},
+    { h:'Retention notes', rows:[
+      { k:'concerns', s:'Concerns', l:'Concerns raised (work / family / time / online study)' },
+      { k:'time', s:'Time commitment', l:'Time commitment 20+ hours per week (25+ Cyber Security), how will they manage this' },
+      { raw:'(First course will be a bit more, while they settle in)' },
+      { k:'support', s:'Support discussed', l:'Support discussed', plain:true } ]},
+    { h:'Study plan', rows:[
+      { k:'degreePath', s:'Degree path and RPL', l:"Degree path reviewed (check for RPL's on MyPlan)", blank:'Y / N', ai:'Y | N' },
+      { k:'enrolment', s:'Enrolment', l:'Enrolment (all hexamesters)', blank:'Confirmed / Pending / Not done', ai:'Confirmed | Pending | Not done' },
+      { k:'gcMasters', s:'GC to Masters', l:'GC → Masters intention', blank:'Interested / Not Interested (Reason) / Undecided', ai:'Interested | Not Interested (put the reason in brackets) | Undecided' } ]},
+    { h:'Next steps', rows:[
+      { k:'timezone', s:'Time zone and best time', l:'Time zone / best contact time' },
+      { k:'studentTodo', s:'Student to-do', l:'Student to-do' },
+      { k:'ssaTodo', s:'SSA to-do', l:'SSA to-do' },
+      { k:'nextCall', s:'Next call', l:'Next call booked (date/time)', blank:'Y / N', ai:'Y | N, then the date and time if given' } ]},
+    { h:'Confirm from SEA Handover Notes/Reminder to student.', rows:[
+      { k:'emailLms', s:'Email and LMS access', l:'Email + LMS access', blank:'Y / N', ai:'Y | N' },
+      { k:'welcomePack', s:'Welcome Pack', l:'Welcome Pack received', blank:'Y / N', ai:'Y | N' },
+      { k:'webinar', s:'Webinars', l:'Registered for Welcome & Making Connections Webinar (Excluding Psych students for MC)' } ]}
+  ];
+  const WCN_EMAIL_LINK = 'https://my.unswcollege.edu.au/tne/account-activation/activate-your-student-email-account';
+  let wcnSaveT = null;
+
+  function wcnLS(k, v) {
+    try {
+      if (v === undefined) return localStorage.getItem(k) || '';
+      if (v === null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v);
+    } catch (e) {}
+    return '';
+  }
+
+  function wcnCode(v) {
+    const m = String(v || '').toUpperCase().match(/ZZ[A-Z]{2}\d{4}/);
+    return m && COURSE_INFO[m[0]] ? m[0] : '';
+  }
+
+  function wcnProgramsFor(code) {
+    const out = [];
+    if (!code || typeof PLANNER_PROGRAMS === 'undefined') return out;
+    Object.keys(PLANNER_PROGRAMS).forEach(function (p) {
+      const hit = (PLANNER_PROGRAMS[p].cats || []).some(function (c) {
+        return Object.values(c.items || {}).some(function (arr) {
+          return (arr || []).some(function (x) { return String(x).indexOf(code) === 0; });
+        });
+      });
+      if (hit) out.push(p);
+    });
+    return out;
+  }
+
+  function wcnProgram() {
+    const code = wcnCode(document.getElementById('wcn-unit').value);
+    const progs = wcnProgramsFor(code);
+    const saved = wcnLS('wcn-prog');
+    return progs.indexOf(saved) >= 0 ? saved : (progs[0] || '');
+  }
+
+  function wcnTalk() {
+    const box = document.getElementById('wcn-talk');
+    const code = wcnCode(document.getElementById('wcn-unit').value);
+    if (!code) { box.innerHTML = '<div class="wcn-talk-empty">Pick the student\'s first unit to see talking points for it.</div>'; return; }
+    const ci = COURSE_INFO[code];
+    const progs = wcnProgramsFor(code);
+    const prog = wcnProgram();
+    let h = '<div class="wcn-unit-hd"><span>' + code + '</span> ' + eaEsc(ci.name) + '</div>';
+    if (progs.length > 1) {
+      h += '<label class="ea-label" for="wcn-prog">Which program is the student in?</label><select class="ea-select" id="wcn-prog">' +
+        progs.map(function (p) { return '<option' + (p === prog ? ' selected' : '') + '>' + eaEsc(p) + '</option>'; }).join('') + '</select>';
+    } else if (prog) {
+      h += '<span class="wcn-prog">' + eaEsc(prog) + '</span>';
+    }
+    const tp = function (t, body) { h += '<div class="wcn-tp"><b>' + t + '</b>' + body + '</div>'; };
+    const sent = (ci.description || '').match(/[^.!?]+[.!?]+/g);
+    if (sent) tp('What it covers', eaEsc(sent.slice(0, 2).join(' ').trim()));
+    const as = (ci.assessments || []).filter(function (a) { return a && a.name; });
+    if (as.length) tp('Assessments', '<ul>' + as.map(function (a) {
+      const due = a.due && !/not applicable/i.test(a.due) ? ', due ' + a.due : '';
+      return '<li>' + eaEsc(a.name) + (a.weight ? ' (' + eaEsc(a.weight) + ')' : '') + eaEsc(due) + '</li>';
+    }).join('') + '</ul>');
+    const reqs = (typeof UNIT_PREREQS !== 'undefined' && UNIT_PREREQS[code]) || [];
+    if (reqs.length) tp('Needs first', eaEsc(reqs.map(function (r) { return r.split('|').join(' or '); }).join(', ')) + '. Check this is done before they start.');
+    tp('Study load', (prog === 'Cyber Security' ? '25+ hours a week' : '20+ hours a week') + '. The first course takes a bit more while they settle in.');
+    let bs = [];
+    if (typeof BRIGHTSPACE_COURSES !== 'undefined') bs = Object.keys(BRIGHTSPACE_COURSES).filter(function (k) { return (BRIGHTSPACE_COURSES[k] || []).some(function (x) { return x.code === code; }); });
+    if (bs.length) tp('Learning platform', 'Runs on Brightspace in ' + eaEsc(bs.join(', ')) + '.');
+    const tech = (ci.tech || []).filter(function (t) { return !/moodle|brightspace|learning management/i.test(t); });
+    if (tech.length) tp('Tools', eaEsc(tech.join(', ')));
+    const books = (ci.textbooks || []).map(function (b) { return typeof b === 'string' ? b : (b && (b.title || b.name)) || ''; }).filter(Boolean);
+    if (books.length) tp('Textbooks', '<ul>' + books.map(function (b) { return '<li>' + eaEsc(b) + '</li>'; }).join('') + '</ul>');
+    tp('Webinars', prog === 'Psychology' ? 'Welcome webinar only. Psychology students skip Making Connections.' : 'Welcome webinar and Making Connections webinar.');
+    if (ci.term) tp('Runs in', eaEsc(ci.term.replace(/Hexamester /g, 'H')));
+    if ((ci.clos || []).length) h += '<div class="wcn-tp"><details><summary>What they will be able to do</summary><ul>' +
+      ci.clos.map(function (c) { return '<li>' + eaEsc(c) + '</li>'; }).join('') + '</ul></details></div>';
+    box.innerHTML = h;
+  }
+
+  function wcnCover() {
+    let h = '';
+    WCN_TEMPLATE.forEach(function (sec, si) {
+      h += '<h6>' + eaEsc(si === 4 ? 'Confirm from SEA handover' : sec.h) + '</h6>';
+      sec.rows.forEach(function (r) { if (r.k) h += '<button type="button" data-wcnadd="' + eaEsc(r.s) + '">' + eaEsc(r.s) + '</button>'; });
+      if (si === 4) h += '<a href="' + WCN_EMAIL_LINK + '" target="_blank" rel="noopener">Student email activation page</a>';
+    });
+    document.getElementById('wcn-cover').innerHTML = h;
+  }
+
+  function wcnSaved() {
+    const el = document.getElementById('wcn-saved');
+    el.textContent = 'Saved on this browser';
+    clearTimeout(wcnSaveT);
+    wcnSaveT = setTimeout(function () { el.textContent = ''; }, 1800);
+  }
+
+  function wcnClean(v) {
+    return String(v == null ? '' : v).replace(/\s*—\s*/g, ', ').replace(/\s+/g, ' ').trim();
+  }
+
+  function wcnBuild(d) {
+    const out = [];
+    WCN_TEMPLATE.forEach(function (sec) {
+      out.push(sec.h);
+      sec.rows.forEach(function (r) {
+        if (r.raw) { out.push(r.raw); return; }
+        const v = wcnClean(d[r.k]) || r.blank || '';
+        out.push(((r.plain ? '' : '- ') + r.l + ': ' + v).replace(/\s+$/, ''));
+      });
+      out.push('');
+    });
+    return out.join('\n').trim();
+  }
+
+  function wcnShowUnplaced(list) {
+    const el = document.getElementById('wcn-unplaced');
+    list = (list || []).map(wcnClean).filter(Boolean);
+    el.innerHTML = list.length ? '<div class="wcn-unplaced"><b>These notes did not fit the template, so they are not in the note above.</b> Add them where you want them.<ul>' +
+      list.map(function (x) { return '<li>' + eaEsc(x) + '</li>'; }).join('') + '</ul></div>' : '';
+    wcnLS('wcn-unplaced', list.length ? JSON.stringify(list) : null);
+  }
+
+  async function wcnTidy() {
+    const notes = document.getElementById('wcn-pad').value.trim();
+    const msg = document.getElementById('wcn-msg');
+    msg.textContent = '';
+    if (!notes) { msg.textContent = 'Type some notes from the call first.'; return; }
+    const key = EA_PROXY ? null : eaGetKey(false);
+    if (!EA_PROXY && !key) return;
+    const btn = document.getElementById('wcn-tidy');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ea-spin"></span>Tidying...';
+    const code = wcnCode(document.getElementById('wcn-unit').value);
+    const prog = wcnProgram();
+    const fields = [];
+    WCN_TEMPLATE.forEach(function (sec) { sec.rows.forEach(function (r) { if (r.k) fields.push(r); }); });
+    const prompt = [
+'You tidy a Student Success Advisor\'s rough notes from a welcome call with a new UNSW Online student into the team\'s CRM welcome call note.',
+'',
+'CONTEXT',
+'First unit: ' + (code ? code + ' ' + COURSE_INFO[code].name : 'not given') + '.',
+'Program: ' + (prog || 'not given') + '.',
+'Expected study load: 20+ hours a week, 25+ for Cyber Security. Psychology students do not attend the Making Connections webinar, only the Welcome webinar.',
+'',
+'RULES',
+'1. Use only what is in the notes. Never invent, assume or infer a fact, an answer or a choice. If the notes do not cover a field, return an empty string for it.',
+'2. Fix spelling and grammar and expand shorthand into short, clear phrases. Write about the student in the third person, for example "Student works full time" or "Explained the SSA role". Keep it brief, as a CRM note, not an essay.',
+'3. Keep every name, date, time, time zone, unit code and number exactly as given. Write dates like "20th January".',
+'4. Australian English. Never use em dashes. Never use the word "unfortunately".',
+'5. Choice fields: start the value with exactly one of the allowed options, then add detail after a comma if the notes give any. Only choose an option the notes clearly support; otherwise return an empty string.',
+'6. Put each note under the field it best belongs to. Anything that fits no field goes in "unplaced" as a short phrase. Do not drop anything.',
+'',
+'FIELDS (the template line each one fills, and what to return)',
+fields.map(function (r) { return '"' + r.k + '": ' + r.l + (r.ai ? '. Allowed options: ' + r.ai : '') ; }).join('\n'),
+'',
+'Return JSON only, no commentary: an object with every field above as a string, plus "unplaced": an array of strings.',
+'',
+'NOTES',
+'"""',
+notes,
+'"""'
+    ].join('\n');
+    try {
+      const payload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 8000, responseMimeType: 'application/json' } };
+      const url = EA_PROXY || ('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=' + key);
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (res.status === 400 || res.status === 401 || res.status === 403) {
+        if (EA_PROXY) throw new Error('The team connection was refused. Let Greg know the Admin Assistant needs checking.');
+        localStorage.removeItem('unsw-gemini-key');
+        throw new Error('This browser is no longer connected. Ask Greg for a fresh setup link.');
+      }
+      const data = await res.json();
+      const cand = data.candidates && data.candidates[0];
+      if (cand && cand.finishReason === 'MAX_TOKENS') throw new Error('The reply was cut off before it finished. Try again, or tidy a shorter set of notes.');
+      let raw = (cand && cand.content && cand.content.parts && cand.content.parts[0] && cand.content.parts[0].text) || '';
+      raw = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      const d = JSON.parse(raw);
+      const text = wcnBuild(d);
+      document.getElementById('wcn-out').value = text;
+      wcnLS('wcn-out', text);
+      wcnShowUnplaced(Array.isArray(d.unplaced) ? d.unplaced : []);
+      const card = document.getElementById('wcn-outcard');
+      card.hidden = false;
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      msg.textContent = 'Could not tidy the notes. ' + (e && e.message ? e.message : e);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✨ Tidy into the CRM note';
+    }
+  }
+
+  function wcnInit() {
+    if (wcnInit._done) return;
+    wcnInit._done = true;
+    const pad = document.getElementById('wcn-pad');
+    const unit = document.getElementById('wcn-unit');
+    const out = document.getElementById('wcn-out');
+    document.getElementById('wcn-units').innerHTML = Object.keys(COURSE_INFO).sort().map(function (c) {
+      return '<option value="' + eaEsc(c + ' ' + COURSE_INFO[c].name) + '"></option>';
+    }).join('');
+    pad.value = wcnLS('wcn-pad');
+    unit.value = wcnLS('wcn-unit');
+    out.value = wcnLS('wcn-out');
+    if (out.value) document.getElementById('wcn-outcard').hidden = false;
+    try { const u = JSON.parse(wcnLS('wcn-unplaced') || '[]'); if (u.length) wcnShowUnplaced(u); } catch (e) {}
+    wcnCover();
+    wcnTalk();
+    pad.addEventListener('input', function () { wcnLS('wcn-pad', pad.value); wcnSaved(); });
+    out.addEventListener('input', function () { wcnLS('wcn-out', out.value); });
+    unit.addEventListener('input', function () { wcnLS('wcn-unit', unit.value); wcnTalk(); });
+    unit.addEventListener('change', function () { wcnLS('wcn-unit', unit.value); wcnTalk(); });
+    document.getElementById('wcn-talk').addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'wcn-prog') { wcnLS('wcn-prog', e.target.value); wcnTalk(); }
+    });
+    document.getElementById('wcn-cover').addEventListener('click', function (e) {
+      const b = e.target.closest('[data-wcnadd]');
+      if (!b) return;
+      const cur = pad.value.replace(/\s+$/, '');
+      pad.value = (cur ? cur + '\n' : '') + b.dataset.wcnadd + ': ';
+      pad.focus();
+      pad.selectionStart = pad.selectionEnd = pad.value.length;
+      pad.scrollTop = pad.scrollHeight;
+      wcnLS('wcn-pad', pad.value);
+      wcnSaved();
+    });
+    document.getElementById('wcn-tidy').addEventListener('click', wcnTidy);
+    document.getElementById('wcn-new').addEventListener('click', function () {
+      if ((pad.value.trim() || out.value.trim()) && !confirm('Clear these notes and start a new call?')) return;
+      pad.value = ''; unit.value = ''; out.value = '';
+      ['wcn-pad', 'wcn-unit', 'wcn-out', 'wcn-prog', 'wcn-unplaced'].forEach(function (k) { wcnLS(k, null); });
+      document.getElementById('wcn-outcard').hidden = true;
+      document.getElementById('wcn-unplaced').innerHTML = '';
+      document.getElementById('wcn-msg').textContent = '';
+      wcnTalk();
+      pad.focus();
+    });
+    document.getElementById('wcn-copy').addEventListener('click', async function () {
+      const btn = this;
+      try { await navigator.clipboard.writeText(out.value); btn.textContent = '✓ Copied'; }
+      catch (e) { out.select(); document.execCommand('copy'); btn.textContent = '✓ Copied'; }
+      setTimeout(function () { btn.textContent = '📋 Copy note'; }, 1600);
+    });
+  }
+
+  function aaShow(sec) {
+    if (['email', 'answers', 'wc'].indexOf(sec) < 0) sec = 'email';
+    document.querySelectorAll('#aa-nav .aa-navbtn').forEach(function (b) { b.classList.toggle('active', b.dataset.aasec === sec); });
+    document.querySelectorAll('#tab-email .aa-sec').forEach(function (el) { el.hidden = el.id !== 'aa-sec-' + sec; });
+    wcnLS('aa-sec', sec);
+    if (sec === 'wc') wcnInit();
+  }
+
+  function aaInit() {
+    document.getElementById('aa-nav').addEventListener('click', function (e) {
+      const b = e.target.closest('.aa-navbtn');
+      if (b) aaShow(b.dataset.aasec);
+    });
+    aaShow(wcnLS('aa-sec') || 'email');
+  }
+
   function initEmailAssistant() {
     if (initEmailAssistant._done) return;
     initEmailAssistant._done = true;
+    aaInit();
 
     document.getElementById('ea-tones').addEventListener('click', function(e) {
       const b = e.target.closest('.ea-tone');
@@ -12277,7 +12638,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-16-02";
+  const HUB_BUILD = "2026-12-16-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
