@@ -204,6 +204,9 @@
     .esub-badge { display:inline-block; font-size:0.62rem; font-weight:800; border-radius:20px; padding:2px 9px; white-space:nowrap; }
     .esub-badge.ai { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
     .esub-badge.proposed { background:#f3f4f6; color:#4b5563; border:1px solid #e5e7eb; }
+    .esub-badge.pre { background:#047857; color:#fff; border:1px solid #047857; }
+    .esub-badge.bus { background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; }
+    .esub-badge.case { background:#fffbeb; color:#b45309; border:1px solid #fde68a; }
     .esub-fit { display:inline-block; font-size:0.6rem; font-weight:700; color:#1e40af; background:#eff6ff; border-radius:20px; padding:1px 8px; margin-left:4px; }
     .esub-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin:12px 0 16px; font-size:0.74rem; color:#334155; }
     .esub-box summary { cursor:pointer; font-weight:800; color:#1e3a5f; font-size:0.74rem; }
@@ -9686,6 +9689,7 @@ ${cardsHTML}
     { code:'ZZBU0034', name:'Computational Thinking and AI', tier:'ai', fit:['Cyber Security','Analytics','Applied Finance','Data Science'] },
     { code:'ZZBU0036', name:'Risk Management and Governance in the Age of AI', tier:'ai', fit:['Management','Cyber Security','Human Resource Management'] },
     { code:'ZZAD5031', name:'Philosophy of AI', tier:'ai', fit:[] },
+    { code:'ZZBU6413', name:'Leadership Development', tier:'bus', fit:[] },
     { code:'ZZSC5113', name:'Behavioural Science and Decision Making', tier:'proposed', fit:ESUB_FIT_ALL },
     { code:'ZZSC5115', name:'Behavioural Science and Digital Disruption in Organisations', tier:'proposed', fit:ESUB_FIT_ALL },
     { code:'ZZSC5111', name:'Behaviour in Organisations', tier:'proposed', fit:['Management','Human Resource Management'] },
@@ -9694,18 +9698,27 @@ ${cardsHTML}
     { code:'ZZLJ8220', name:'Commercial Property Law', tier:'proposed', fit:['Management'] },
     { code:'ZZLJ8222', name:'Current Issues in Intellectual Property Law', tier:'proposed', fit:['Management'] }
   ];
+  const ESUB_PROG_TIER = {
+    'Data Science': { ZZBU0031:'pre', ZZBU0032:'pre', ZZBU0033:'pre', ZZBU0034:'pre', ZZBU0036:'pre', ZZAD5031:'case', ZZBU6413:'no', ZZSC5113:'no', ZZSC5115:'no', ZZLJ8216:'no' }
+  };
   const ESUB_NOT_OPEN = [['ZZBU0035','Leading AI-Enabled Change'], ['ZZBU0037','Designing Responsible AI Systems'], ['ZZBU0038','AI Leadership and Strategy Capstone']];
   const ESUB_NO_PROGRAMS = ['Psychology','Counselling'];
+  const ESUB_ORDER = { pre:0, ai:1, bus:2, case:3, proposed:4 };
   const ESUB_TIER = {
-    ai: { badge:'AI program director OK', text:'The AI program director is happy for students from other programs to take this. The student\'s own program director still has to approve it through the Course Sub webform. Blanket pre-approval has been asked for but is not confirmed.' },
+    pre: { badge:'Pre-approved', text:'Pre-approved by the Data Science program director as a non-domain elective from Hexamester 1, 2027, for Graduate Diploma and Masters students with 6 UOC of elective free (6 UOC non-domain at most). The student still submits a Course Sub request, so the Student Hub can apply it in myPlan, but the answer is already yes.' },
+    ai: { badge:'AI program director OK', text:'The AI program director is happy for students from other programs to take this. The student\'s own program director still has to approve it through the Course Sub webform. Blanket pre-approval for programs other than Data Science is not confirmed yet.' },
+    bus: { badge:'Business School OK', text:'Approved by the Business School as an elective for any UNSW Online program. The student\'s own program director still approves it through the Course Sub webform.' },
+    case: { badge:'Case by case', text:'Not part of the blanket approval for this program. The student can still ask through the Course Sub webform, and the program director decides each request.' },
     proposed: { badge:'Proposed only', text:'Suggested for other programs in Keypath\'s August 2026 portfolio review. Not approved by anyone yet. A student can still ask through the Course Sub webform, and their program director decides.' }
   };
   const ESUB_PROG_NOTE = {
-    'Cyber Security': 'Cyber Security (2027 handbook): Graduate Diploma students can use up to 6 UOC, and Masters students up to 12 UOC, on non-domain electives with Program Convenor permission. Not at Graduate Certificate.',
-    'Data Science': 'Data Science (2027 handbook): Graduate Diploma and Masters students can swap up to 6 UOC of electives for another UNSW Online course with Program Authority permission. UNSW calls these elective subs for Data Science. Not at Graduate Certificate.'
+    'Cyber Security': 'Cyber Security (2027 handbook): Graduate Diploma students can use up to 6 UOC, and Masters students up to 12 UOC, on non-domain electives with Program Convenor permission. Not at Graduate Certificate. Pre-approval for Cyber Security is expected in the new year.',
+    'Data Science': 'Data Science (2027 handbook): Graduate Diploma and Masters students can swap up to 6 UOC of electives for another UNSW Online course. From Hexamester 1, 2027, ZZBU0031, ZZBU0032, ZZBU0033, ZZBU0034 and ZZBU0036 are pre-approved for this. Not at Graduate Certificate.'
   };
 
   function esubName(c) { return (COURSE_INFO[c.code] && COURSE_INFO[c.code].name) || c.name; }
+
+  function esubTier(c, prog) { return ((prog && ESUB_PROG_TIER[prog]) || {})[c.code] || c.tier; }
 
   function esubRuns(code) {
     const runs = new Set();
@@ -9734,26 +9747,32 @@ ${cardsHTML}
   function esubFor(prog) {
     if (!prog || ESUB_NO_PROGRAMS.indexOf(prog) >= 0) return [];
     return ELECTIVE_SUBS.filter(function (c) {
-      if (c.tier === 'proposed' && c.fit.indexOf(prog) < 0) return false;
+      const t = esubTier(c, prog);
+      if (t === 'no') return false;
+      if (t === 'proposed' && c.fit.indexOf(prog) < 0) return false;
       if (c.tier === 'ai' && prog === 'AI Strategy') return false;
       return !esubInProgram(prog, c.code);
     }).sort(function (a, b) {
-      return (a.tier === b.tier ? 0 : a.tier === 'ai' ? -1 : 1) || ((b.fit.indexOf(prog) >= 0) - (a.fit.indexOf(prog) >= 0));
+      return (ESUB_ORDER[esubTier(a, prog)] - ESUB_ORDER[esubTier(b, prog)]) || ((b.fit.indexOf(prog) >= 0) - (a.fit.indexOf(prog) >= 0));
     });
   }
 
   function esubRow(c, prog, sp) {
     const runs = esubRuns(c.code);
+    const t = esubTier(c, prog);
     const reqs = (UNIT_PREREQS[c.code] || []).map(function (r) { return r.split('|').join(' or '); });
     return '<div class="esub-row"><span><b>' + c.code + '</b> ' + eaEsc(esubName(c)) + '</span>' +
-      '<span class="esub-badge ' + c.tier + '">' + ESUB_TIER[c.tier].badge + '</span>' +
-      (prog && c.fit.indexOf(prog) >= 0 ? '<span class="esub-fit">Suggested fit</span>' : '') +
+      '<span class="esub-badge ' + t + '">' + ESUB_TIER[t].badge + '</span>' +
+      (prog && c.fit.indexOf(prog) >= 0 && t !== 'pre' ? '<span class="esub-fit">Suggested fit</span>' : '') +
       '<span class="esub-runs">' + (runs.length ? 'Runs ' + runs.join(', ') : 'Not on the 2027 carousel yet') + '</span>' +
       (reqs.length ? '<span class="esub-req">Needs ' + eaEsc(reqs.join(', ')) + ' first</span>' : '') + '</div>';
   }
 
   function esubIntro(prog) {
-    return '<div class="esub-intro">Only into a free elective slot, never a core or specialisation course. Nothing here is pre-approved yet: every one still needs the student\'s program director to approve it through the Course Sub webform.' +
+    const hasPre = esubFor(prog).some(function (c) { return esubTier(c, prog) === 'pre'; });
+    return '<div class="esub-intro">Only into a free elective slot, never a core or specialisation course. ' +
+      (hasPre ? '<b>Pre-approved</b> courses still need a Course Sub request so the Student Hub can apply them in myPlan, but the program director has already said yes. Everything else needs the program director to approve it through the Course Sub webform.'
+              : 'Nothing here is pre-approved for this program yet: every one still needs the student\'s program director to approve it through the Course Sub webform.') +
       (ESUB_PROG_NOTE[prog] ? ' ' + eaEsc(ESUB_PROG_NOTE[prog]) : '') + ' <b>AI program director OK</b> means the AI side is happy, but the student\'s own program director still decides. <b>Proposed only</b> means no one has approved it yet.</div>';
   }
 
@@ -9780,21 +9799,32 @@ ${cardsHTML}
   function esubRenderCheat() {
     const el = document.getElementById('ov-subs');
     if (!el) return;
-    let h = '<div class="ov-warn">Nothing here is pre-approved yet. Every elective sub still needs the student\'s own program director to approve it through the Course Sub webform, and it can only go into a free elective slot, never a core or specialisation course. UNSW is asking program directors for blanket pre-approval of the AI courses, and this section will change when that is confirmed.</div>';
+    let h = '<div class="ov-warn">From Hexamester 1, 2027, Data Science has pre-approved five AI courses as non-domain electives (see below). Nothing else is pre-approved yet: every other elective sub still needs the student\'s own program director to approve it through the Course Sub webform. All of them only go into a free elective slot, never a core or specialisation course. Cyber Security\'s answer is expected in the new year.</div>';
     h += '<div class="ov-tbl" style="margin-top:12px;"><table><thead><tr><th>Course</th><th>Status</th><th>Suggested fit for</th><th>Runs in 2027</th></tr></thead><tbody>';
     ELECTIVE_SUBS.forEach(function (c) {
       const runs = esubRuns(c.code);
-      h += '<tr><td><b>' + c.code + '</b><br>' + eaEsc(esubName(c)) + '</td><td><span class="esub-badge ' + c.tier + '">' + ESUB_TIER[c.tier].badge + '</span></td><td>' +
+      let status = '<span class="esub-badge ' + c.tier + '">' + ESUB_TIER[c.tier].badge + '</span>';
+      Object.keys(ESUB_PROG_TIER).forEach(function (p) {
+        const t = ESUB_PROG_TIER[p][c.code];
+        if (t === 'pre') status += '<br><span class="esub-badge pre" style="margin-top:5px;">Pre-approved for ' + eaEsc(p) + '</span>';
+        else if (t === 'case') status += '<span class="ov-note">' + eaEsc(p) + ': case by case</span>';
+        else if (t === 'no') status += '<span class="ov-note">' + eaEsc(p) + ': not pre-approved</span>';
+      });
+      h += '<tr><td><b>' + c.code + '</b><br>' + eaEsc(esubName(c)) + '</td><td>' + status + '</td><td>' +
         (c.fit.length ? eaEsc(c.fit.join(', ')) : 'Any program with a free elective') + '</td><td>' + (runs.length ? runs.join(', ') : 'Not on the 2027 carousel yet') + '</td></tr>';
     });
     h += '</tbody></table></div>';
     h += '<ul class="ov-list" style="margin-top:12px;">';
+    h += '<li><b>Pre-approved (Data Science):</b> ' + eaEsc(ESUB_TIER.pre.text) + '</li>';
+    h += '<li><b>Data Science, not pre-approved:</b> the program director said no to blanket approval for ZZBU6413, ZZSC5113, ZZSC5115 and ZZLJ8216, as they may assume knowledge Data Science students do not have, and she does not want students missing out on Data Science courses. ZZAD5031 was not asked about, so it is case by case.</li>';
     h += '<li><b>AI program director OK:</b> ' + eaEsc(ESUB_TIER.ai.text) + '</li>';
+    h += '<li><b>Business School OK:</b> ' + eaEsc(ESUB_TIER.bus.text) + '</li>';
     h += '<li><b>Proposed only:</b> ' + eaEsc(ESUB_TIER.proposed.text) + '</li>';
-    h += '<li><b>Not open to other programs:</b> ' + ESUB_NOT_OPEN.map(function (x) { return x[0] + ' ' + eaEsc(x[1]); }).join(', ') + '. The AI program director has kept these for AI students only.</li>';
+    h += '<li><b>Not open to other programs:</b> ' + ESUB_NOT_OPEN.map(function (x) { return x[0] + ' ' + eaEsc(x[1]); }).join(', ') + '. The AI program director has kept these for AI students only. Students do ask about ZZBU0035, so expect the question.</li>';
     h += '<li><b>' + eaEsc(ESUB_PROG_NOTE['Cyber Security']) + '</b></li>';
     h += '<li><b>' + eaEsc(ESUB_PROG_NOTE['Data Science']) + '</b></li>';
     h += '<li><b>Psychology and Counselling:</b> not included. Both are accredited and their structures are set.</li>';
+    h += '<li><b>Later in 2027:</b> UNSW hopes to add some of these courses to program structures in the handbook, so no Course Sub request is needed. Until then, follow the labels above.</li>';
     h += '<li><b>Already taken by Cyber Security students (as at 8th December 2026):</b> ZZEN9021 and ZZEN9311 are the usual non-domain electives. One-offs include ZZBU6101, ZZBU8508, ZZCA6510 and ZZPS5001. Data Science students have taken ZZBU8707.</li>';
     h += '</ul>';
     el.innerHTML = h;
@@ -12839,7 +12869,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-17-06";
+  const HUB_BUILD = "2026-12-17-07";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
