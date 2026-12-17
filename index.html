@@ -2027,7 +2027,7 @@
     /* =====================================================
        COURSE PLANNER
        ===================================================== */
-    .planner-wrap { display: flex; flex-direction: column; height: calc(100vh - 180px); min-height: 500px; }
+    .planner-wrap { display: flex; flex-direction: column; min-height: calc(100vh - 180px); }
     .planner-header { background: #fff; border-bottom: 1px solid #e5e5e5; padding: 16px 24px; flex-shrink: 0; }
     .planner-controls-row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
     .planner-control-group { display: flex; flex-direction: column; gap: 4px; }
@@ -2098,7 +2098,7 @@
     /* (sp-unit styles are defined in the SP tile section above) */
 
     /* Degree Path Plan section */
-    .plan-section { flex: 1; min-height: 0; display: flex; flex-direction: column; border-top: 2px solid #d1d5db; background: #f3f4f6; }
+    .plan-section { flex: 1 0 auto; min-height: 320px; display: flex; flex-direction: column; border-top: 2px solid #d1d5db; background: #f3f4f6; }
     .plan-hd { background: #111; color: #fff; padding: 9px 24px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .plan-hd h3 { font-size: 0.85rem; font-weight: 700; color: var(--accent); flex: 1; margin: 0; letter-spacing: 0.4px; text-transform: uppercase; }
     .plan-hd-sub { font-size: 0.65rem; color: #6b7280; font-weight: 400; font-style: italic; margin-left: 6px; text-transform: none; letter-spacing: 0; }
@@ -12819,7 +12819,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-17-02";
+  const HUB_BUILD = "2026-12-17-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
