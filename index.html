@@ -9949,7 +9949,7 @@ ${cardsHTML}
     'Management': { levels: [
       // GCB: Any 4 from the entire core course list (coreA + spec types)
       { label:'GC Business, 4 courses, 24UOC', code:'GCB', totalCourses:4, electiveSlots:2,
-        mandatory:['ZZBU6001','ZZBU6002'], electivePool:['coreA','spec1','spec2','elective'],
+        mandatory:['ZZBU6001','ZZBU6002'], electivePool:['coreA','elective'],
         handbookUrl:'https://www.handbook.unsw.edu.au/postgraduate/programs/2027/7413?year=2027',
         note:'2027 handbook: core ZZBU6001 Managing Yourself and Others and ZZBU6002, then 2 prescribed electives from ZZBU6003, ZZBU6004, ZZBU6006, ZZBU6101, ZZBU6103 and ZZLJ8100.' },
       { label:'GC Business Law, 4 courses, 24UOC', code:'GCBL', totalCourses:4, electiveSlots:3,
@@ -9958,7 +9958,7 @@ ${cardsHTML}
         note:'Same program as the Business Law entry, 7301. From 1 January 2027: ZZLJ8100 Law, Regulation and Ethics plus 18 UOC of electives, at least 6 UOC from List A (ZZLJ8211, ZZLJ8212, ZZLJ8220) and up to 12 UOC from List B (ZZBU6414, ZZLJ8216, ZZLJ8218, ZZLJ8222, ZZLJ9223). Plan it from the Business Law program to get the full List A and List B carousel.' },
       // MM: At least 5 core + capstone; remaining electives from all pools
       { label:'Master of Management, 12 courses, 72UOC', code:'MM', totalCourses:12, electiveSlots:8,
-        mandatory:['ZZBU6001','ZZBU6002','ZZBU6004','ZZBU6008'], electivePool:['coreA','spec1','spec2','elective'],
+        mandatory:['ZZBU6001','ZZBU6002','ZZBU6004','ZZBU6008'], electivePool:['coreA','spec1','spec2','elective','elective-analytics','elective-hrm','elective-finance'],
         handbookUrl:'https://www.handbook.unsw.edu.au/postgraduate/programs/2027/8431?year=2027',
         note:'2027 handbook: core ZZBU6001, ZZBU6002 and ZZBU6004, at least 2 prescribed electives from ZZBU6003, ZZBU6006, ZZBU6101, ZZBU6412, ZZBU6502 and ZZLJ8100, then 36 UOC of electives, or an optional 24 UOC specialisation (Business Law ZZBULS, or Leadership and Organisational Development ZZBUHS) plus 12 UOC of electives, and the ZZBU6008 capstone (needs 36 UOC completed). RPL often granted for ZZBU6002, ZZBU6003, ZZBU6004, ZZLJ8100.',
         electiveClusters: [
@@ -12835,7 +12835,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-17-04";
+  const HUB_BUILD = "2026-12-17-05";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
