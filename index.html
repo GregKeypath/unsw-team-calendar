@@ -5903,7 +5903,7 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
 
     try {
       if (typeof EA_LINKS !== 'undefined' && EA_LINKS.length) {
-        lines.push('\nUNSW STUDENT RESOURCE LINKS. These URLs are verified. You may ONLY use a URL that appears in this list, copied exactly. Never shorten, guess, or build a URL. Format is: name | when to use it | url');
+        lines.push('\nUNSW STUDENT RESOURCE LINKS. These URLs are verified. You may ONLY use a URL that appears in this list, copied exactly. Never shorten, guess, or build a URL, and never link to a deeper page or section of a listed page. Most of these pages are written for on-campus students who study in terms. Our students study online by hexamester, so never repeat a term date, a term-based length or limit, a campus location or an in-person service from them. Follow the note in each line. Any link not on this list is flagged to the advisor as unverified. Format is: name | when to use it | url');
         EA_LINKS.forEach(function(l) { lines.push(l.name + ' | ' + l.when + ' | ' + l.url); });
       }
     } catch(e) {}
@@ -6145,6 +6145,7 @@ draft.slice(0, 6000),
       eaResult.versions.forEach(function (v) { v.subject = eaSubject(v.subject); });
       eaResult.additions = Array.isArray(eaResult.additions) ? eaResult.additions : [];
       eaResult.additions = eaDropRepeats(eaResult, draft);
+      eaLinkGuard(eaResult, draft);
       eaPick = 0;
       eaAdded = {};
       eaQSugg = {}; eaQBusy = -1;
@@ -6164,6 +6165,31 @@ draft.slice(0, 6000),
   function eaUrls(s) {
     return (String(s || '').match(/https?:\/\/[^\s<>")\]]+/g) || []).map(function (u) {
       return u.replace(/[.,;:)\]]+$/, '').replace(/^https?:\/\//, '').replace(/\/$/, '').toLowerCase();
+    });
+  }
+
+  function eaUrlKey(u) {
+    return String(u || '').replace(/[.,;:)\]]+$/, '').replace(/[#?].*$/, '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '').toLowerCase();
+  }
+
+  function eaLinkGuard(res, draft) {
+    const ok = {};
+    EA_LINKS.forEach(function (l) { ok[eaUrlKey(l.url)] = 1; });
+    const rx = /https?:\/\/[^\s<>")\]]+/g;
+    (String(draft || '').match(rx) || []).forEach(function (u) { ok[eaUrlKey(u)] = 1; });
+    const bad = [];
+    const scan = function (t) {
+      (String(t || '').match(rx) || []).forEach(function (u) {
+        u = u.replace(/[.,;:)\]]+$/, '');
+        if (!ok[eaUrlKey(u)] && bad.indexOf(u) < 0) bad.push(u);
+      });
+    };
+    (res.versions || []).forEach(function (v) { scan(v.body); });
+    (res.additions || []).forEach(function (a) { scan(a.paragraph); });
+    if (!bad.length) return;
+    res.flags = (res.flags || []).filter(function (f) { return String(f.level || '').toLowerCase() !== 'ok'; });
+    bad.reverse().forEach(function (u) {
+      res.flags.unshift({ level: 'error', text: 'Unverified link: ' + u + ' is not on the hub\'s approved list, so the AI picked it itself. It may be a campus page that does not apply to online students. Check it, or swap it for an approved link, before sending.' });
     });
   }
 
@@ -11082,27 +11108,27 @@ ${cardsHTML}
 
   // Courses running in Brightspace (our LMS), by study period
   const EA_LINKS = [
-    { name:'Census dates & enrolment deadlines', url:'https://www.unsw.edu.au/student/managing-your-studies/key-dates/census-date-enrolment-deadlines', when:'Any email about census, dropping without penalty, or an enrolment deadline' },
-    { name:'Academic calendar', url:'https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar', when:'When a student asks when a period starts or finishes' },
+    { name:'Census dates & enrolment deadlines', url:'https://www.unsw.edu.au/student/managing-your-studies/key-dates/census-date-enrolment-deadlines', when:'Any email about census, dropping without penalty, or an enrolment deadlin. This page lists campus term dates only, so never quote a date from it. For a hexamester date use the UNSW Online key dates calendar' },
+    { name:'Academic calendar', url:'https://www.unsw.edu.au/student/managing-your-studies/key-dates/academic-calendar', when:'When a student asks when a period starts or finishe. The page covers campus terms and hexamesters: only ever quote hexamester dates, and prefer the UNSW Online key dates calendar' },
     { name:'Changing your enrolment or program', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/changing-your-enrolment', when:'Swapping a unit, adding or dropping. Not to be used to suggest Leave of Absence' },
-    { name:'Enrolment', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/enrolment', when:'A student who has not enrolled yet, or cannot work out how' },
+    { name:'Enrolment', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/enrolment', when:'General enrolment information only. This is a campus page. For how to enrol step by step, use the Postgrad Online enrolment guide instead, because the online steps differ (online students pick a hexamester and must choose the WEB class to confirm)' },
     { name:'Credit transfer & advanced standing', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/credit-transfer', when:'Previous study that might count towards this degree' },
     { name:'Program authority contacts', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/program-contacts', when:'Anything academic that has to go to the program, not to us' },
     { name:'Course & program handbook', url:'https://www.unsw.edu.au/student/managing-your-studies/resources/handbook', when:'Questions about what a unit covers or what a program requires' },
-    { name:'Special consideration & short extensions', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/special-consideration', when:'Illness, bereavement or anything that stopped them meeting a deadline' },
-    { name:'Grades, results & academic standing', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/grades-results-academic-standing', when:'Results, a fail, academic standing or a suspension conversation' },
+    { name:'Special consideration & short extensions', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/special-consideration', when:'Illness, bereavement or anything that stopped them meeting a deadlin. For online students the maximum Special Consideration extension is 7 calendar days (the hexamester figure), never the 14 day term figure' },
+    { name:'Grades, results & academic standing', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/grades-results-academic-standing', when:'Results, a fail, academic standing or a suspension conversatio. Never quote a release of results date from this page: those are campus term dates' },
     { name:'Assessments & exams resources', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/assessments-exams-resources', when:'How an assessment or exam runs, including invigilated exams' },
-    { name:'Secure exams in Inspera', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/assessments-exams-resources/exams/delivery/inspera', when:'A student asking how a written secure exam works from H1 2027' },
+    { name:'Secure exams in Inspera', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-life/assessments-exams-resources/exams/delivery/inspera', when:'A student asking how a written secure exam works from H1 202. Online students sit their exams remotely, never on campus' },
     { name:'Assessment and Progression Policy', url:'https://www.unsw.edu.au/governance/policy/policy-hub/assessmentandprogressionpolicy', when:'A student who wants the policy behind secure assessments' },
     { name:'Using AI in university', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit/ai', when:'Questions about when AI is allowed, required or not allowed in a task' },
     { name:'Referencing AI', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit/referencing/ai-referencing', when:'How to acknowledge or reference AI they have used' },
-    { name:'Academic skills', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support', when:'Writing, referencing, study technique, or feeling academically out of depth' },
+    { name:'Academic skills', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support', when:'Writing, referencing, study technique, or feeling academically out of dept. Point them to the online consultations only: the in-person ones are on campus' },
     { name:'Study success toolkit', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/toolkit', when:'A student who wants to work on it themselves at their own pace' },
     { name:'Academic skills workshops & Study Hacks', url:'https://www.unsw.edu.au/student/managing-your-studies/academic-skills-support/events', when:'When a live session would suit them better than a document' },
     { name:'Health & wellbeing services', url:'https://www.unsw.edu.au/student/support/health-wellbeing', when:'General wellbeing, stress, or life getting in the way of study' },
     { name:'Mental health support', url:'https://www.unsw.edu.au/student/support/health-wellbeing/mental-health', when:'A student who names anxiety, depression or not coping' },
     { name:'Emergency & after-hours services', url:'https://www.unsw.edu.au/student/support/emergency', when:'Anything urgent or out of hours. Always include this if there is any risk' },
-    { name:'Equitable Learning Services', url:'https://www.unsw.edu.au/student/support/services/equitable-learning-services', when:'A disability, chronic condition or carer responsibilities needing adjustments' },
+    { name:'Equitable Learning Services', url:'https://www.unsw.edu.au/student/support/services/equitable-learning-services', when:'A disability, chronic condition or carer responsibilities needing adjustment. Offer phone or video appointments, not in-person ones' },
     { name:'Financial support', url:'https://www.unsw.edu.au/student/managing-your-studies/fees/financial-support', when:'Money is the barrier, before anyone talks about withdrawing' },
     { name:'Tuition fee payment plan', url:'https://www.unsw.edu.au/student/support/financial-support/payment-plan', when:'They can continue but cannot pay it all at once' },
     { name:'Fees contacts & FAQs', url:'https://www.unsw.edu.au/student/managing-your-studies/fees/contacts', when:'A specific billing question we cannot answer' },
@@ -11110,8 +11136,10 @@ ${cardsHTML}
     { name:'Logins', url:'https://www.unsw.edu.au/student/managing-your-studies/resources/logins', when:'Cannot get into a UNSW system at all' },
     { name:'UNSW Online orientation', url:'https://www.unsw.edu.au/student/getting-started/orientation/online', when:'A new student, or one who never got started properly' },
     { name:'Student Essentials module', url:'https://www.unsw.edu.au/student/getting-started/first-year-checklist/student-essentials-module', when:'Chasing the Student Essentials module' },
-    { name:'Deferment', url:'https://www.unsw.edu.au/student/getting-started/first-year-checklist/accepting-your-offer/defer', when:'A student who HAS AN OFFER but has not started yet and wants to push their start back. This is deferment, not program leave. Only valid before the census date of the term they were offered' },
-    { name:'Program leave', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/changing-your-enrolment/discontinuation-leave', when:'A CONTINUING student who has already completed at least one teaching period and wants a break of up to a year, or an offer holder who has missed the deferment deadline. Never offer this as the opening option' },
+    { name:'Deferment', url:'https://www.unsw.edu.au/student/getting-started/first-year-checklist/accepting-your-offer/defer', when:'A student who HAS AN OFFER but has not started yet and wants to push their start back. This is deferment, not program leave. Only valid before the census date of the hexamester they were offered. The page says programs defer to Term 1, 2 or 3: that is campus only, online students defer to a later hexamester' },
+    { name:'Program leave', url:'https://www.unsw.edu.au/student/managing-your-studies/essentials/changing-your-enrolment/discontinuation-leave', when:'A CONTINUING student who has already completed at least one teaching period and wants a break of up to a year, or an offer holder who has missed the deferment deadline. Never offer this as the opening optio. Where the page says term or semester, read hexamester' },
+    { name:'Postgrad Online enrolment guide (PDF)', url:'https://www.unsw.edu.au/content/dam/pdfs/student-communications/student-lifecycle/postgraduate-online-enrolment-guide.pdf', when:'How to enrol or add a course in myUNSW, step by step. Use this, not the campus Enrolment page, for any how-to-enrol question' },
+    { name:'UNSW Online key dates calendar (PDF)', url:'https://studyonline.unsw.edu.au/sites/default/files/UNSW-Key-Dates-Calendar.pdf', when:'Hexamester start, census, results and end dates for online students. Use this rather than the campus key dates pages' },
     { name:'Moodle', url:'https://moodle.telt.unsw.edu.au/login/index.php', when:'Sending them straight to the LMS. Check the unit is not on Brightspace first' }];
 
   const BRIGHTSPACE_COURSES = {
@@ -12869,7 +12897,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-17-08";
+  const HUB_BUILD = "2026-12-17-09";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
