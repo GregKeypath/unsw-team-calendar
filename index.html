@@ -201,6 +201,18 @@
     .ov-step p { margin:0; font-size:0.73rem; color:#6b7280; line-height:1.5; }
 
     .ov-list { margin:0; padding-left:19px; }
+    .esub-badge { display:inline-block; font-size:0.62rem; font-weight:800; border-radius:20px; padding:2px 9px; white-space:nowrap; }
+    .esub-badge.ai { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+    .esub-badge.proposed { background:#f3f4f6; color:#4b5563; border:1px solid #e5e7eb; }
+    .esub-fit { display:inline-block; font-size:0.6rem; font-weight:700; color:#1e40af; background:#eff6ff; border-radius:20px; padding:1px 8px; margin-left:4px; }
+    .esub-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin:12px 0 16px; font-size:0.74rem; color:#334155; }
+    .esub-box summary { cursor:pointer; font-weight:800; color:#1e3a5f; font-size:0.74rem; }
+    .esub-box .esub-intro { margin:8px 0; line-height:1.5; color:#475569; }
+    .esub-row { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; padding:6px 0; border-top:1px solid #eef2f6; line-height:1.45; }
+    .esub-row b { color:#16202b; }
+    .esub-row .esub-runs { color:#64748b; font-size:0.7rem; }
+    .esub-row .esub-req { color:#b45309; font-size:0.7rem; }
+    .esub-hd { font-weight:800; font-size:0.78rem; color:#1e3a5f; margin-bottom:4px; }
     .ov-list li { font-size:0.78rem; color:#374151; line-height:1.6; margin-bottom:7px; }
 
     .ov-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:8px; }
@@ -3410,7 +3422,10 @@
       <li>Not every course or task is secure, and where a course has one, there is a maximum of one secure task.</li>
     </ul>
 
-    <div class="ov-hd">4. Overloading: the process</div>
+    <div class="ov-hd">4. Elective subs: AI and other new courses</div>
+    <div id="ov-subs"></div>
+
+    <div class="ov-hd">5. Overloading: the process</div>
     <div class="ov-steps">
       <div class="ov-step">
         <b>Step 1</b>
@@ -3434,7 +3449,7 @@
       </div>
     </div>
 
-    <div class="ov-hd">5. Overloading: what to tell the student</div>
+    <div class="ov-hd">6. Overloading: what to tell the student</div>
     <ul class="ov-list">
       <li>Course sites open on the Monday of O Week, not before.</li>
       <li>They are responsible for the full workload of both courses from day one.</li>
@@ -3443,7 +3458,7 @@
       <li>Book a check-in call so someone is watching how they are travelling.</li>
     </ul>
 
-    <div class="ov-hd">6. Key links</div>
+    <div class="ov-hd">7. Key links</div>
     <div class="ov-links">
       <div class="ov-link"><b>Overload request form</b><a href="https://portal.insight.unsw.edu.au/web-forms/" target="_blank" rel="noopener">portal.insight.unsw.edu.au/web-forms</a></div>
       <div class="ov-link"><b>Key dates calendar</b><a href="https://studyonline.unsw.edu.au/sites/default/files/UNSW-Key-Dates-Calendar.pdf" target="_blank" rel="noopener">UNSW Key Dates Calendar (PDF)</a></div>
@@ -3456,7 +3471,7 @@
       <div class="ov-link"><b>Student Success</b><span>1300 501 037 · current-students@studyonline.unsw.edu.au</span></div>
     </div>
 
-    <div class="ov-hd">7. Overloading email template</div>
+    <div class="ov-hd">8. Overloading email template</div>
     <div class="ov-warn">Fill in every highlighted date before you send. Copy it out of here and into Outlook.</div>
     <div class="ov-email">
       <div class="ov-email-hd"><b>Subject: UNSW Online | Request to overload process</b><button class="ci-btn-ghost" id="ov-copy">Copy the email</button></div>
@@ -9030,7 +9045,7 @@ notes,
         rulesHTML += '<div style="padding:2px 0;color:#78350f;line-height:1.45;"><span style="font-weight:700;">' + lv.label + '</span>' + hbLink + ' — ' + lv.note + '</div>';
       });
       rulesHTML += '</div>';
-      rulesPanel.innerHTML = rulesHTML;
+      rulesPanel.innerHTML = rulesHTML + esubPlannerHTML(progName);
       rulesPanel.style.display = 'block';
     } else if (prog.note) {
       rulesPanel.innerHTML = '<div class="planner-note" style="font-size:0.75rem;color:#888;padding:8px 0;">⚠️ ' + prog.note + '</div>';
@@ -9658,6 +9673,129 @@ ${cardsHTML}
     });
     return chain.filter(function (n) { return !done[n]; });
   }
+
+  const ESUB_FIT_ALL = ['Management','Cyber Security','Human Resource Management','Project Management','Analytics','Applied Finance','Data Science'];
+  const ELECTIVE_SUBS = [
+    { code:'ZZBU0031', name:'AI Fluency', tier:'ai', fit:ESUB_FIT_ALL },
+    { code:'ZZBU0032', name:'Responsible AI for Business and Society', tier:'ai', fit:['Management','Human Resource Management','Project Management','Business Psychology'] },
+    { code:'ZZBU0033', name:'Developing Strategy for AI', tier:'ai', fit:['Management','Human Resource Management','Project Management','Business Psychology'] },
+    { code:'ZZBU0034', name:'Computational Thinking and AI', tier:'ai', fit:['Cyber Security','Analytics','Applied Finance','Data Science'] },
+    { code:'ZZBU0036', name:'Risk Management and Governance in the Age of AI', tier:'ai', fit:['Management','Cyber Security','Human Resource Management'] },
+    { code:'ZZAD5031', name:'Philosophy of AI', tier:'ai', fit:[] },
+    { code:'ZZSC5113', name:'Behavioural Science and Decision Making', tier:'proposed', fit:ESUB_FIT_ALL },
+    { code:'ZZSC5115', name:'Behavioural Science and Digital Disruption in Organisations', tier:'proposed', fit:ESUB_FIT_ALL },
+    { code:'ZZSC5111', name:'Behaviour in Organisations', tier:'proposed', fit:['Management','Human Resource Management'] },
+    { code:'ZZLJ8216', name:'Regulation of AI Systems', tier:'proposed', fit:['AI Strategy','Management','Cyber Security','Analytics','Data Science'] },
+    { code:'ZZLJ8218', name:'Modern Dispute Resolution', tier:'proposed', fit:['Management','Human Resource Management'] },
+    { code:'ZZLJ8220', name:'Commercial Property Law', tier:'proposed', fit:['Management'] },
+    { code:'ZZLJ8222', name:'Current Issues in Intellectual Property Law', tier:'proposed', fit:['Management'] }
+  ];
+  const ESUB_NOT_OPEN = [['ZZBU0035','Leading AI-Enabled Change'], ['ZZBU0037','Designing Responsible AI Systems'], ['ZZBU0038','AI Leadership and Strategy Capstone']];
+  const ESUB_NO_PROGRAMS = ['Psychology','Counselling'];
+  const ESUB_TIER = {
+    ai: { badge:'AI program director OK', text:'The AI program director is happy for students from other programs to take this. The student\'s own program director still has to approve it through the Course Sub webform. Blanket pre-approval has been asked for but is not confirmed.' },
+    proposed: { badge:'Proposed only', text:'Suggested for other programs in Keypath\'s August 2026 portfolio review. Not approved by anyone yet. A student can still ask through the Course Sub webform, and their program director decides.' }
+  };
+  const ESUB_PROG_NOTE = {
+    'Cyber Security': 'Cyber Security (2027 handbook): Graduate Diploma students can use up to 6 UOC, and Masters students up to 12 UOC, on non-domain electives with Program Convenor permission. Not at Graduate Certificate.',
+    'Data Science': 'Data Science (2027 handbook): Graduate Diploma and Masters students can swap up to 6 UOC of electives for another UNSW Online course with Program Authority permission. UNSW calls these elective subs for Data Science. Not at Graduate Certificate.'
+  };
+
+  function esubName(c) { return (COURSE_INFO[c.code] && COURSE_INFO[c.code].name) || c.name; }
+
+  function esubRuns(code) {
+    const runs = new Set();
+    Object.keys(PLANNER_PROGRAMS).forEach(function (p) {
+      (PLANNER_PROGRAMS[p].cats || []).forEach(function (cat) {
+        Object.keys(cat.items || {}).forEach(function (sp) {
+          if (Number(sp.split(' ')[1]) >= 27 && (cat.items[sp] || []).some(function (u) { return String(u).indexOf(code) === 0; })) runs.add(sp);
+        });
+      });
+    });
+    return Array.from(runs).sort(function (a, b) {
+      const pa = a.split(' '), pb = b.split(' ');
+      return (Number(pa[1]) * 10 + Number(pa[0].slice(1))) - (Number(pb[1]) * 10 + Number(pb[0].slice(1)));
+    });
+  }
+
+  function esubInProgram(prog, code) {
+    const pr = PROGRAM_RULES[prog];
+    if (pr && pr.levels.some(function (l) { return (l.mandatory || []).indexOf(code) >= 0; })) return true;
+    const p = PLANNER_PROGRAMS[prog];
+    return !!p && (p.cats || []).some(function (cat) {
+      return Object.values(cat.items || {}).some(function (arr) { return (arr || []).some(function (u) { return String(u).indexOf(code) === 0; }); });
+    });
+  }
+
+  function esubFor(prog) {
+    if (!prog || ESUB_NO_PROGRAMS.indexOf(prog) >= 0) return [];
+    return ELECTIVE_SUBS.filter(function (c) {
+      if (c.tier === 'proposed' && c.fit.indexOf(prog) < 0) return false;
+      if (c.tier === 'ai' && prog === 'AI Strategy') return false;
+      return !esubInProgram(prog, c.code);
+    }).sort(function (a, b) {
+      return (a.tier === b.tier ? 0 : a.tier === 'ai' ? -1 : 1) || ((b.fit.indexOf(prog) >= 0) - (a.fit.indexOf(prog) >= 0));
+    });
+  }
+
+  function esubRow(c, prog, sp) {
+    const runs = esubRuns(c.code);
+    const reqs = (UNIT_PREREQS[c.code] || []).map(function (r) { return r.split('|').join(' or '); });
+    return '<div class="esub-row"><span><b>' + c.code + '</b> ' + eaEsc(esubName(c)) + '</span>' +
+      '<span class="esub-badge ' + c.tier + '">' + ESUB_TIER[c.tier].badge + '</span>' +
+      (prog && c.fit.indexOf(prog) >= 0 ? '<span class="esub-fit">Suggested fit</span>' : '') +
+      '<span class="esub-runs">' + (runs.length ? 'Runs ' + runs.join(', ') : 'Not on the 2027 carousel yet') + '</span>' +
+      (reqs.length ? '<span class="esub-req">Needs ' + eaEsc(reqs.join(', ')) + ' first</span>' : '') + '</div>';
+  }
+
+  function esubIntro(prog) {
+    return '<div class="esub-intro">Only into a free elective slot, never a core or specialisation course. Nothing here is pre-approved yet: every one still needs the student\'s program director to approve it through the Course Sub webform.' +
+      (ESUB_PROG_NOTE[prog] ? ' ' + eaEsc(ESUB_PROG_NOTE[prog]) : '') + ' <b>AI program director OK</b> means the AI side is happy, but the student\'s own program director still decides. <b>Proposed only</b> means no one has approved it yet.</div>';
+  }
+
+  function esubPlannerHTML(prog) {
+    const list = esubFor(prog);
+    if (!list.length) return '';
+    return '<details class="esub-box"><summary>🤖 Elective subs to ask about: AI and other new courses (' + list.length + ')</summary>' +
+      esubIntro(prog) + list.map(function (c) { return esubRow(c, prog); }).join('') + '</details>';
+  }
+
+  function esubTriageHTML(prog, levelCode, sp, levelRules, done, plannedList, pool) {
+    if (!levelRules || !levelRules.electiveSlots) return '';
+    if ((prog === 'Cyber Security' || prog === 'Data Science') && levelCode === 'GC') return '';
+    const skip = {};
+    (levelRules.mandatory || []).concat(done || [], plannedList || []).forEach(function (c) { skip[c] = 1; });
+    (pool || []).forEach(function (u) { skip[u.code] = 1; });
+    let list = esubFor(prog).filter(function (c) { return !skip[c.code]; });
+    if (sp) list = list.filter(function (c) { return esubRuns(c.code).indexOf(sp) >= 0; });
+    if (!list.length) return '';
+    return '<div class="esub-box"><div class="esub-hd">🤖 Also worth asking about: elective subs' + (sp ? ' running in ' + sp.split(' ')[0] + ' 20' + sp.split(' ')[1] : '') + '</div>' +
+      esubIntro(prog) + list.map(function (c) { return esubRow(c, prog, sp); }).join('') + '</div>';
+  }
+
+  function esubRenderCheat() {
+    const el = document.getElementById('ov-subs');
+    if (!el) return;
+    let h = '<div class="ov-warn">Nothing here is pre-approved yet. Every elective sub still needs the student\'s own program director to approve it through the Course Sub webform, and it can only go into a free elective slot, never a core or specialisation course. UNSW is asking program directors for blanket pre-approval of the AI courses, and this section will change when that is confirmed.</div>';
+    h += '<div class="ov-tbl" style="margin-top:12px;"><table><thead><tr><th>Course</th><th>Status</th><th>Suggested fit for</th><th>Runs in 2027</th></tr></thead><tbody>';
+    ELECTIVE_SUBS.forEach(function (c) {
+      const runs = esubRuns(c.code);
+      h += '<tr><td><b>' + c.code + '</b><br>' + eaEsc(esubName(c)) + '</td><td><span class="esub-badge ' + c.tier + '">' + ESUB_TIER[c.tier].badge + '</span></td><td>' +
+        (c.fit.length ? eaEsc(c.fit.join(', ')) : 'Any program with a free elective') + '</td><td>' + (runs.length ? runs.join(', ') : 'Not on the 2027 carousel yet') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<ul class="ov-list" style="margin-top:12px;">';
+    h += '<li><b>AI program director OK:</b> ' + eaEsc(ESUB_TIER.ai.text) + '</li>';
+    h += '<li><b>Proposed only:</b> ' + eaEsc(ESUB_TIER.proposed.text) + '</li>';
+    h += '<li><b>Not open to other programs:</b> ' + ESUB_NOT_OPEN.map(function (x) { return x[0] + ' ' + eaEsc(x[1]); }).join(', ') + '. The AI program director has kept these for AI students only.</li>';
+    h += '<li><b>' + eaEsc(ESUB_PROG_NOTE['Cyber Security']) + '</b></li>';
+    h += '<li><b>' + eaEsc(ESUB_PROG_NOTE['Data Science']) + '</b></li>';
+    h += '<li><b>Psychology and Counselling:</b> not included. Both are accredited and their structures are set.</li>';
+    h += '<li><b>Already taken by Cyber Security students (as at 8th December 2026):</b> ZZEN9021 and ZZEN9311 are the usual non-domain electives. One-offs include ZZBU6101, ZZBU8508, ZZCA6510 and ZZPS5001. Data Science students have taken ZZBU8707.</li>';
+    h += '</ul>';
+    el.innerHTML = h;
+  }
+  esubRenderCheat();
 
   const PROGRAM_RULES = {
     'AI Strategy': { levels: [
@@ -10420,6 +10558,7 @@ ${cardsHTML}
         const infoPlus = Object.assign({}, COURSE_INFO[u.code] || {}, { _nextRuns: runs.join(', ') });
         html += buildCard(i + 1, u, u.score, u.reasons, infoPlus, industry, goals);
       });
+      html += esubTriageHTML(progName, levelCode, filterSP, levelRules, completed, planned, getElectives(progName, levelCode, null));
       // ── Empty SP gap recommendations ──────────────────────────
       const emptySPsRaw = document.getElementById('tr-planner-empty-sps').value;
       if (emptySPsRaw) {
@@ -12680,7 +12819,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-17-01";
+  const HUB_BUILD = "2026-12-17-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
