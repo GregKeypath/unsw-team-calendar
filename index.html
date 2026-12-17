@@ -10279,9 +10279,11 @@ ${cardsHTML}
           if (['coreA','coreB','capstone'].includes(cat.type)) return; // default exclusions
         }
         if (excludeCats.includes(cat.type)) return;
+        const spKeys = Object.keys(cat.items);
+        const liveKeys = spKeys.filter(trSpNotPast);
         const itemSets = filterSP
           ? (cat.items[filterSP] ? [cat.items[filterSP]] : [])
-          : Object.values(cat.items);
+          : (liveKeys.length ? liveKeys : spKeys).map(k => cat.items[k]);
         itemSets.forEach(arr => {
           arr.forEach(str => {
             const parts = str.trim().split(' ');
@@ -10291,7 +10293,16 @@ ${cardsHTML}
           });
         });
       });
+      if (levelRules) (levelRules.mandatory || []).forEach(c => { delete seen[c]; });
       return Object.values(seen);
+    }
+
+    function trSpNotPast(sp) {
+      const p = String(sp).split(' ');
+      const now = new Date();
+      const yy = now.getFullYear() % 100, hx = Math.floor(now.getMonth() / 2) + 1;
+      const y = Number(p[1]), h = Number(String(p[0]).slice(1));
+      return y > yy || (y === yy && h >= hx);
     }
 
     // Find all SPs a unit runs in for a program
@@ -10484,7 +10495,12 @@ ${cardsHTML}
         return;
       }
 
-      let allElectives = getElectives(progName, levelCode, null).filter(u => !completed.includes(u.code) && !planned.includes(u.code));
+      let allElectives = getElectives(progName, levelCode, filterSP || null).filter(u => !completed.includes(u.code) && !planned.includes(u.code));
+      let spNoteHTML = '';
+      if (!allElectives.length && filterSP) {
+        allElectives = getElectives(progName, levelCode, null).filter(u => !completed.includes(u.code) && !planned.includes(u.code));
+        if (allElectives.length) spNoteHTML = '<div style="background:#fefce8;border:1px solid #fde047;border-radius:5px;padding:9px 12px;margin-bottom:10px;font-size:0.71rem;color:#854d0e;">⚠️ <strong>No electives for this student run in ' + filterSP.split(' ')[0] + ' 20' + filterSP.split(' ')[1] + '.</strong> These run in other periods. Check when each one runs before advising.</div>';
+      }
 
       if (allElectives.length === 0) {
         output.innerHTML = '<div class="tr-no-results">No elective units available — all have been completed or planned.</div>';
@@ -10546,7 +10562,7 @@ ${cardsHTML}
         plannedHTML += '</div>';
       }
 
-      let html = bannerHTML + plannedHTML;
+      let html = bannerHTML + spNoteHTML + plannedHTML;
       if (!filterSP || Number(filterSP.split(' ')[1]) >= 27) html += '<div class="tr-slots-banner">🔒 <strong>Secure assessments from H1 2027.</strong> Some courses now have one secure task: a written exam at a set time in Inspera, or an oral booked through Teams. Check the course outline for any unit you recommend. The Program Cheat Sheet has how to talk it through.</div>';
       const spLabel = filterSP ? ' · ' + filterSP.split(' ')[0] + ' 20' + filterSP.split(' ')[1] : '';
       const hd = top.length === 1 ? '1 Available Elective' : 'Top ' + top.length + ' Recommended Electives';
@@ -12819,7 +12835,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-17-03";
+  const HUB_BUILD = "2026-12-17-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
