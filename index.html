@@ -3483,7 +3483,7 @@ Kind regards,</div>
     <div id="ov-secure"></div>
 
     <div class="ov-hd">Secure assessments from H1 2027</div>
-    <div class="ov-warn">The table above shows which courses have a secure task. Where it does not name the task, check the 2027 course outline before telling a student which assessment it is.</div>
+    <div class="ov-warn">The table above shows which courses have a secure task. It is usually the final assessment, and the course outline confirms which one.</div>
     <ul class="ov-list">
       <li><b>What it is:</b> from Hexamester 1, 2027, some courses include one secure task, written or oral. A course never has more than one, and not every course or task is secure.</li>
       <li><b>Written exams:</b> sat at the scheduled time online through Inspera, with online invigilation. A student who cannot attend can apply for a supplementary exam.</li>
@@ -5925,12 +5925,12 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
       }
     } catch(e) {}
 
-    lines.push('\nSECURE ASSESSMENTS FROM HEXAMESTER 1, 2027 (authoritative): some courses include one secure task, written or oral, never more than one per course. Not every course or task is secure. The courses with one are listed under SECURE ASSESSMENT COURSES below: you may tell a student a listed course has a secure task of the type shown, and name the task only where the list names it. Never tell a student that an unlisted course has none; point them to the course outline. Written secure exams are sat at a scheduled time online through Inspera with online invigilation, and a student who cannot attend can apply for a supplementary exam. Oral secure tasks are scheduled directly between the student and the assessor through Teams. If a student is wary: secure assessments protect the value of their UNSW qualification by confirming key capabilities are genuinely theirs, they are part of a whole-of-program approach, AI is still part of learning (some tasks allow it, some require it, and "Can\'t use AI" tasks show what they can do on their own), and UNSW chose the most flexible option it could for online study.');
+    lines.push('\nSECURE ASSESSMENTS FROM HEXAMESTER 1, 2027 (authoritative): some courses include one secure task, written or oral, never more than one per course. Not every course or task is secure. The courses with one are listed under SECURE ASSESSMENT COURSES below: you may tell a student a listed course has a secure task of the type shown. It is usually the final assessment, but never name a specific assessment as the secure one. Never tell a student that an unlisted course has none; point them to the course outline. Written secure exams are sat at a scheduled time online through Inspera with online invigilation, and a student who cannot attend can apply for a supplementary exam. Oral secure tasks are scheduled directly between the student and the assessor through Teams. If a student is wary: secure assessments protect the value of their UNSW qualification by confirming key capabilities are genuinely theirs, they are part of a whole-of-program approach, AI is still part of learning (some tasks allow it, some require it, and "Can\'t use AI" tasks show what they can do on their own), and UNSW chose the most flexible option it could for online study.');
 
     try {
       if (typeof SECURE_ASSESS !== 'undefined') {
         lines.push('\nSECURE ASSESSMENT COURSES (authoritative, Keypath LD dashboard as at ' + SECURE_AS_AT + '):\n' + SECURE_ASSESS.map(function (x) {
-          return x.code + ' ' + x.name + ' | ' + secureSpLabel(x.sp) + ' | ' + SECURE_TYPE[x.type] + (x.task ? ' | secure task: ' + x.task : ' | which task: not confirmed');
+          return x.code + ' ' + x.name + ' | ' + secureSpLabel(x.sp) + ' | ' + SECURE_TYPE[x.type];
         }).join('\n'));
       }
     } catch(e) {}
@@ -6599,7 +6599,7 @@ draft.slice(0, 6000),
     const as = (ci.assessments || []).filter(function (a) { return a && a.name; });
     if (as.length) tp('Assessments', '<ul>' + as.map(function (a) {
       const due = a.due && !/not applicable/i.test(a.due) ? ', due ' + a.due : '';
-      return '<li>' + secureMark(code, a.name) + eaEsc(a.name) + (a.weight ? ' (' + eaEsc(a.weight) + ')' : '') + eaEsc(due) + '</li>';
+      return '<li>' + eaEsc(a.name) + (a.weight ? ' (' + eaEsc(a.weight) + ')' : '') + eaEsc(due) + '</li>';
     }).join('') + '</ul>');
     if (secureFor(code)) tp('Secure assessment', eaEsc(secureText(code)) + ' Raise it early so they can plan around work and family.');
     const reqs = (typeof UNIT_PREREQS !== 'undefined' && UNIT_PREREQS[code]) || [];
@@ -8606,7 +8606,7 @@ notes,
       "type": "capstone",
       "items": {"H2 25":["ZZCA9208 Management and Leadership Capstone Project"],"H3 25":["ZZEN9209 Security Engineering Capstone"],"H6 25":["ZZCA9208 Management and Leadership Capstone Project","ZZEN9209 Security Engineering Capstone"],"H2 27":["ZZCA9208 Management and Leadership Capstone Project","ZZEN9209 Security Engineering Capstone"],"H6 27":["ZZCA9208 Management and Leadership Capstone Project","ZZEN9209 Security Engineering Capstone"],"H4 26":["ZZCA9208 Management and Leadership Capstone Project","ZZEN9209 Security Engineering Capstone"]}
     }]},
-    "Data Science": {"sps":["H1 23","H2 23","H3 23","H4 23","H5 23","H6 23","H1 24","H2 24","H3 24","H4 24","H5 24","H6 24","H1 25","H2 25","H3 25","H4 25","H5 25","H6 25","H1 26","H2 26","H3 26","H4 26","H5 26","H6 26"],"cats":[{
+    "Data Science": {"sps":["H1 23","H2 23","H3 23","H4 23","H5 23","H6 23","H1 24","H2 24","H3 24","H4 24","H5 24","H6 24","H1 25","H2 25","H3 25","H4 25","H5 25","H6 25","H1 26","H2 26","H3 26","H4 26","H5 26","H6 26","H1 27","H2 27","H3 27","H4 27","H5 27","H6 27"],"cats":[{
       "label": "Core (GCert)",
       "type": "coreA",
       "items": {"H3 23":["ZZSC9001 Foundations of Data Science"],"H4 23":["ZZEN9021 Principles of Programming"],"H5 24":["ZZSC9001 Foundations of Data Science"],"H6 24":["ZZEN9021 Principles of Programming"],"H2 25":["ZZSC9001 Foundations of Data Science"],"H3 25":["ZZEN9021 Principles of Programming"],"H4 25":["ZZSC9001 Foundations of Data Science"],"H5 25":["ZZEN9021 Principles of Programming"],"H6 25":["ZZSC9001 Foundations of Data Science"],"H2 26":["ZZSC9001 Foundations of Data Science"],"H3 26":["ZZEN9021 Principles of Programming"],"H5 26":["ZZSC9001 Foundations of Data Science"],"H6 26":["ZZEN9021 Principles of Programming"],"H2 27":["ZZSC9001 Foundations of Data Science"],"H3 27":["ZZEN9021 Principles of Programming"],"H5 27":["ZZSC9001 Foundations of Data Science"],"H6 27":["ZZEN9021 Principles of Programming"]}
@@ -8767,22 +8767,22 @@ notes,
     { code:'ZZBU6502', name:'Analytics and Business', prog:'Analytics', sp:'H1 27', type:'oral', lms:'Brightspace' },
     { code:'ZZBU6601', name:'Analytics Capstone', prog:'Analytics', sp:'H1 27', type:'oral', lms:'Moodle' },
     { code:'ZZBU8702', name:'Corporate Finance', prog:'Applied Finance', sp:'H1 27', type:'inspera', lms:'Moodle' },
-    { code:'ZZLJ8211', name:'Corporate Governance and Leadership', prog:'Business Law', sp:'H1 27', type:'oral', lms:'Brightspace', task:'Viva Voce (oral examination)' },
-    { code:'ZZCA9204', name:'Cybersecurity Ethics', prog:'Cyber Security', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Online Invigilated Exam' },
+    { code:'ZZLJ8211', name:'Corporate Governance and Leadership', prog:'Business Law', sp:'H1 27', type:'oral', lms:'Brightspace' },
+    { code:'ZZCA9204', name:'Cybersecurity Ethics', prog:'Cyber Security', sp:'H1 27', type:'inspera', lms:'Moodle' },
     { code:'ZZCA9221', name:'Cyber Management and Governance', prog:'Cyber Security', sp:'H1 27', type:'oral', lms:'Moodle' },
-    { code:'ZZEN9216', name:'Fundamentals of Coding: C and Assembler', prog:'Cyber Security', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Examination' },
-    { code:'ZZSC5806', name:'Regression Analysis for Data Scientists', prog:'Data Science', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Final Exam' },
+    { code:'ZZEN9216', name:'Fundamentals of Coding: C and Assembler', prog:'Cyber Security', sp:'H1 27', type:'inspera', lms:'Moodle' },
+    { code:'ZZSC5806', name:'Regression Analysis for Data Scientists', prog:'Data Science', sp:'H1 27', type:'inspera', lms:'Moodle' },
     { code:'ZZBU8501', name:'FinTech Ecosystem and Industry Insights', prog:'Financial Technology', sp:'H1 27', type:'inspera', lms:'Moodle' },
     { code:'ZZBU6401', name:'Human Resource Policies and Practices', prog:'Human Resource Management', sp:'H1 27', type:'inspera', lms:'Moodle' },
     { code:'ZZBU6406', name:'Diversity, Equity and Inclusion', prog:'Human Resource Management', sp:'H1 27', type:'oral', lms:'Moodle' },
     { code:'ZZBU6413', name:'Leadership Development', prog:'Human Resource Management', sp:'H1 27', type:'oral', lms:'Moodle' },
     { code:'ZZBU6001', name:'Managing Yourself and Others', prog:'Management', sp:'H1 27', type:'oral', lms:'Moodle' },
-    { code:'ZZCA8101', name:'Strategic Leadership', prog:'Project Management', sp:'H1 27', type:'oral', lms:'Brightspace', task:'Personal Leadership Oral Assessment' },
+    { code:'ZZCA8101', name:'Strategic Leadership', prog:'Project Management', sp:'H1 27', type:'oral', lms:'Brightspace' },
     { code:'ZZHE5001', name:'Healthcare Governance for Project Management', prog:'Project Management', sp:'H1 27', type:'oral', lms:'Brightspace' },
-    { code:'ZZPS5001', name:'Introduction to Psychology 1', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Secure Exam' },
-    { code:'ZZPS5004', name:'Advanced Data Analysis and Methods of Psychological Inquiry', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Invigilated Exam' },
-    { code:'ZZPS5007', name:'The Individual, Culture and Society', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Invigilated Exam' },
-    { code:'ZZPS5010', name:'Psychological Assessment, Ethics, and Professional Skills', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle', task:'Invigilated Exam' },
+    { code:'ZZPS5001', name:'Introduction to Psychology 1', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle' },
+    { code:'ZZPS5004', name:'Advanced Data Analysis and Methods of Psychological Inquiry', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle' },
+    { code:'ZZPS5007', name:'The Individual, Culture and Society', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle' },
+    { code:'ZZPS5010', name:'Psychological Assessment, Ethics, and Professional Skills', prog:'Psychology', sp:'H1 27', type:'inspera', lms:'Moodle' },
     { code:'ZZBU0036', name:'Risk Management and Governance in the Age of AI', prog:'AI Leadership and Strategy', sp:'H2 27', type:'tbc', lms:'To be confirmed' }
   ];
   const SECURE_TYPE = {
@@ -8796,34 +8796,18 @@ notes,
     return SECURE_ASSESS.find(function (s) { return s.code === code; }) || null;
   }
 
-  function secureTask(code) {
-    const s = secureFor(code);
-    return s && s.task ? s.task : '';
-  }
-
   function secureSpLabel(sp) { const p = sp.split(' '); return p[0] + ' 20' + p[1]; }
 
   function secureText(code) {
     const s = secureFor(code);
     if (!s) return '';
-    let t = 'Secure assessment from ' + secureSpLabel(s.sp) + ': ' + SECURE_TYPE[s.type] + '.';
-    if (s.task) {
-      const ci = (typeof COURSE_INFO !== 'undefined' && COURSE_INFO[code]) || {};
-      const a = (ci.assessments || []).find(function (x) { return x && x.name === s.task; });
-      t += ' The secure task is the ' + s.task + (a && a.weight ? ' (' + a.weight + ')' : '') + '.';
-    } else if (s.type !== 'tbc') {
-      t += ' Which task it is has not been confirmed yet, so check the 2027 course outline.';
-    }
-    return t;
+    if (s.type === 'tbc') return 'Has a secure assessment from ' + secureSpLabel(s.sp) + '. Type to be confirmed.';
+    return 'Has a secure assessment from ' + secureSpLabel(s.sp) + ': ' + SECURE_TYPE[s.type] + '. It is usually the final assessment.';
   }
 
   function secureLineHTML(code) {
     const t = secureText(code);
     return t ? '<div class="sec-line">🔒 ' + eaEsc(t) + '</div>' : '';
-  }
-
-  function secureMark(code, name) {
-    return secureTask(code) && secureTask(code) === name ? '🔒 ' : '';
   }
 
   function ovRenderSecure() {
@@ -8834,11 +8818,10 @@ notes,
     let h = '<div class="ov-warn">From the Keypath LD dashboard of secure assessment courses, as at ' + SECURE_AS_AT + '. The dashboard lists only courses with a secure task. If a course is not listed, check its course outline before telling a student it has none.</div>';
     sps.forEach(function (sp) {
       const rows = SECURE_ASSESS.filter(function (s) { return s.sp === sp; });
-      h += '<div class="ov-tbl" style="margin-top:12px;"><table><thead><tr><th>' + secureSpLabel(sp) + ' course</th><th>Program</th><th>Secure task</th><th>Which task</th><th>Platform</th></tr></thead><tbody>';
+      h += '<div class="ov-tbl" style="margin-top:12px;"><table><thead><tr><th>' + secureSpLabel(sp) + ' course</th><th>Program</th><th>Secure assessment</th><th>Platform</th></tr></thead><tbody>';
       rows.forEach(function (s) {
         h += '<tr><td><b>' + s.code + '</b><br>' + eaEsc(s.name) + '</td><td>' + eaEsc(s.prog) + '</td><td><span class="sec-pill ' + s.type + '">' +
-          (s.type === 'oral' ? 'Oral exam' : s.type === 'inspera' ? 'Inspera exam' : 'To be confirmed') + '</span></td><td>' +
-          (s.task ? eaEsc(s.task) : '<span class="ov-note" style="margin:0;">Not confirmed: check the course outline</span>') + '</td><td>' + eaEsc(s.lms) + '</td></tr>';
+          (s.type === 'oral' ? 'Oral exam' : s.type === 'inspera' ? 'Inspera exam' : 'To be confirmed') + '</span></td><td>' + eaEsc(s.lms) + '</td></tr>';
       });
       h += '</tbody></table></div>';
     });
@@ -9511,7 +9494,7 @@ notes,
     if (forPrint) {
       // Return an HTML string for the print window
       const assessRows = (info.assessments || []).map(a =>
-        `<tr><td>${secureMark(u.code, a.name)}${a.name}</td><td class="wt">${a.weight}</td><td class="due">${a.due || ''}</td></tr>`
+        `<tr><td>${a.name}</td><td class="wt">${a.weight}</td><td class="due">${a.due || ''}</td></tr>`
       ).join('');
       const closItems = (info.clos || []).map(c => `<li>${c}</li>`).join('');
       return `<div class="plan-export-unit-card" style="border-left-color:${cc.border};background:${cc.bg};">
@@ -9550,7 +9533,7 @@ notes,
       if (info.assessments && info.assessments.length) {
         html += `<div class="plan-export-sec">Assessments</div><table class="plan-export-assess">`;
         info.assessments.forEach(a => {
-          html += `<tr><td>${secureMark(u.code, a.name)}${a.name}</td><td class="wt">${a.weight}</td><td class="due">${a.due || ''}</td></tr>`;
+          html += `<tr><td>${a.name}</td><td class="wt">${a.weight}</td><td class="due">${a.due || ''}</td></tr>`;
         });
         html += '</table>';
       }
@@ -9880,7 +9863,7 @@ ${cardsHTML}
   };
   const ESUB_PROG_NOTE = {
     'Cyber Security': 'Cyber Security (2027 handbook): Graduate Diploma students can use up to 6 UOC, and Masters students up to 12 UOC, on non-domain electives with Program Convenor permission. Not at Graduate Certificate. Pre-approval for Cyber Security is expected in the new year.',
-    'Data Science': 'Data Science (2027 handbook): Graduate Diploma and Masters students can swap up to 6 UOC of electives for another UNSW Online course. From Hexamester 1, 2027, ZZBU0031, ZZBU0032, ZZBU0033, ZZBU0034 and ZZBU0036 are pre-approved for this. Not at Graduate Certificate.'
+    'Data Science': 'Data Science (2027 handbook): Graduate Diploma and Masters students can swap up to 6 UOC of electives for another UNSW Online course. From Hexamester 1, 2027, ZZBU0031, ZZBU0032, ZZBU0033, ZZBU0034 and ZZBU0036 are pre-approved for this. On 18th December 2026 the program director also confirmed ZZBU0033 Developing Strategy for AI as an elective for Hexamester 1, 2027, when ZZEN9311 is the only Data Science elective running. Not at Graduate Certificate.'
   };
 
   function esubName(c) { return (COURSE_INFO[c.code] && COURSE_INFO[c.code].name) || c.name; }
@@ -13040,7 +13023,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-21-02";
+  const HUB_BUILD = "2026-12-21-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
