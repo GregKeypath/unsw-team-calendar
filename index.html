@@ -10322,7 +10322,7 @@ ${cardsHTML}
         const now2 = new Date();
         const tk = `${now2.getFullYear()}-${String(now2.getMonth()+1).padStart(2,'0')}-${String(now2.getDate()).padStart(2,'0')}`;
         const twk = UNSW_WEEKS[tk];
-        const curNum = twk ? parseInt(String(now2.getFullYear()).slice(2))*10 + twk.hex : 0;
+        const curNum = parseInt(String(now2.getFullYear()).slice(2))*10 + (twk ? twk.hex : Math.floor(now2.getMonth() / 2) + 1);
         const toNum = sp => { const [h,y]=sp.split(' '); return parseInt(y)*10+parseInt(h.slice(1)); };
         prog.sps.filter(sp => toNum(sp) >= curNum).forEach(sp => {
           const parts = sp.split(' ');
@@ -11560,7 +11560,7 @@ ${cardsHTML}
     const d = new Date();
     const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     const w = UNSW_WEEKS[k];
-    return w ? ("H" + w.hex + " " + String(d.getFullYear()).slice(2)) : null;
+    return "H" + (w ? w.hex : Math.floor(d.getMonth() / 2) + 1) + " " + String(d.getFullYear()).slice(2);
   }
 
   function dpSlug(n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -13025,7 +13025,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-22-01";
+  const HUB_BUILD = "2026-12-22-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
