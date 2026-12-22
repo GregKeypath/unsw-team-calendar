@@ -901,6 +901,10 @@
     .unsw-badge.sim-census { background:#FEE2E2; color:#991B1B; border-left:3px solid #EF4444; }
     .unsw-badge.sim-start  { background:#D1FAE5; color:#065F46; border-left:3px solid #10B981; }
     .unsw-badge.sim-admin  { background:#FFF7ED; color:#7C2D12; border-left:3px solid #EA580C; }
+    .unsw-badge.mbs-census  { background:#FEE2E2; color:#991B1B; border-left:3px solid #EF4444; }
+    .unsw-badge.mbs-start   { background:#EDE9FE; color:#5B21B6; border-left:3px solid #7C3AED; }
+    .unsw-badge.mbs-admin   { background:#FCE7F3; color:#9D174D; border-left:3px solid #DB2777; }
+    .unsw-badge.mbs-results { background:#DCFCE7; color:#14532D; border-left:3px solid #22C55E; }
     .unsw-badge.kd-moved { box-shadow:inset 0 0 0 1px #94A3B8; }
 
 
@@ -3811,7 +3815,7 @@ Kind regards,</div>
   const DAY_CLASSES = ['','day-mon','day-tue','day-wed','day-thu','day-fri',''];
   const TODAY_EMOJIS= ['','🚀','⭐','🎯','⚡','🎉',''];
 
-  // UNSW 2026 Academic Calendar – hex weeks (generated from Monday start dates)
+  // UNSW Online 2026 and 2027 Academic Calendars – hex weeks (generated from Monday start dates)
   const UNSW_WEEKS = (() => {
     const map = {};
     // [hex, label, year, month(1-based), day]  — all Mondays
@@ -3833,7 +3837,19 @@ Kind regards,</div>
       [5,'Week 6',2026,10,5],[5,'Week 7',2026,10,12],
       [6,'O-Week',2026,10,19],[6,'Week 1',2026,10,26],[6,'Week 2',2026,11,2],
       [6,'Week 3',2026,11,9],[6,'Week 4',2026,11,16],[6,'Week 5',2026,11,23],
-      [6,'Week 6',2026,11,30],[6,'Week 7',2026,12,7]];
+      [6,'Week 6',2026,11,30],[6,'Week 7',2026,12,7],
+      [1,'O-Week',2027,1,11],[1,'Week 1',2027,1,18],[1,'Week 2',2027,1,25],[1,'Week 3',2027,2,1],
+      [1,'Week 4',2027,2,8],[1,'Week 5',2027,2,15],[1,'Week 6',2027,2,22],[1,'Week 7',2027,3,1],
+      [2,'O-Week',2027,3,8],[2,'Week 1',2027,3,15],[2,'Week 2',2027,3,22],[2,'Week 3',2027,3,29],
+      [2,'Week 4',2027,4,5],[2,'Week 5',2027,4,12],[2,'Week 6',2027,4,19],[2,'Week 7',2027,4,26],
+      [3,'O-Week',2027,5,3],[3,'Week 1',2027,5,10],[3,'Week 2',2027,5,17],[3,'Week 3',2027,5,24],
+      [3,'Week 4',2027,5,31],[3,'Week 5',2027,6,7],[3,'Week 6',2027,6,14],[3,'Week 7',2027,6,21],
+      [4,'O-Week',2027,6,28],[4,'Week 1',2027,7,5],[4,'Week 2',2027,7,12],[4,'Week 3',2027,7,19],
+      [4,'Week 4',2027,7,26],[4,'Week 5',2027,8,2],[4,'Week 6',2027,8,9],[4,'Week 7',2027,8,16],
+      [5,'O-Week',2027,8,23],[5,'Week 1',2027,8,30],[5,'Week 2',2027,9,6],[5,'Week 3',2027,9,13],
+      [5,'Week 4',2027,9,20],[5,'Week 5',2027,9,27],[5,'Week 6',2027,10,4],[5,'Week 7',2027,10,11],
+      [6,'O-Week',2027,10,18],[6,'Week 1',2027,10,25],[6,'Week 2',2027,11,1],[6,'Week 3',2027,11,8],
+      [6,'Week 4',2027,11,15],[6,'Week 5',2027,11,22],[6,'Week 6',2027,11,29],[6,'Week 7',2027,12,6]];
     defs.forEach(([hex, label, y, mo, d]) => {
       const mon = new Date(y, mo - 1, d);
       for (let i = 0; i < 5; i++) {
@@ -3845,7 +3861,7 @@ Kind regards,</div>
     return map;
   })();
 
-  // UNSW 2026 Academic Calendar – key dates
+  // UNSW Online 2026 and 2027 Academic Calendars – key dates
   const UNSW_DATES_BASE = {
     '2026-03-06':[{type:'ipt-close', label:'IPT Deadline H2 (12pm Friday, week 7)'}],
     '2026-05-01':[{type:'ipt-close', label:'IPT Deadline H3 (12pm Friday, week 7)'}],
@@ -3854,15 +3870,15 @@ Kind regards,</div>
     '2026-10-16':[{type:'ipt-close', label:'IPT Deadline H6 (12pm Friday, week 7)'}],
     // 2027 runs to a different rule: applications close midnight Wednesday.
     '2026-12-16':[{type:'ipt-close', label:'IPT Deadline H1 27 (midnight Wednesday)'}],
-    '2027-02-01':[{type:'ipt-open', label:'IPT Opens H2 27'}],
+    '2027-02-01':[{type:'ipt-open', label:'IPT Opens H2 27'}, {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H1 27 (9am Monday, week 3)'}],
     '2027-03-10':[{type:'ipt-close', label:'IPT Deadline H2 27 (midnight Wednesday)'}],
-    '2027-03-29':[{type:'ipt-open', label:'IPT Opens H3 27'}],
+    '2027-03-29':[{type:'ipt-open', label:'IPT Opens H3 27'}, {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H2 27 (9am Monday, week 3)'}],
     '2027-05-05':[{type:'ipt-close', label:'IPT Deadline H3 27 (midnight Wednesday)'}],
-    '2027-05-24':[{type:'ipt-open', label:'IPT Opens H4 27'}],
+    '2027-05-24':[{type:'ipt-open', label:'IPT Opens H4 27'}, {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H3 27 (9am Monday, week 3)'}],
     '2027-06-30':[{type:'ipt-close', label:'IPT Deadline H4 27 (midnight Wednesday)'}],
-    '2027-07-19':[{type:'ipt-open', label:'IPT Opens H5 27'}],
+    '2027-07-19':[{type:'ipt-open', label:'IPT Opens H5 27'}, {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H4 27 (9am Monday, week 3)'}],
     '2027-08-25':[{type:'ipt-close', label:'IPT Deadline H5 27 (midnight Wednesday)'}],
-    '2027-09-13':[{type:'ipt-open', label:'IPT Opens H6 27'}],
+    '2027-09-13':[{type:'ipt-open', label:'IPT Opens H6 27'}, {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H5 27 (9am Monday, week 3)'}],
     '2027-10-20':[{type:'ipt-close', label:'IPT Deadline H6 27 (midnight Wednesday)'}],
     '2026-12-04':[{type:'aw-deadline', label:'AW Deadline H6'}],
     '2026-10-09':[{type:'aw-deadline', label:'AW Deadline H5'}],
@@ -3961,6 +3977,82 @@ Kind regards,</div>
                  {type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H6 (9am Monday, week 3)'}],
     '2026-11-05':[{type:'census', label:'Census H6'}],
     '2026-12-18':[{type:'results',label:'Results H6'}],
+    // 2027, from the UNSW Online 2027 Academic Calendar. Late enrolment, standing report,
+    // suspension appeal, WADM drop and SEM block follow the same weekdays as 2026.
+    '2027-01-11':[{type:'o-week', label:'O-Week H1 27'}],
+    '2027-01-12':[{type:'o-week', label:'O-Week H1 27'}],
+    '2027-01-13':[{type:'o-week', label:'O-Week H1 27'}],
+    '2027-01-14':[{type:'o-week', label:'O-Week H1 27'}],
+    '2027-01-15':[{type:'o-week', label:'O-Week H1 27'}],
+    '2027-01-18':[{type:'fee-due', label:'Fee Payment Due H1 27 (11:59pm)'},{type:'enrol-deadline', label:'Enrol Deadline H1 27'}],
+    '2027-01-19':[{type:'late-enrol', label:'Late Enrol H1 27 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H1 27'}],
+    '2027-01-20':[{type:'standing-report', label:'First Academic Standing Report H1 27'}],
+    '2027-01-28':[{type:'census', label:'Census H1 27'}],
+    '2027-02-09':[{type:'wadm-drop', label:'WADM Students Dropped H1 27'}],
+    '2027-02-15':[{type:'sem-block', label:'SEM Block Applied H1 27'}],
+    '2027-02-26':[{type:'aw-deadline', label:'AW Deadline H1 27'}],
+    '2027-03-08':[{type:'o-week', label:'O-Week H2 27'}],
+    '2027-03-09':[{type:'o-week', label:'O-Week H2 27'}],
+    '2027-03-10':[{type:'o-week', label:'O-Week H2 27'}],
+    '2027-03-11':[{type:'o-week', label:'O-Week H2 27'}],
+    '2027-03-12':[{type:'results', label:'Results H1 27'},{type:'o-week', label:'O-Week H2 27'}],
+    '2027-03-15':[{type:'fee-due', label:'Fee Payment Due H2 27 (11:59pm)'},{type:'enrol-deadline', label:'Enrol Deadline H2 27'}],
+    '2027-03-16':[{type:'late-enrol', label:'Late Enrol H2 27 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H2 27'}],
+    '2027-03-17':[{type:'standing-report', label:'First Academic Standing Report H2 27'}],
+    '2027-03-25':[{type:'census', label:'Census H2 27'}],
+    '2027-04-06':[{type:'wadm-drop', label:'WADM Students Dropped H2 27'}],
+    '2027-04-12':[{type:'sem-block', label:'SEM Block Applied H2 27'}],
+    '2027-04-23':[{type:'aw-deadline', label:'AW Deadline H2 27'}],
+    '2027-05-03':[{type:'o-week', label:'O-Week H3 27'}],
+    '2027-05-04':[{type:'o-week', label:'O-Week H3 27'}],
+    '2027-05-05':[{type:'o-week', label:'O-Week H3 27'}],
+    '2027-05-06':[{type:'o-week', label:'O-Week H3 27'}],
+    '2027-05-07':[{type:'results', label:'Results H2 27'},{type:'o-week', label:'O-Week H3 27'}],
+    '2027-05-10':[{type:'fee-due', label:'Fee Payment Due H3 27 (11:59pm)'},{type:'enrol-deadline', label:'Enrol Deadline H3 27'}],
+    '2027-05-11':[{type:'late-enrol', label:'Late Enrol H3 27 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H3 27'}],
+    '2027-05-12':[{type:'standing-report', label:'First Academic Standing Report H3 27'}],
+    '2027-05-20':[{type:'census', label:'Census H3 27'}],
+    '2027-06-01':[{type:'wadm-drop', label:'WADM Students Dropped H3 27'}],
+    '2027-06-07':[{type:'sem-block', label:'SEM Block Applied H3 27'}],
+    '2027-06-18':[{type:'aw-deadline', label:'AW Deadline H3 27'}],
+    '2027-06-28':[{type:'o-week', label:'O-Week H4 27'}],
+    '2027-06-29':[{type:'o-week', label:'O-Week H4 27'}],
+    '2027-06-30':[{type:'o-week', label:'O-Week H4 27'}],
+    '2027-07-01':[{type:'o-week', label:'O-Week H4 27'}],
+    '2027-07-02':[{type:'results', label:'Results H3 27'},{type:'o-week', label:'O-Week H4 27'}],
+    '2027-07-05':[{type:'fee-due', label:'Fee Payment Due H4 27 (11:59pm)'},{type:'enrol-deadline', label:'Enrol Deadline H4 27'}],
+    '2027-07-06':[{type:'late-enrol', label:'Late Enrol H4 27 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H4 27'}],
+    '2027-07-07':[{type:'standing-report', label:'First Academic Standing Report H4 27'}],
+    '2027-07-15':[{type:'census', label:'Census H4 27'}],
+    '2027-07-27':[{type:'wadm-drop', label:'WADM Students Dropped H4 27'}],
+    '2027-08-02':[{type:'sem-block', label:'SEM Block Applied H4 27'}],
+    '2027-08-13':[{type:'aw-deadline', label:'AW Deadline H4 27'}],
+    '2027-08-23':[{type:'o-week', label:'O-Week H5 27'}],
+    '2027-08-24':[{type:'o-week', label:'O-Week H5 27'}],
+    '2027-08-25':[{type:'o-week', label:'O-Week H5 27'}],
+    '2027-08-26':[{type:'o-week', label:'O-Week H5 27'}],
+    '2027-08-27':[{type:'results', label:'Results H4 27'},{type:'o-week', label:'O-Week H5 27'}],
+    '2027-08-30':[{type:'fee-due', label:'Fee Payment Due H5 27 (11:59pm)'},{type:'enrol-deadline', label:'Enrol Deadline H5 27'}],
+    '2027-08-31':[{type:'late-enrol', label:'Late Enrol H5 27 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H5 27'}],
+    '2027-09-01':[{type:'standing-report', label:'First Academic Standing Report H5 27'}],
+    '2027-09-09':[{type:'census', label:'Census H5 27'}],
+    '2027-09-21':[{type:'wadm-drop', label:'WADM Students Dropped H5 27'}],
+    '2027-09-27':[{type:'sem-block', label:'SEM Block Applied H5 27'}],
+    '2027-10-08':[{type:'aw-deadline', label:'AW Deadline H5 27'}],
+    '2027-10-18':[{type:'o-week', label:'O-Week H6 27'}],
+    '2027-10-19':[{type:'o-week', label:'O-Week H6 27'}],
+    '2027-10-20':[{type:'o-week', label:'O-Week H6 27'}],
+    '2027-10-21':[{type:'o-week', label:'O-Week H6 27'}],
+    '2027-10-22':[{type:'results', label:'Results H5 27'},{type:'o-week', label:'O-Week H6 27'}],
+    '2027-10-25':[{type:'fee-due', label:'Fee Payment Due H6 27 (11:59pm)'},{type:'enrol-deadline', label:'Enrol Deadline H6 27'}],
+    '2027-10-26':[{type:'late-enrol', label:'Late Enrol H6 27 (till 12pm)', link:'https://portal.insight.unsw.edu.au/ler/'},{type:'withdrawal', label:'Incomplete Enrolments Withdrawn H6 27'}],
+    '2027-10-27':[{type:'standing-report', label:'First Academic Standing Report H6 27'}],
+    '2027-11-04':[{type:'census', label:'Census H6 27'}],
+    '2027-11-08':[{type:'suspension-appeal', label:'Academic Suspension Appeal Deadline H6 27 (9am Monday, week 3)'}],
+    '2027-11-16':[{type:'wadm-drop', label:'WADM Students Dropped H6 27'}],
+    '2027-11-22':[{type:'sem-block', label:'SEM Block Applied H6 27'}],
+    '2027-12-03':[{type:'aw-deadline', label:'AW Deadline H6 27'}],
+    '2027-12-17':[{type:'results', label:'Results H6 27'}],
   };
 
   // Weekly team huddle, every Thursday
@@ -3982,7 +4074,8 @@ Kind regards,</div>
     'standing-report':'📊', 'suspension-appeal':'⚖️', 'ipt-open':'🔓',
     'wadm-drop':'📉', 'sem-block':'🚧', 'huddle':'🤝',
     'aw-deadline':'🚪', 'ipt-close':'🔓', 'fee-due':'💳',
-    'sim-census':'📋', 'sim-start':'🎓', 'sim-admin':'💳'
+    'sim-census':'📋', 'sim-start':'🎓', 'sim-admin':'💳',
+    'mbs-census':'📋', 'mbs-start':'🎓', 'mbs-admin':'📝', 'mbs-results':'✅'
   };
 
   // Coded key dates are seeds. The team can move or cancel any of them, and those
@@ -4051,9 +4144,87 @@ Kind regards,</div>
     '2027-12-31': [{ type:'sim-start', label:'SIM SP6 Term ends' }]
   };
 
+  // MBS Online runs its own six study periods. These come from the 2027 Academic
+  // Calendar in the 2027 Online Course and Subject Guide (v1.0, 16 Nov 2026).
+  // Week 0 is stored as 'O-Week' so it lines up with the MBS assessment schedule.
+  // SP2 runs to week 8 because of the Easter break.
+  const MBS_CAL_WEEKS = (() => {
+    const map = {};
+    const defs = [
+      [1,'O-Week',2027,1,4],[1,'Week 1',2027,1,11],[1,'Week 2',2027,1,18],[1,'Week 3',2027,1,25],
+      [1,'Week 4',2027,2,1],[1,'Week 5',2027,2,8],[1,'Week 6',2027,2,15],[1,'Week 7',2027,2,22],
+      [2,'O-Week',2027,3,1],[2,'Week 1',2027,3,8],[2,'Week 2',2027,3,15],[2,'Week 3',2027,3,22],
+      [2,'Week 4',2027,3,29],[2,'Week 5',2027,4,5],[2,'Week 6',2027,4,12],[2,'Week 7',2027,4,19],
+      [2,'Week 8',2027,4,26],[3,'O-Week',2027,5,3],[3,'Week 1',2027,5,10],[3,'Week 2',2027,5,17],
+      [3,'Week 3',2027,5,24],[3,'Week 4',2027,5,31],[3,'Week 5',2027,6,7],[3,'Week 6',2027,6,14],
+      [3,'Week 7',2027,6,21],[4,'O-Week',2027,6,28],[4,'Week 1',2027,7,5],[4,'Week 2',2027,7,12],
+      [4,'Week 3',2027,7,19],[4,'Week 4',2027,7,26],[4,'Week 5',2027,8,2],[4,'Week 6',2027,8,9],
+      [4,'Week 7',2027,8,16],[5,'O-Week',2027,8,23],[5,'Week 1',2027,8,30],[5,'Week 2',2027,9,6],
+      [5,'Week 3',2027,9,13],[5,'Week 4',2027,9,20],[5,'Week 5',2027,9,27],[5,'Week 6',2027,10,4],
+      [5,'Week 7',2027,10,11],[6,'O-Week',2027,10,18],[6,'Week 1',2027,10,25],[6,'Week 2',2027,11,1],
+      [6,'Week 3',2027,11,8],[6,'Week 4',2027,11,15],[6,'Week 5',2027,11,22],[6,'Week 6',2027,11,29],
+      [6,'Week 7',2027,12,6]];
+    defs.forEach(([sp, label, y, mo, d]) => {
+      const mon = new Date(y, mo - 1, d);
+      for (let i = 0; i < 5; i++) {
+        const dt = new Date(mon); dt.setDate(mon.getDate() + i);
+        const k = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        map[k] = { hex: sp, sp, label };
+      }
+    });
+    return map;
+  })();
+
+  const MBS_DATES_BASE = {
+    '2027-01-04': [{ type:'mbs-start', label:'MBS SP1 Week 0 starts' }],
+    '2027-01-11': [{ type:'mbs-admin', label:'MBS SP1 Enrolment deadline (11:59pm)' },
+                   { type:'mbs-start', label:'MBS SP1 Week 1 starts' }],
+    '2027-01-22': [{ type:'mbs-census', label:'MBS SP1 Census (11:59pm)' }],
+    '2027-02-22': [{ type:'mbs-admin', label:'MBS SP2 Application deadline (11:59pm)' }],
+    '2027-02-26': [{ type:'mbs-start', label:'MBS SP1 ends' }],
+    '2027-03-01': [{ type:'mbs-start', label:'MBS SP2 Week 0 starts' }],
+    '2027-03-05': [{ type:'mbs-results', label:'MBS SP1 Results released' }],
+    '2027-03-08': [{ type:'mbs-admin', label:'MBS SP2 Enrolment deadline (11:59pm)' },
+                   { type:'mbs-start', label:'MBS SP2 Week 1 starts' }],
+    '2027-03-19': [{ type:'mbs-census', label:'MBS SP2 Census (11:59pm)' }],
+    '2027-03-26': [{ type:'mbs-start', label:'MBS Easter break starts' }],
+    '2027-04-02': [{ type:'mbs-start', label:'MBS Easter break ends' }],
+    '2027-04-26': [{ type:'mbs-admin', label:'MBS SP3 Application deadline (11:59pm)' }],
+    '2027-04-30': [{ type:'mbs-start', label:'MBS SP2 ends' }],
+    '2027-05-03': [{ type:'mbs-start', label:'MBS SP3 Week 0 starts' }],
+    '2027-05-07': [{ type:'mbs-results', label:'MBS SP2 Results released' }],
+    '2027-05-10': [{ type:'mbs-admin', label:'MBS SP3 Enrolment deadline (11:59pm)' },
+                   { type:'mbs-start', label:'MBS SP3 Week 1 starts' }],
+    '2027-05-21': [{ type:'mbs-census', label:'MBS SP3 Census (11:59pm)' }],
+    '2027-06-21': [{ type:'mbs-admin', label:'MBS SP4 Application deadline (11:59pm)' }],
+    '2027-06-25': [{ type:'mbs-start', label:'MBS SP3 ends' }],
+    '2027-06-28': [{ type:'mbs-start', label:'MBS SP4 Week 0 starts' }],
+    '2027-07-02': [{ type:'mbs-results', label:'MBS SP3 Results released' }],
+    '2027-07-05': [{ type:'mbs-admin', label:'MBS SP4 Enrolment deadline (11:59pm)' },
+                   { type:'mbs-start', label:'MBS SP4 Week 1 starts' }],
+    '2027-07-16': [{ type:'mbs-census', label:'MBS SP4 Census (11:59pm)' }],
+    '2027-08-16': [{ type:'mbs-admin', label:'MBS SP5 Application deadline (11:59pm)' }],
+    '2027-08-20': [{ type:'mbs-start', label:'MBS SP4 ends' }],
+    '2027-08-23': [{ type:'mbs-start', label:'MBS SP5 Week 0 starts' }],
+    '2027-08-27': [{ type:'mbs-results', label:'MBS SP4 Results released' }],
+    '2027-08-30': [{ type:'mbs-admin', label:'MBS SP5 Enrolment deadline (11:59pm)' },
+                   { type:'mbs-start', label:'MBS SP5 Week 1 starts' }],
+    '2027-09-10': [{ type:'mbs-census', label:'MBS SP5 Census (11:59pm)' }],
+    '2027-10-11': [{ type:'mbs-admin', label:'MBS SP6 Application deadline (11:59pm)' }],
+    '2027-10-15': [{ type:'mbs-start', label:'MBS SP5 ends' }],
+    '2027-10-18': [{ type:'mbs-start', label:'MBS SP6 Week 0 starts' }],
+    '2027-10-22': [{ type:'mbs-results', label:'MBS SP5 Results released' }],
+    '2027-10-25': [{ type:'mbs-admin', label:'MBS SP6 Enrolment deadline (11:59pm)' },
+                   { type:'mbs-start', label:'MBS SP6 Week 1 starts' }],
+    '2027-11-05': [{ type:'mbs-census', label:'MBS SP6 Census (11:59pm)' }],
+    '2027-12-10': [{ type:'mbs-start', label:'MBS SP6 ends' }],
+    '2027-12-17': [{ type:'mbs-results', label:'MBS SP6 Results released' }]
+  };
+
   let keyDateOverrides = {};
   const UNSW_DATES = {};
   const SIM_DATES = {};
+  const MBS_DATES = {};
 
   function kdId(baseDate, item) {
     return (baseDate + '|' + item.type + '|' + item.label).replace(/[.#$/\[\]]/g, '_');
@@ -4079,6 +4250,7 @@ Kind regards,</div>
   function rebuildUnswDates() {
     buildKeyDates(UNSW_DATES_BASE, UNSW_DATES, 'unsw');
     buildKeyDates(SIM_DATES_BASE, SIM_DATES, 'sim');
+    buildKeyDates(MBS_DATES_BASE, MBS_DATES, 'mbs');
   }
 
   async function saveKeyDateOverrides() {
@@ -4535,9 +4707,15 @@ Kind regards,</div>
         labelEl.appendChild(num);
         labelEl.appendChild(dayName);
 
-        // Hex week pill
+        // Week pill: MBS study period weeks under MBS, hexamester weeks otherwise
+        const mwk = isMbs() ? MBS_CAL_WEEKS[key] : null;
         const wk = UNSW_WEEKS[key];
-        if (wk) {
+        if (mwk) {
+          const pill = document.createElement('span');
+          pill.className = 'week-pill';
+          pill.textContent = `SP${mwk.sp} · ${mwk.label === 'O-Week' ? 'W0' : mwk.label.replace('Week ','W')}`;
+          labelEl.appendChild(pill);
+        } else if (wk) {
           const pill = document.createElement('span');
           pill.className = 'week-pill';
           pill.textContent = `H${wk.hex} · ${wk.label === 'O-Week' ? 'OW' : wk.label.replace('Week ','W')}`;
@@ -4561,10 +4739,10 @@ Kind regards,</div>
         cell.appendChild(labelEl);
 
         // Key date badges. SIM sits on the UNSW side of the business, so its
-        // dates come off when the hub is switched to MBS.
+        // dates come off when the hub is switched to MBS, and MBS dates come on.
         const unswItems = []
           .concat(UNSW_DATES[key] || [])
-          .concat(isMbs() ? [] : (SIM_DATES[key] || []));
+          .concat(isMbs() ? (MBS_DATES[key] || []) : (SIM_DATES[key] || []));
         if (unswItems && unswItems.length) {
           const row = document.createElement('div');
           row.className = 'unsw-dates-row';
@@ -12967,17 +13145,18 @@ ${cardsHTML}
     if (typeof UNSW_WEEKS === "undefined") return null;
     const t = new Date();
     const k = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
-    const wk = UNSW_WEEKS[k];
+    const src = (typeof MBS_CAL_WEEKS !== "undefined" && MBS_CAL_WEEKS[k]) ? MBS_CAL_WEEKS : UNSW_WEEKS;
+    const wk = src[k];
     if (!wk) return null;
 
     const mondays = {};
-    Object.keys(UNSW_WEEKS).forEach(function (key) {
-      const w = UNSW_WEEKS[key];
-      if (w.hex !== wk.hex) return;
+    Object.keys(src).forEach(function (key) {
+      const w = src[key];
+      if (w.hex !== wk.hex || key.slice(0, 4) !== k.slice(0, 4)) return;
       const d = new Date(key + "T00:00:00");
       if (!mondays[w.label] || d < mondays[w.label]) mondays[w.label] = d;
     });
-    return { hex: wk.hex, label: wk.label, mondays: mondays };
+    return { hex: wk.hex, label: wk.label, mondays: mondays, sp: src !== UNSW_WEEKS };
   }
 
   function mbsWeekDate(label) {
@@ -13019,7 +13198,8 @@ ${cardsHTML}
     const cEl = document.getElementById("mbsa-count");
     if (cEl) cEl.textContent = MBS_SUBJECTS.length + " subjects \u00b7 " + count + " assessment entries";
     const nEl = document.getElementById("mbsa-now");
-    if (nEl) nEl.textContent = now ? ("Today: Hexamester " + now.hex + ", " + now.label) : "Outside a teaching week";
+    if (nEl) nEl.textContent = now ? (now.sp ? ("Today: Study Period " + now.hex + ", " + (now.label === "O-Week" ? "Week 0" : now.label))
+                                             : ("Today: Hexamester " + now.hex + ", " + now.label)) : "Outside a teaching week";
 
     const bar = document.getElementById("mbsa-bar");
     if (bar) bar.innerHTML = ['<button class="mbsa-wk' + (mbsaWeek === "all" ? " on" : "") + '" data-mbsw="all">All weeks</button>']
@@ -13167,7 +13347,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-22-05";
+  const HUB_BUILD = "2026-12-22-06";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
