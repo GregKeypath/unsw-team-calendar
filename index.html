@@ -129,6 +129,7 @@
     .tab-btn[data-tab="actions"]::before   { content: '📋'; }
     .tab-btn[data-tab="issues"]::before    { content: '🔎'; }
     .tab-btn[data-tab="overload"]::before  { content: '🎓'; }
+    .tab-btn[data-tab="chg27"]::before     { content: '🆕'; }
 
     .ov-wrap { padding:18px 22px 50px; max-width:1180px; }
     .ov-head h2 { margin:0 0 4px; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
@@ -959,6 +960,26 @@
     body:not([data-inst="mbs"]) .mbs-only { display:none !important; }
 
     body[data-inst="mbs"] .tab-btn[data-tab="planner"] { display:none !important; }
+    body[data-inst="mbs"] .tab-btn[data-tab="chg27"] { display:none !important; }
+    .chg27-tblwrap { margin-bottom:6px; }
+    .chg27-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px; }
+    .chg27-bar select, .chg27-bar input[type="search"] { font-family:inherit; font-size:0.78rem; padding:7px 10px; border:1.5px solid #e5e7eb; border-radius:9px; background:#fff; color:#1b2b3d; }
+    .chg27-bar input[type="search"] { min-width:230px; }
+    .chg27-onlychk { display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; color:#374151; cursor:pointer; }
+    .chg27-clear { font-family:inherit; font-size:0.74rem; font-weight:700; padding:7px 14px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; color:#6b7280; cursor:pointer; }
+    .chg27-clear:hover { border-color:#1e3a5f; color:#1e3a5f; }
+    .chg27-count { font-size:0.72rem; font-weight:700; color:#6b7280; margin-left:auto; }
+    .chg27-tblwrap tr.chg27-first td { border-top:2px solid #e5e7eb; }
+    .chg27-tblwrap tr.chg27-chkrow td { background:#fffbeb; }
+    .chg27-codes { display:block; font-size:0.66rem; color:#6b7280; margin-top:3px; }
+    .chg27-area { display:inline-block; font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#1e3a5f; background:#eef2f7; border-radius:999px; padding:3px 8px; }
+    .chg27-flag { display:inline-block; margin-left:6px; font-size:0.6rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#92400e; background:#fde68a; border-radius:999px; padding:2px 7px; vertical-align:1px; }
+    .chg27-old { color:#6b7280; }
+    .chg27-na { color:#9ca3af; font-style:italic; }
+    .chg27-src { font-size:0.68rem; color:#6b7280; }
+    .chg27-empty { text-align:center; color:#6b7280; padding:22px !important; }
+    .chg27-jump { font-family:inherit; font-size:0.78rem; font-weight:700; padding:8px 16px; border-radius:20px; border:1.5px solid #1e3a5f; background:#1e3a5f; color:#fff; cursor:pointer; }
+    .chg27-jump:hover { background:#16202b; }
     .mbs-subtabs { display:flex; gap:6px; padding:14px 22px 0; }
     .mbs-subtabs button { border:1px solid #e5e7eb; background:#fff; border-radius:999px; padding:6px 16px; font-size:0.72rem; font-weight:800; color:#6b7280; cursor:pointer; font-family:inherit; }
     .mbs-subtabs button.on { background:#16202b; color:#fff; border-color:#16202b; }
@@ -2597,6 +2618,7 @@
   <button class="tab-btn" data-tab="schedule">Daily Schedule</button>
   <button class="tab-btn" data-tab="issues">Carousel and DP Issues</button>
   <button class="tab-btn" data-tab="overload">Program Cheat Sheet</button>
+  <button class="tab-btn" data-tab="chg27">2027 Changes</button>
   <!-- Wishlist retired Oct 2026, nobody was using it. Uncomment this and the panel below to bring it back.
   <button class="tab-btn" data-tab="wishlist">Wishlist</button> -->
   <div class="theme-picker-wrap">
@@ -3429,19 +3451,9 @@
       </table>
     </div>
 
-    <div class="ov-hd">2027 program changes to know</div>
-    <ul class="ov-list">
-      <li><b>Work experience:</b> part-time roles and internships done during undergraduate studies do not count as work experience for entry.</li>
-      <li><b>Management (8431):</b> new students move up from Business (7413) or Leadership and Organisational Development (7454). Business Law (7301) is no longer an approved pathway into 8431, except for students already in it.</li>
-      <li><b>Business Law entry is the same for the Graduate Certificate (7301) and the Master (8301):</b> a master's degree in any discipline; or a 4-year bachelor's, honours or Graduate Diploma in a cognate discipline; or a 4-year bachelor's, honours or Graduate Diploma in any discipline plus 2 years of work experience; or a 3-year bachelor's or Graduate Certificate in a cognate discipline plus 2 years of work experience. Cognate disciplines: law or legal studies, business, management, commerce, accounting, finance or economics, public policy, public administration or governance, human resource management, communications, justice studies, industrial relations, international relations, political science or related fields. Relevant work experience: responsibility for governance, compliance, risk management, policy implementation, contract administration or business decisions; managing projects or operations, or advising on organisational strategy or commercial outcomes; or supervisory HR, regulatory, administrative or operational responsibilities in a commercial, government, education, community or public sector setting. Internships and part-time roles during undergraduate study do not count.</li>
-      <li><b>Business Law new courses:</b> ZZLJ8220 (from H2 2028), ZZLJ8218 (from H3 2028) and ZZLJ8222 (from H4 2028) launch progressively.</li>
-      <li><b>Business Law live classes:</b> synchronous online classes run once or twice a week in the evenings. They are recorded, not compulsory and not assessed. The exception is the secure assessments, which must be done live online: the viva voce in ZZLJ8100, ZZLJ8211 and ZZLJ8220, and the invigilated exam in ZZLJ8212. The ZZLJ8300 capstone final report also includes a 15-minute oral examination.</li>
-      <li><b>Data Science entry:</b> the "sufficient data science background" requirement is gone from the Masters, and three level 3 courses in maths, statistics, computer science or econometrics are no longer needed. A student with a non-cognate degree enters through the Graduate Diploma.</li>
-      <li><b>Data Science Graduate Certificate electives:</b> students take 2 courses from the Graduate Diploma core (ZZSC5905, ZZSC5806, ZZSC5836) or 2 prescribed electives. ZZSC5836 needs Program Director approval for Graduate Certificate students. The new elective ZZSC5002 Data Visualisation for Data Science runs from H6 2027 and needs ZZSC9001.</li>
-      <li><b>FinTech courses discontinued:</b> ZZBU8504 Technical Tools for FinTech, ZZBU8505 and ZZBU8506 Data Management for FinTech are no longer offered. Do not plan them.</li>
-      <li><b>Applied Finance and the CFA:</b> never say the program is CFA endorsed. Say it gives "a strong foundation for students preparing for the CFA exams" and "aligns with the CFA program curriculum". ZZBU8703 International Finance is recommended later in the program.</li>
-      <li><b>Human Resource Management:</b> say the program incorporates selected electives from the Australian Graduate School of Management (AGSM) at UNSW Business School. It is not delivered through AGSM.</li>
-    </ul>
+    <div class="ov-hd">2027 program changes</div>
+    <p class="ov-sub">Every 2027 change by program, including entry, structures, new courses, secure assessments and wording rules, now has its own tab.</p>
+    <button type="button" class="chg27-jump" data-chg27-jump>Open 2027 Changes</button>
 
     <div class="ov-hd">Project Management (UNSW Canberra) at a glance</div>
     <ul class="ov-list">
@@ -3579,6 +3591,45 @@ Kind regards,</div>
 </div>
 
 <!-- Notice Board tab -->
+<div class="tab-panel" id="tab-chg27">
+  <div class="mbs-only mbs-soon">
+    <span class="tagline">MBS</span>
+    <h3>2027 Changes</h3>
+    <p>This page covers UNSW Online programs only.</p>
+  </div>
+  <div class="ov-wrap">
+    <div class="ov-head">
+      <h2>🆕 2027 Changes</h2>
+      <p class="ov-sub">Everything that changed for UNSW Online programs between 2026 and 2027. Built from the 2026 and 2027 UNSW Handbook, the 2027 changes training (November 2026), program brochures and launch packs, the secure assessment list and the Brightspace notice. When another source disagrees with the handbook, the row is marked Check.</p>
+      <div class="ov-src">UNSW ONLINE · 2027 CHANGES · AS AT 23RD DECEMBER 2026</div>
+    </div>
+
+    <div class="ov-hd">Changes across all programs</div>
+    <div class="ov-tbl chg27-tblwrap">
+      <table>
+        <thead><tr><th style="width:22%">Change</th><th>What it means</th><th style="width:20%">Source</th></tr></thead>
+        <tbody id="chg27-all"></tbody>
+      </table>
+    </div>
+
+    <div class="ov-hd">Changes by program</div>
+    <div class="chg27-bar">
+      <select id="chg27-prog" aria-label="Program"></select>
+      <select id="chg27-area" aria-label="Area"></select>
+      <input id="chg27-q" type="search" placeholder="Search a course code or word" spellcheck="false" aria-label="Search changes">
+      <label class="chg27-onlychk"><input type="checkbox" id="chg27-only"> Only rows to check</label>
+      <button type="button" id="chg27-clear" class="chg27-clear">Clear</button>
+      <span id="chg27-count" class="chg27-count"></span>
+    </div>
+    <div class="ov-tbl chg27-tblwrap">
+      <table>
+        <thead><tr><th style="width:13%">Program</th><th style="width:9%">Area</th><th style="width:17%">What changed</th><th style="width:21%">2026</th><th>2027</th><th style="width:12%">Source</th></tr></thead>
+        <tbody id="chg27-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <div class="tab-panel" id="tab-notices">
   <div class="nb-wrap inst-both">
     <div class="nb-head">
@@ -7179,6 +7230,7 @@ notes,
       if (btn.dataset.tab === 'wishlist' && !wishlistLoaded) loadWishlist();
       else if (btn.dataset.tab === 'wishlist') renderWishlist();
       if (btn.dataset.tab === 'kanban' && !kanbanBoard) loadKanban();
+      if (btn.dataset.tab === 'chg27') chg27Render();
       if (btn.dataset.tab === 'pacing') {
         if (!activePacingData) loadPacingData().then(() => { renderPacing(); initPacingUpload(); });
         else { renderPacing(); initPacingUpload(); }
@@ -10140,6 +10192,237 @@ ${cardsHTML}
     });
     return chain.filter(function (n) { return !done[n]; });
   }
+
+  const CHG27_SRC = {
+    hb: '2026 vs 2027 handbook',
+    dk: '2027 changes training, November 2026',
+    br: 'Program brochure',
+    pm: 'Project Management launch pack',
+    bl: 'Business Law portfolio deck',
+    ld: 'Secure assessment list',
+    bs: 'Brightspace notice',
+    ipt: 'IPT rules, 10th December 2026',
+    es: 'Elective subs (Robyn, 15th December 2026)',
+    ai: 'AI program director',
+    gb: 'Greg, 22nd December 2026'
+  };
+  const CHG27_PROGS = [
+    ['AI Leadership and Strategy', '7494, 5494, 8494'],
+    ['Analytics', '7457, 7450, 7453, 5437, 8437'],
+    ['Applied Finance', '7430, 5436, 8436'],
+    ['Business Law', '7301, 8301'],
+    ['Business Psychology', '7513, 5513, 8513'],
+    ['Counselling', '7970, 5970, 8970'],
+    ['Cyber Security', '7649, 5649, 8649'],
+    ['Data Science', '7446, 5646, 8646'],
+    ['Financial Technology', '7434, 5433, 8433'],
+    ['Human Resource Management', '7452, 7453, 7454, 7458, 8451'],
+    ['Management', '7413, 8431'],
+    ['Project Management', '7876, 7877, 7878, 5876, 8876'],
+    ['Psychology', '5334']
+  ];
+  const CHG27_AREAS = ['New program', 'Structure', 'Courses', 'Entry', 'Pathways', 'Fees and duration', 'Assessment', 'Teaching', 'Learning platform', 'Wording', 'People', 'Course content'];
+  const CHG27_ALL = [
+    ['Secure assessments from H1 2027', 'Selected courses have one secure task, usually the final one, worth at least 20%. Written tasks are timed exams in Inspera, opened through Moodle with a restricted browser, in a set window that is usually during business hours. Oral tasks are an interactive oral (20 to 30 minutes) or a viva voce (15 to 20 minutes), booked with the assessor through Microsoft Bookings. A student may need to pass the secure task to pass the course. Secure tasks replace existing tasks, so there is no extra assessment. The course list is under each program below and on the Program Cheat Sheet, Secure assessments tab.', 'dk ld'],
+    ['GenAI rules for each assessment', 'Every task is marked Can use AI, Can\'t use AI (mostly the secure tasks) or Must use AI. Students follow the instructions for each task, including any AI acknowledgement or referencing.', 'dk'],
+    ['Brightspace replaces Canvas', 'From H1 2027 courses that were on Canvas move to Brightspace. Moodle courses stay on Moodle until 2028. The H1 2027 Brightspace courses are listed under each program below.', 'bs'],
+    ['Work experience for entry', 'Part-time roles and internships done during undergraduate study no longer count as work experience for entry.', 'dk hb'],
+    ['Moving up (IPT) rules', 'From 10th December 2026: 18 UOC completed at UNSW (RPL does not count), Good Academic Standing, and a WAM only where the program lists one. A Graduate Certificate student can apply straight into the Masters. From H2 2027 the web form closes at 11:59pm on the Wednesday of O-Week. Full detail is on the Program Cheat Sheet.', 'ipt'],
+    ['AI courses as electives in other programs', 'AI courses can be requested as electives in other programs through the Course Sub webform, and the student\'s own program director decides. Data Science has pre-approved five of them from H1 2027. Details are on the Program Cheat Sheet, Elective subs tab.', 'es ai'],
+    ['2027 fees', 'Fees are updated for 2027. The known 2027 indicative fees are listed under Data Science, Business Law and Project Management below. For other programs check the UNSW Online program page.', 'dk'],
+    ['Course descriptions and learning outcomes', 'Many course descriptions and learning outcomes were refreshed for 2027. The courses are listed under each program below.', 'dk hb'],
+    ['When courses run', 'Use the Course Planner, which follows the 2027 carousel. The handbook\'s offering terms do not match the carousel, so they are not listed here.', 'hb'],
+    ['No major changes', 'Counselling, Psychology and Business Psychology have no major program changes for 2027, apart from secure assessments and a few course updates listed below.', 'dk']
+  ];
+  const CHG27_ROWS = [
+    ['AI Leadership and Strategy', 'Course content', 'ZZCA8401 renamed and refreshed', 'ZZCA8401 Digital Transformation in AI', 'ZZCA8401 Digital Transformation and AI. New description and learning outcomes, with a stronger focus on using digital technology in IT project management and running digital transformation responsibly.', 'hb dk'],
+    ['AI Leadership and Strategy', 'Wording', 'Program learning outcomes', '', 'Very minor wording changes only. Nothing changes for students.', 'dk'],
+    ['AI Leadership and Strategy', 'Courses', 'Courses kept for AI students', '', 'ZZBU0035 Leading AI-Enabled Change, ZZBU0037 Designing Responsible AI Systems and ZZBU0038 AI Leadership and Strategy Capstone are not open to other programs. The other AI courses can be requested as electives by other programs.', 'ai'],
+
+    ['Analytics', 'Courses', 'AI Fluency replaces Managing People, Analytics and Change in the Masters', 'Master of Analytics (8437) core includes ZZBU6503 Managing People, Analytics and Change', 'The 8437 core includes ZZBU0031 AI Fluency instead. ZZBU0031 is also an elective in 7457 and 5437.', 'hb dk'],
+    ['Analytics', 'Courses', 'Two courses removed from the Graduate Certificate and Graduate Diploma', 'ZZBU6503 Managing People, Analytics and Change and ZZCA6510 Decision Making in Analytics were options in 7457 and 5437', 'Both removed from 7457 and 5437. Do not plan them for these students.', 'hb dk'],
+    ['Analytics', 'Courses', 'ZZCA6510 is still in the Analytics specialisation', 'Listed in the Master of Analytics Analytics specialisation', 'The training deck says Decision Making in Analytics is removed, but the 2027 handbook still lists ZZCA6510 in the Analytics specialisation. Check with UNSW before planning it.', 'dk hb', 1],
+    ['Analytics', 'Structure', 'Graduate Diploma (5437) now has core and electives', 'Any 8 courses (48 UOC) from one list', '6 core courses (36 UOC): ZZBU6501, ZZBU6502, ZZBU6505, ZZBU6507, ZZBU6511, ZZEN9021. Then 2 electives (12 UOC) from ZZBU0031, ZZBU6404, ZZBU6508, ZZBU6509, ZZBU6512, ZZBU6513, ZZBU6514, ZZBU6516.', 'hb dk'],
+    ['Analytics', 'Structure', 'Graduate Certificate (7457) now has core and electives', 'Any 4 courses (24 UOC) from a list of 15', '3 core courses (18 UOC): ZZBU6501, ZZBU6502, ZZEN9021. Then 1 elective (6 UOC) from ZZBU0031, ZZBU6404, ZZBU6505, ZZBU6507, ZZBU6508, ZZBU6509, ZZBU6511, ZZBU6512, ZZBU6513, ZZBU6514, ZZBU6516.', 'hb dk'],
+    ['Analytics', 'Structure', 'Marketing Analytics (7450): ZZBU6512 is now core', 'Core ZZBU6501. Then 12 to 18 UOC from ZZBU6512, ZZBU6513 and ZZBU6514, and up to 6 UOC of other electives', 'Core ZZBU6501 and ZZBU6512 Foundations of Marketing Analytics (12 UOC). Then 6 to 12 UOC from ZZBU6513 and ZZBU6514, and up to 6 UOC from ZZBU6502, ZZBU6503, ZZBU6505, ZZBU6507, ZZBU6511, ZZBU6516, ZZEN9021.', 'hb'],
+    ['Analytics', 'Courses', 'More electives in the HR specialisation', 'Fewer elective choices in the Human Resource Analytics specialisation', 'Four courses added for Master of Analytics students: ZZBU6401, ZZBU6410, ZZBU6412 and ZZBU6414. The handbook already showed these from mid-2026.', 'dk'],
+    ['Analytics', 'Course content', 'Course pages updated', '', 'ZZBU6601 Analytics Capstone: much more detail on the project process and the support students get. ZZBU6404 Human Resources Analytics: now centred on practical HR data management, analysis and recommendations. ZZBU6514 Managing Customer Analytics: no longer says students do hands-on data analytics, and the line saying no prior knowledge of R is required is gone. ZZBU6505 and ZZBU6512: learning outcomes updated.', 'dk hb'],
+
+    ['Applied Finance', 'Structure', 'Graduate Diploma (5436) now has core courses', 'At least 36 UOC from List A (ZZBU8701 to ZZBU8708), the rest from List B', 'Core ZZBU8701, ZZBU8702 and ZZBU8706 (18 UOC). Then 3 to 5 courses from List A (ZZBU8703, ZZBU8704, ZZBU8705, ZZBU8707, ZZBU8708) and up to 2 from List B.', 'hb dk'],
+    ['Applied Finance', 'Pathways', 'Exit rule dropped from the Masters (8436)', 'A student exiting with the Graduate Diploma needed at least 36 UOC from the core list', 'This rule is no longer in the 2027 handbook.', 'hb'],
+    ['Applied Finance', 'Courses', 'ZZBU8502 renamed', 'ZZBU8502 Decentralised Finance', 'ZZBU8502 Cryptocurrency and Blockchain Technology', 'hb dk'],
+    ['Applied Finance', 'Courses', 'Two FinTech electives discontinued', 'ZZBU8504 Technical Tools for FinTech and ZZBU8506 Data Management for FinTech were electives', 'Discontinued, so do not plan them. The 2027 handbook still lists both as Applied Finance electives.', 'dk hb', 1],
+    ['Applied Finance', 'Wording', 'How we describe the CFA link', 'Could read as CFA endorsed', 'Never say CFA endorsed. Say the program is a strong foundation for students preparing for the CFA exams and aligns with the CFA program curriculum.', 'dk'],
+    ['Applied Finance', 'Assessment', 'How a course changes for a secure task (example)', 'ZZBU8701 Portfolio Management: weekly quizzes 30%, final quiz 10%, two projects 30% each', 'Proposed: two projects 30% each, an open-book exam 10% and a secure written exam 30%.', 'dk'],
+    ['Applied Finance', 'Course content', 'Course pages updated', '', 'ZZBU8703 International Finance now recommends taking it later in the program where possible. Descriptions or learning outcomes also updated for ZZBU8701, ZZBU8702, ZZBU8704, ZZBU8705, ZZBU8706, ZZBU8707, ZZBU8708, ZZBU6002 (learning outcomes added), ZZBU6103, ZZBU8507, ZZBU8509 and ZZLJ8100.', 'dk'],
+
+    ['Business Law', 'New program', 'Master of Business Law (8301)', 'Did not exist', '48 UOC. Core ZZLJ8100 and ZZLJ8300 Business Law Research Project. Then 30 to 36 UOC of electives: at least 6 UOC from List A (ZZLJ8211, ZZLJ8212, ZZLJ8220) and at least 12 UOC from List B (ZZBU6414, ZZLJ8216, ZZLJ8218, ZZLJ8222, ZZLJ9223), plus up to 6 UOC from ZZBU6006, ZZBU6406 or ZZBU8702. First intake H2 2027.', 'hb gb'],
+    ['Business Law', 'Structure', 'Graduate Certificate (7301) has List A and List B', 'ZZLJ8100 plus 18 UOC from ZZLJ8211, ZZLJ8212, ZZLJ9223 and ZZBU6414', 'ZZLJ8100 plus 18 UOC: 6 to 18 UOC from List A (ZZLJ8211, ZZLJ8212, ZZLJ8220) and up to 12 UOC from List B (ZZBU6414, ZZLJ8216, ZZLJ8218, ZZLJ8222, ZZLJ9223). Current students move to the new structure in myPlan automatically and keep every completed course. Students finishing in H6 2026 stay on the old structure.', 'hb bl'],
+    ['Business Law', 'Courses', 'New courses launch progressively', '', 'ZZLJ8216 Regulation of AI Systems from H3 2027. ZZLJ8220 Commercial Property Law from H2 2028. ZZLJ8218 Modern Dispute Resolution from H3 2028. ZZLJ8222 Current Issues in Intellectual Property Law from H4 2028. ZZLJ8300 Business Law Research Project is for 8301 only, needs 30 UOC including ZZLJ8100, and runs in Hexamester 6.', 'hb dk br'],
+    ['Business Law', 'Entry', 'Stricter entry, the same for 7301 and 8301', 'An undergraduate degree in any discipline, or 3 years of relevant work experience', 'A master\'s degree in any discipline; or a 4-year bachelor\'s, honours or Graduate Diploma in a cognate discipline; or a 4-year bachelor\'s, honours or Graduate Diploma in any discipline plus 2 years of relevant work experience; or a 3-year bachelor\'s or Graduate Certificate in a cognate discipline plus 2 years of relevant work experience.', 'hb dk'],
+    ['Business Law', 'Entry', 'Cognate disciplines and relevant work experience', 'Relevant work experience was a clerical, administrative, HR, paralegal, marketing or management role', 'Cognate: law or legal studies, business, management, commerce, accounting, finance or economics, public policy, public administration or governance, HR management, communications, justice studies, industrial relations, international relations, political science or related fields. Relevant work experience now also covers governance, compliance, risk, policy, contract administration or business decision-making; managing projects or operations or advising on strategy; or supervisory HR, regulatory, administrative or operational roles.', 'hb'],
+    ['Business Law', 'Pathways', '7301 now leads into the Master of Business Law', '7301 was a pathway into the Master of Management (8431)', '7301 moves into 8301 with full credit. It is no longer a pathway into 8431, except for students already on that path.', 'hb dk'],
+    ['Business Law', 'Courses', 'Enrolment restrictions lifted', 'ZZLJ8100 was limited to 7301, 8431, 7413, 8436, 7430 and 5436. ZZLJ8211 and ZZLJ8212 were limited to 7301, 8876 and 8431', 'No program restriction is listed in the 2027 handbook.', 'hb'],
+    ['Business Law', 'Fees and duration', '2027 indicative fee', '', 'Graduate Certificate $21,000.', 'br'],
+    ['Business Law', 'Teaching', 'Live classes', '', 'Synchronous online classes run once or twice a week in the evenings. They are recorded, not compulsory and not assessed, except the secure assessments, which must be done live online.', 'bl'],
+    ['Business Law', 'Assessment', 'ZZLJ8300 capstone includes an oral', '', 'The final report includes a 15-minute oral examination.', 'bl'],
+    ['Business Law', 'Course content', 'All course pages refreshed', '', 'Every course description and learning outcome was refreshed. ZZLJ8212 Commercial Contract Law now has a broader legal context and a stronger commercial focus.', 'dk hb'],
+
+    ['Business Psychology', 'Courses', 'ZZBU5611 Strategic Decision Making now open', 'Limited to Data Science (8646, 5646, 7446)', 'Also open to Business Psychology (5513, 8513).', 'hb'],
+    ['Business Psychology', 'Structure', 'No major program changes', '', 'No major updates for 2027.', 'dk'],
+
+    ['Counselling', 'Structure', 'No major program changes', '', 'No major updates for 2027.', 'dk'],
+    ['Counselling', 'Course content', 'ZZCO5011 learning outcomes updated', '', 'ZZCO5011 Psychotherapeutic Frameworks has updated learning outcomes.', 'hb'],
+
+    ['Cyber Security', 'People', 'New program director', '', 'Associate Professor Sushmita Ruj, Faculty of Engineering Lead at the UNSW Institute for Cyber Security.', 'dk'],
+    ['Cyber Security', 'Course content', 'New section on practical and conceptual skills', '', 'The program\'s knowledge areas page now links the cloud security content to industry certifications such as AWS Cloud Practitioner and Microsoft Certified: Azure Security Engineer Associate.', 'dk'],
+    ['Cyber Security', 'Course content', 'ZZCA9205 learning outcomes updated', '', 'ZZCA9205 Cyber Operations has updated learning outcomes.', 'hb'],
+
+    ['Data Science', 'Courses', 'New elective ZZSC5002', 'Did not exist', 'ZZSC5002 Data Visualisation for Data Science, an elective in 7446, 5646 and 8646 from H6 2027. Needs ZZSC9001.', 'hb dk'],
+    ['Data Science', 'Entry', 'Masters entry eased', 'Needed a sufficient data science background and three level 3 courses in maths, statistics, computer science or econometrics', 'Both are gone from the Masters. A student with a non-cognate degree enters through the Graduate Diploma. The 2027 handbook still shows the old wording; the team follows the training deck here.', 'dk hb', 1],
+    ['Data Science', 'Courses', 'ZZSC5806 open to Graduate Certificate students', 'Only for 5646 and 8646, and needed ZZSC9001 and ZZSC5905', 'Open to 7446, 5646 and 8646. Needs ZZSC9001 only.', 'hb'],
+    ['Data Science', 'Structure', 'Graduate Certificate (7446) electives', '', 'Two courses from the Graduate Diploma core (ZZSC5905, ZZSC5806, ZZSC5836) or two prescribed electives. ZZSC5836 needs Program Director approval for Graduate Certificate students.', 'br'],
+    ['Data Science', 'Pathways', 'WAM to move up', 'WAM of 65 to move from the Graduate Certificate to the Graduate Diploma, and on to the Masters', 'The 10th December IPT rules list no WAM for Data Science, but the 2027 handbook and brochure still say a WAM of 65. Check with UNSW before advising.', 'ipt hb br', 1],
+    ['Data Science', 'Fees and duration', '2027 indicative fees', '', 'Graduate Certificate $21,000 (8 months), Graduate Diploma $41,500 (16 months), Masters $63,000 (2 years).', 'br'],
+    ['Data Science', 'Courses', 'AI electives pre-approved', '', 'From H1 2027, Graduate Diploma and Masters students can use 6 UOC of electives on ZZBU0031, ZZBU0032, ZZBU0033, ZZBU0034 or ZZBU0036. The student still submits a Course Sub request.', 'es'],
+    ['Data Science', 'Course content', 'All course pages refreshed', '', 'Every course description and learning outcome in the program guide was refreshed. ZZSC5806 has a rewritten description.', 'dk hb'],
+
+    ['Financial Technology', 'Courses', 'Three courses discontinued', 'ZZBU8504 Technical Tools for FinTech, ZZBU8505 Problem-Solving Methods for FinTech and ZZBU8506 Data Management for FinTech were electives', 'No longer offered, so do not plan them. They are gone from 7434 in the handbook, but the 2027 handbook still lists them for 5433 and 8433.', 'dk hb', 1],
+    ['Financial Technology', 'Courses', 'ZZBU8502 renamed', 'ZZBU8502 Decentralised Finance', 'ZZBU8502 Cryptocurrency and Blockchain Technology', 'hb dk'],
+    ['Financial Technology', 'Structure', 'Graduate Certificate (7434) now has core courses', '4 courses from List A, or 3 from List A and 1 from List B', 'Core ZZBU8502 and ZZBU8508 (12 UOC). Then 1 to 2 courses from List A (ZZBU8501, ZZBU8503, ZZBU8507, ZZBU8509, ZZBU8510, ZZBU8601) and up to 1 from List B. ZZBU8703 and ZZBU6503 are no longer options.', 'hb'],
+    ['Financial Technology', 'Structure', 'Graduate Diploma (5433) now has core courses', '6 or 7 courses from List A, and 1 or 2 from List B', 'Core ZZBU8501, ZZBU8502 and ZZBU8508 (18 UOC). Then 3 to 5 courses from List A and up to 2 from List B.', 'hb'],
+    ['Financial Technology', 'Structure', 'Masters (8433) now has core courses', 'At least 7 courses from List A and at most 5 from List B', 'Core ZZBU8501, ZZBU8502, ZZBU8508 and ZZBU8509 (24 UOC). Then at least 3 courses from List A and up to 5 from List B.', 'hb'],
+    ['Financial Technology', 'Fees and duration', 'Graduate Diploma (5433) duration', '1.2 years full time', '1.4 years full time', 'hb'],
+    ['Financial Technology', 'Course content', 'Course pages updated', '', 'ZZBU8507 Robo-Advice and ZZBU8509 have updated learning outcomes. ZZBU8708 Ethics and Professional Standards now mentions interviews with industry leaders. Descriptions updated for ZZBU6503, ZZBU6505, ZZBU8701, ZZBU8706 and ZZBU8707. ZZBU8601 has updated learning outcomes.', 'dk hb'],
+
+    ['Human Resource Management', 'Structure', 'Graduate Certificate (7452): ZZBU6412 is now core', 'Core ZZBU6401 (6 UOC), then 18 UOC of electives', 'Core ZZBU6401 and ZZBU6412 Managing People and Organisations (12 UOC), then 12 UOC of electives.', 'hb'],
+    ['Human Resource Management', 'Pathways', 'WAM to move up', 'WAM of 65', 'No WAM needed under the 10th December IPT rules.', 'ipt'],
+    ['Human Resource Management', 'Wording', 'How we describe AGSM', 'Could read as delivered through AGSM', 'Say the program incorporates selected electives from the Australian Graduate School of Management (AGSM) at UNSW Business School. It is not delivered through AGSM.', 'dk'],
+    ['Human Resource Management', 'Course content', 'Course pages updated', '', 'Descriptions and learning outcomes updated for ZZBU6405, ZZBU6406, ZZBU6402, ZZBU6404, ZZBU6407, ZZBU6401, ZZBU6410, ZZBU6414, ZZBU6408, ZZBU6412, ZZBU6001, ZZBU6403 and ZZBU6002.', 'dk'],
+
+    ['Management', 'Structure', 'Master of Management (8431) now has 3 core courses', 'Any 5 courses from ZZBU6001, ZZBU6002, ZZBU6003, ZZBU6004, ZZBU6006, ZZBU6101, ZZBU6412, ZZBU6502 and ZZLJ8100', 'Core ZZBU6001, ZZBU6002 and ZZBU6004 (18 UOC). Then at least 2 from ZZBU6003, ZZBU6006, ZZBU6101, ZZBU6412, ZZBU6502 and ZZLJ8100. Electives or a specialisation, and the ZZBU6008 capstone, are unchanged.', 'hb dk'],
+    ['Management', 'Structure', 'Graduate Certificate in Business (7413) now has 2 core courses', 'Any 4 courses from ZZBU6001, ZZBU6002, ZZBU6003, ZZBU6004, ZZBU6005, ZZBU6006, ZZBU6101 and ZZBU6103', 'Core ZZBU6001 and ZZBU6002. Then 2 from ZZBU6003, ZZBU6004, ZZBU6006, ZZBU6101, ZZBU6103 and ZZLJ8100. ZZLJ8100 replaces the old ZZBU6005 code for Law, Regulation and Ethics.', 'hb dk'],
+    ['Management', 'Structure', 'Leadership and Organisational Development specialisation', 'Core ZZBU6411 and ZZBU6413, then 2 from a list of 13 electives', 'The training deck says: the same core, then 2 prescribed electives and 2 general ZZBU electives. The 2027 handbook still shows the 2026 structure. Check before advising.', 'dk hb', 1],
+    ['Management', 'Pathways', 'Business Law no longer leads into 8431', 'Entry from 7413, 7454 or 7301', 'Entry from 7413 Business or 7454 Leadership and Organisational Development only. 7301 students already on this path can continue.', 'hb dk'],
+    ['Management', 'Entry', 'WAM removed from entry', 'A WAM requirement in the entry rules', 'No WAM requirement.', 'dk'],
+    ['Management', 'Courses', 'More courses in the recommended elective groups', '', 'The program guide groups now add ZZBU6508, ZZBU6409, ZZBU0033 and ZZBU0035 to Strategy and Innovation Leadership, and a new AI Leadership and Strategy group (ZZBU0031 to ZZBU0036). The AI program director has said ZZBU0035 is for AI students only, so check before advising it.', 'dk ai', 1],
+    ['Management', 'Course content', 'Course pages updated', '', 'ZZBU6001 and ZZBU6412: description and learning outcomes. ZZBU6004: description. ZZLJ8100: description and learning outcomes.', 'dk hb'],
+
+    ['Project Management', 'New program', 'Graduate Certificate in Healthcare Project Management (7877)', 'Did not exist', '4 core courses, no electives: ZZCA8302, ZZCA8303, ZZHE5001 Healthcare Governance for Project Management and ZZHE5002 Healthcare Project Implementation.', 'hb pm'],
+    ['Project Management', 'New program', 'Graduate Certificate in IT Project Management (7878)', 'Did not exist', 'From H2 2027. Core ZZCA8302, ZZCA8303 and ZZCA8401, then 1 of ZZCA8103 or ZZCA8105. No coding background is needed, and ZZCA8105 suits students without a technical background.', 'hb pm'],
+    ['Project Management', 'Structure', 'Three specialisations in the Graduate Diploma and Masters', 'One specialisation: Leadership', 'Choose Leadership, Healthcare or IT Project Management. Students can change specialisation, and courses from another specialisation can count as electives.', 'hb pm'],
+    ['Project Management', 'Courses', 'New courses', 'Did not exist', 'ZZHE5001 Healthcare Governance for Project Management, ZZHE5002 Healthcare Project Implementation, ZZHE5003 Health Service Improvement, ZZCA8103 IT Project Management and Governance, ZZCA8105 IT Systems Fundamentals, ZZCA8102 Software Project Management (first runs H1 2028) and ZZCA8104 IT Project Risks and Resilience (first runs H2 2028).', 'hb pm'],
+    ['Project Management', 'Structure', 'Masters (8876) core and electives', 'Core List A (ZZCA8302, ZZCA8303) and List B (ZZCA8147, ZZCA8300, ZZCA8301, ZZCA8310). Prescribed electives from ZZBU5611, ZZBU6002, ZZBU6411, ZZBU6502, ZZLJ8211 and ZZLJ8212', 'One core list of the same 6 courses (36 UOC). The 12 UOC of prescribed electives can now also come from ZZCA8101, ZZCA8102, ZZCA8103, ZZCA8104, ZZCA8105, ZZCA8145, ZZCA8401, ZZHE5001, ZZHE5002 and ZZHE5003, but not courses already taken for the specialisation. ZZCA8300 is best taken at the end.', 'hb pm'],
+    ['Project Management', 'Entry', 'Graduate Certificate (7876) entry', 'A bachelor degree, or 2 years of relevant work experience', 'A bachelor degree, or 6 years of relevant work experience. Part-time roles and internships during undergraduate study do not count. No RPL for this program.', 'hb'],
+    ['Project Management', 'Entry', 'Graduate Diploma and Masters (5876, 8876) entry and credit', 'A bachelor degree in a cognate discipline. The Masters allowed up to 24 UOC of non-specific credit', 'The cognate list now adds Applied Healthcare and Health Management. Up to 24 UOC of specified credit for study done in the last 10 years. No credit for ZZCA8300.', 'hb'],
+    ['Project Management', 'Pathways', 'Moving up and exiting early', 'Graduate Certificate moved into the Graduate Diploma or Masters', 'All three Graduate Certificates (7876, 7877, 7878) move into the Graduate Diploma or Masters with full credit. A student can exit the Masters or Graduate Diploma early with any of the three Graduate Certificates, or the Graduate Diploma.', 'hb'],
+    ['Project Management', 'Fees and duration', '2027 indicative fees', '', 'Masters $64,000 (as little as 2 years), Graduate Diploma $42,500 (16 months), each Graduate Certificate $21,000 (8 months).', 'pm'],
+    ['Project Management', 'Wording', 'AIPM endorsement', '', 'Only the Master of Project Management (Leadership) is endorsed by the Australian Institute of Project Management. Healthcare is expected soon and IT is filed after launch, so do not say they are endorsed.', 'pm'],
+    ['Project Management', 'People', 'Academic leads', '', 'Greg Hammond FAIPM (Project Management and Leadership), A/Prof Anne Hogden (Healthcare) and Dr Arash Mahboubi (IT).', 'pm'],
+    ['Project Management', 'Course content', 'Course pages updated', '', 'ZZCA8401 is now Digital Transformation and AI, with a new description and learning outcomes. ZZCA8301 Project Risk Management learning outcomes now focus on applying advanced risk techniques. ZZCA8300 Program and Portfolio Management is now an applied capstone. ZZLJ8212 Commercial Contract Law has a new description.', 'dk hb'],
+
+    ['Psychology', 'Structure', 'No major program changes', '', 'No major updates for 2027.', 'dk'],
+    ['Psychology', 'Course content', 'ZZPS5010 learning outcomes updated', '', 'ZZPS5010 Psychological Assessment, Ethics, and Professional Skills has updated learning outcomes.', 'hb']
+  ];
+  const CHG27_BS_PROGS = {
+    ZZBU0033: ['AI Leadership and Strategy'], ZZBU6502: ['Analytics', 'Management'], ZZCA8101: ['Project Management'],
+    ZZCA8301: ['Project Management'], ZZCO5004: ['Counselling'], ZZLJ8211: ['Business Law', 'Management', 'Project Management'],
+    ZZHE5001: ['Project Management']
+  };
+  const CHG27_SEC_SHORT = { oral: 'oral', inspera: 'written exam in Inspera', invig: 'invigilated exam', tbc: 'format to be confirmed' };
+  let chg27Built = null;
+
+  function chg27Esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function chg27SpLong(sp) { const p = String(sp || '').split(' '); return p.length === 2 ? p[0] + ' 20' + p[1] : String(sp || ''); }
+
+  function chg27Rows() {
+    if (chg27Built) return chg27Built;
+    const rows = CHG27_ROWS.map(function (r) { return { p: r[0], a: r[1], c: r[2], b: r[3], n: r[4], s: r[5], chk: !!r[6] }; });
+    const sec = {};
+    (typeof SECURE_ASSESS !== 'undefined' ? SECURE_ASSESS : []).forEach(function (u) {
+      (sec[u.prog] = sec[u.prog] || []).push(u.code + ' ' + u.name + ' (' + (CHG27_SEC_SHORT[u.type] || u.type) + ', from ' + chg27SpLong(u.sp) + ')');
+    });
+    Object.keys(sec).forEach(function (p) {
+      rows.push({ p: p, a: 'Assessment', c: 'Secure assessments', b: 'None', n: sec[p].join('. ') + '.', s: 'ld dk', chk: false });
+    });
+    const bs = {};
+    const bsl = (typeof BRIGHTSPACE_COURSES !== 'undefined' && BRIGHTSPACE_COURSES['H1 27']) || [];
+    bsl.forEach(function (u) {
+      (CHG27_BS_PROGS[u.code] || []).forEach(function (p) { (bs[p] = bs[p] || []).push(u.code + ' ' + u.name); });
+    });
+    Object.keys(bs).forEach(function (p) {
+      rows.push({ p: p, a: 'Learning platform', c: 'Courses moving to Brightspace', b: 'Canvas', n: 'Brightspace from H1 2027: ' + bs[p].join(', ') + '.', s: 'bs', chk: false });
+    });
+    const po = {}; CHG27_PROGS.forEach(function (x, i) { po[x[0]] = i; });
+    const ao = {}; CHG27_AREAS.forEach(function (x, i) { ao[x] = i; });
+    rows.forEach(function (r, i) { r.i = i; });
+    rows.sort(function (x, y) { return (po[x.p] - po[y.p]) || (ao[x.a] - ao[y.a]) || (x.i - y.i); });
+    chg27Built = rows;
+    return rows;
+  }
+
+  function chg27Src(s) { return String(s || '').split(' ').filter(Boolean).map(function (k) { return CHG27_SRC[k] || k; }).join('; '); }
+
+  function chg27Fill() {
+    const prog = document.getElementById('chg27-prog');
+    const area = document.getElementById('chg27-area');
+    if (!prog || prog.options.length) return;
+    prog.innerHTML = '<option value="">All programs</option>' + CHG27_PROGS.map(function (x) { return '<option value="' + chg27Esc(x[0]) + '">' + chg27Esc(x[0]) + '</option>'; }).join('');
+    area.innerHTML = '<option value="">All areas</option>' + CHG27_AREAS.map(function (x) { return '<option value="' + chg27Esc(x) + '">' + chg27Esc(x) + '</option>'; }).join('');
+    let st = {};
+    try { st = JSON.parse(sessionStorage.getItem('hub-chg27') || '{}') || {}; } catch (e) { st = {}; }
+    prog.value = st.p || ''; area.value = st.a || '';
+    document.getElementById('chg27-q').value = st.q || '';
+    document.getElementById('chg27-only').checked = !!st.o;
+    [prog, area, document.getElementById('chg27-only')].forEach(function (el) { el.addEventListener('change', chg27Render); });
+    document.getElementById('chg27-q').addEventListener('input', chg27Render);
+    document.getElementById('chg27-clear').addEventListener('click', function () {
+      prog.value = ''; area.value = ''; document.getElementById('chg27-q').value = ''; document.getElementById('chg27-only').checked = false; chg27Render();
+    });
+    document.getElementById('chg27-all').innerHTML = CHG27_ALL.map(function (r) {
+      return '<tr><td><b>' + chg27Esc(r[0]) + '</b></td><td>' + chg27Esc(r[1]) + '</td><td class="chg27-src">' + chg27Esc(chg27Src(r[2])) + '</td></tr>';
+    }).join('');
+  }
+
+  function chg27Render() {
+    chg27Fill();
+    const body = document.getElementById('chg27-body');
+    if (!body) return;
+    const p = document.getElementById('chg27-prog').value;
+    const a = document.getElementById('chg27-area').value;
+    const qv = document.getElementById('chg27-q').value;
+    const q = qv.trim().toLowerCase();
+    const o = document.getElementById('chg27-only').checked;
+    try { sessionStorage.setItem('hub-chg27', JSON.stringify({ p: p, a: a, q: qv, o: o })); } catch (e) {}
+    const codes = {}; CHG27_PROGS.forEach(function (x) { codes[x[0]] = x[1]; });
+    const all = chg27Rows();
+    const rows = all.filter(function (r) {
+      if (p && r.p !== p) return false;
+      if (a && r.a !== a) return false;
+      if (o && !r.chk) return false;
+      if (q && [r.p, codes[r.p], r.a, r.c, r.b, r.n, chg27Src(r.s)].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    const checks = rows.filter(function (r) { return r.chk; }).length;
+    document.getElementById('chg27-count').textContent = 'Showing ' + rows.length + ' of ' + all.length + ' changes' + (checks ? ', ' + checks + ' to check' : '');
+    if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="chg27-empty">No changes match these filters. Press Clear to see them all.</td></tr>'; return; }
+    let last = '';
+    body.innerHTML = rows.map(function (r) {
+      const first = r.p !== last; last = r.p;
+      return '<tr class="' + (r.chk ? 'chg27-chkrow' : '') + (first ? ' chg27-first' : '') + '">' +
+        '<td>' + (first ? '<span class="ov-prog">' + chg27Esc(r.p) + '</span><span class="chg27-codes">' + chg27Esc(codes[r.p] || '') + '</span>' : '') + '</td>' +
+        '<td><span class="chg27-area">' + chg27Esc(r.a) + '</span></td>' +
+        '<td><b>' + chg27Esc(r.c) + '</b>' + (r.chk ? '<span class="chg27-flag">Check</span>' : '') + '</td>' +
+        '<td class="chg27-old">' + (r.b ? chg27Esc(r.b) : '<span class="chg27-na">Not applicable</span>') + '</td>' +
+        '<td>' + chg27Esc(r.n) + '</td>' +
+        '<td class="chg27-src">' + chg27Esc(chg27Src(r.s)) + '</td></tr>';
+    }).join('');
+  }
+
+  function chg27Open() { const b = document.querySelector('.tab-btn[data-tab="chg27"]'); if (b) b.click(); }
+
+  document.querySelectorAll('[data-chg27-jump]').forEach(function (b) { b.addEventListener('click', chg27Open); });
 
   const ESUB_FIT_ALL = ['Management','Cyber Security','Human Resource Management','Project Management','Analytics','Applied Finance','Data Science'];
   const ELECTIVE_SUBS = [
@@ -13418,8 +13701,8 @@ ${cardsHTML}
     mbsCalSwitch(inst === "mbs" ? mbsCalView : "calendar");
     // the Course Planner does not exist for MBS, so do not strand anyone on it
     if (inst === "mbs") {
-      const p = document.querySelector('.tab-btn[data-tab="planner"]');
-      if (p && p.classList.contains("active")) {
+      const p = document.querySelector('.tab-btn[data-tab="planner"].active, .tab-btn[data-tab="chg27"].active');
+      if (p) {
         const c = document.querySelector('.tab-btn[data-tab="calendar"]');
         if (c) c.click();
       }
@@ -13428,7 +13711,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-23-01";
+  const HUB_BUILD = "2026-12-23-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
