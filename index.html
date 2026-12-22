@@ -414,7 +414,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--accent);
+      color: var(--accent-on-dark, var(--accent));
     }
 
     .roster-cell .roster-name {
@@ -558,7 +558,7 @@
       font-size: 0.6rem;
       font-weight: 800;
       background: #111;
-      color: var(--accent);
+      color: var(--accent-on-dark, var(--accent));
       padding: 1px 5px;
       letter-spacing: 0.5px;
       margin-right: 2px;
@@ -812,7 +812,7 @@
     .kanban-col { width: 230px; flex-shrink: 0; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.1), 0 1px 4px rgba(0,0,0,0.06); }
     .kanban-col-header {
       background: #111;
-      color: var(--accent);
+      color: var(--accent-on-dark, var(--accent));
       padding: 10px 14px;
       font-size: 0.72rem;
       font-weight: 800;
@@ -824,7 +824,7 @@
     }
     .col-count {
       background: rgba(var(--accent-rgb),0.2);
-      color: var(--accent);
+      color: var(--accent-on-dark, var(--accent));
       font-size: 0.68rem;
       padding: 1px 7px;
       font-weight: 700;
@@ -845,13 +845,13 @@
 
     /* Current week column highlight */
     .kanban-col.current-week { box-shadow: 0 0 0 2.5px var(--accent), 0 6px 24px rgba(var(--accent-rgb),0.35); }
-    .kanban-col.current-week .kanban-col-header { background: var(--accent); color: #111; }
-    .kanban-col.current-week .col-count { background: rgba(0,0,0,0.12); color: #111; }
+    .kanban-col.current-week .kanban-col-header { background: var(--accent); color: var(--on-accent, #111); }
+    .kanban-col.current-week .col-count { background: rgba(0,0,0,0.12); color: var(--on-accent, #111); }
     .current-week-label {
       font-size: 0.58rem;
       font-weight: 800;
       background: #111;
-      color: var(--accent);
+      color: var(--accent-on-dark, var(--accent));
       padding: 2px 7px;
       border-radius: 10px;
       letter-spacing: 0.5px;
@@ -2055,7 +2055,7 @@
     /* SP tile */
     .sp-tile { flex-shrink: 0; width: 220px; background: #fff; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); overflow: hidden; display: flex; flex-direction: column; }
     .sp-tile-head { background: #111; color: #fff; padding: 12px 14px; text-align: center; }
-    .sp-tile-head .sp-label { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
+    .sp-tile-head .sp-label { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent-on-dark, var(--accent)); }
     .sp-tile-head .sp-year { font-size: 0.72rem; font-weight: 500; color: #aaa; margin-top: 1px; }
     .sp-tile-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: calc(42vh - 80px); }
 
@@ -2111,7 +2111,7 @@
     /* Degree Path Plan section */
     .plan-section { flex: 1 0 auto; min-height: 320px; display: flex; flex-direction: column; border-top: 2px solid #d1d5db; background: #f3f4f6; }
     .plan-hd { background: #111; color: #fff; padding: 9px 24px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-    .plan-hd h3 { font-size: 0.85rem; font-weight: 700; color: var(--accent); flex: 1; margin: 0; letter-spacing: 0.4px; text-transform: uppercase; }
+    .plan-hd h3 { font-size: 0.85rem; font-weight: 700; color: var(--accent-on-dark, var(--accent)); flex: 1; margin: 0; letter-spacing: 0.4px; text-transform: uppercase; }
     .plan-hd-sub { font-size: 0.65rem; color: #6b7280; font-weight: 400; font-style: italic; margin-left: 6px; text-transform: none; letter-spacing: 0; }
     .plan-btn { padding: 5px 12px; border: none; border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: opacity 0.15s; white-space: nowrap; }
     .plan-btn:hover { opacity: 0.8; }
@@ -2119,7 +2119,7 @@
     .plan-btn-copy { background: var(--accent); color: var(--accent-text); }
     .plan-scroll { flex: 1; overflow-x: auto; overflow-y: auto; display: flex; padding: 12px 20px 14px; gap: 10px; align-items: flex-start; min-height: 0; }
     .plan-col { flex-shrink: 0; width: 180px; background: #fff; border-radius: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; }
-    .plan-col-hd { background: #1a1a1a; color: var(--accent); padding: 8px 10px; border-radius: 11px 11px 0 0; text-align: center; font-size: 0.86rem; font-weight: 800; flex-shrink: 0; }
+    .plan-col-hd { background: #1a1a1a; color: var(--accent-on-dark, var(--accent)); padding: 8px 10px; border-radius: 11px 11px 0 0; text-align: center; font-size: 0.86rem; font-weight: 800; flex-shrink: 0; }
     .plan-col-body { flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 4px; min-height: 80px; transition: background 0.15s, outline 0.1s; border-radius: 0 0 11px 11px; }
     .plan-col-body.drag-over { background: rgba(var(--accent-rgb),0.1); outline: 2px dashed var(--accent); }
     .plan-chip { background: #f3f4f6; border-radius: 6px; padding: 5px 6px; display: flex; align-items: flex-start; gap: 4px; }
@@ -2800,7 +2800,7 @@
     <div class="plan-section">
       <div class="plan-hd">
         <h3>📋 Degree Path Plan <span class="plan-hd-sub">drag units from above into a study period</span></h3>
-        <div class="plan-break-chip" id="plan-break-draggable" draggable="true" title="Drag into a study period to mark it as a break — shifts remaining units forward">⏸ Study Break</div>
+        <div class="plan-break-chip" id="plan-break-draggable" draggable="true" title="Drag into a study period to mark it as a break. It shifts remaining units forward">⏸ Study Break</div>
         <button class="plan-btn plan-btn-clear" id="plan-clear-btn">✕ Clear</button>
         <button class="plan-btn plan-btn-copy" id="plan-export-btn">⬆ Export</button>
       </div>
@@ -3651,7 +3651,7 @@ Kind regards,</div>
       </div>
 
       <div class="triage-field" id="tr-sp-field" style="display:none;">
-        <label>Enrolling HEX <span class="triage-hint">pick the HEX — recommends the best unit running in it</span></label>
+        <label>Enrolling HEX <span class="triage-hint">pick the HEX to see the best unit running in it</span></label>
         <select id="tr-sp"><option value="">— All study periods —</option></select>
       </div>
 
@@ -3703,7 +3703,7 @@ Kind regards,</div>
           <span class="tr-info-icon" id="tr-context-info-btn" role="button" tabindex="0" title="How this box works">ⓘ</span>
         </label>
         <div class="tr-info-pop" id="tr-context-info" style="display:none;">
-          <strong>How this box works:</strong> it matches the <strong>exact words</strong> you type (longer than 4 letters) against each unit's description and learning outcomes. It's simple keyword matching, <strong>not AI</strong> — so type <strong>specific keywords</strong> (e.g. <em>analytics, leadership, negotiation, finance, sustainability</em>) rather than full sentences. Words that don't appear in a unit's description won't change the results.
+          <strong>How this box works:</strong> it matches the <strong>exact words</strong> you type (longer than 4 letters) against each unit's description and learning outcomes. It's simple keyword matching, <strong>not AI</strong>, so type <strong>specific keywords</strong> (e.g. <em>analytics, leadership, negotiation, finance, sustainability</em>) rather than full sentences. Words that don't appear in a unit's description won't change the results.
         </div>
         <textarea id="tr-comments" rows="3" placeholder="e.g. analytics, leadership, banking, compliance"></textarea>
       </div>
@@ -4491,7 +4491,7 @@ Kind regards,</div>
     forest: {
       label: 'Forest',
       tabHues: [95,140,35,165,75,120,25,150,100,55,175], tab: { s:56, l1:92, l2:77, ld:26 },
-      accent: '#4D7C0F', accentDark: '#3F6212', accentText: '#fff', accentRgb: '77,124,15',
+      accent: '#4D7C0F', accentDark: '#3F6212', accentText: '#fff', accentRgb: '77,124,15', onDark: '#bef264',
       pageBg: 'linear-gradient(160deg, #f7fee7 0%, #e7f5d8 55%, #dcf0e4 100%)',
       sec: [
         { bg:'#1a2e05', txt:'#bef264' },
@@ -4506,7 +4506,7 @@ Kind regards,</div>
     midnight: {
       label: 'Midnight',
       tabHues: [215,222,208,228,204,232,216,220,210,226,214], tab: { s:26, l1:93, l2:79, ld:30 },
-      accent: '#475569', accentDark: '#334155', accentText: '#fff', accentRgb: '71,85,105',
+      accent: '#475569', accentDark: '#334155', accentText: '#fff', accentRgb: '71,85,105', onDark: '#cbd5e1',
       pageBg: 'linear-gradient(160deg, #f1f5f9 0%, #e2e8f0 100%)',
       sec: [
         { bg:'#0f172a', txt:'#94a3b8' },
@@ -4539,6 +4539,8 @@ Kind regards,</div>
     root.style.setProperty('--accent-dark', t.accentDark);
     root.style.setProperty('--accent-text', t.accentText);
     root.style.setProperty('--accent-rgb',  t.accentRgb);
+    root.style.setProperty('--accent-on-dark', t.onDark || t.accent);
+    root.style.setProperty('--on-accent', t.onDark ? '#fff' : '#111');
     root.style.setProperty('--page-bg',     t.pageBg);
     // Pacing section headers
     t.sec.forEach((s, i) => {
@@ -4615,6 +4617,8 @@ Kind regards,</div>
     root.style.setProperty('--accent-dark', t.accentDark);
     root.style.setProperty('--accent-text', t.accentText);
     root.style.setProperty('--accent-rgb',  t.accentRgb);
+    root.style.setProperty('--accent-on-dark', t.onDark || t.accent);
+    root.style.setProperty('--on-accent', t.onDark ? '#fff' : '#111');
     root.style.setProperty('--page-bg',     t.pageBg);
     t.sec.forEach((s, i) => {
       root.style.setProperty(`--sec-${i+1}-bg`,  s.bg);
@@ -4820,7 +4824,7 @@ Kind regards,</div>
             const mv = document.createElement('button');
             mv.className = 'kd-btn';
             mv.textContent = '✎';
-            mv.title = item.kdMoved ? 'Moved from ' + item.kdBase + ' — change or restore' : 'Move this key date';
+            mv.title = item.kdMoved ? 'Moved from ' + item.kdBase + '. Change or restore' : 'Move this key date';
             mv.addEventListener('click', e => { e.stopPropagation(); openKeyDate(item, key); });
             badge.appendChild(mv);
 
@@ -4925,7 +4929,7 @@ Kind regards,</div>
     const parts = key.split('-');
     const dow = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2])).getDay();
     document.getElementById('modal-title').textContent =
-      `Add Event — ${DAY_NAMES[dow - 1]} ${day} ${MONTH_NAMES[month]} ${year}`;
+      `Add Event: ${DAY_NAMES[dow - 1]} ${day} ${MONTH_NAMES[month]} ${year}`;
     input.value = '';
     document.getElementById('event-start').value = '';
     document.getElementById('event-end').value = '';
@@ -8607,7 +8611,7 @@ notes,
     const tasks = (kanbanBoard._tasks) || [];
     list.innerHTML = '';
     if (tasks.length === 0) {
-      list.innerHTML = '<div style="font-size:0.74rem;color:#9ca3af;padding:8px 0;">No tasks yet — click + Add Task to add one.</div>';
+      list.innerHTML = '<div style="font-size:0.74rem;color:#9ca3af;padding:8px 0;">No tasks yet. Click + Add Task to add one.</div>';
     }
     tasks.forEach((task, idx) => {
       const row = document.createElement('div');
@@ -8693,7 +8697,7 @@ notes,
     const items = (kanbanBoard._automated) || [];
     tbody.innerHTML = '';
     if (items.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="color:#9ca3af;font-size:0.72rem;padding:10px 8px;">No automated comms yet — click + Add to add one.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="color:#9ca3af;font-size:0.72rem;padding:10px 8px;">No automated comms yet. Click + Add to add one.</td></tr>';
     }
     items.forEach((item, idx) => {
       const chMap = { email:'auto-ch-email', sms:'auto-ch-sms', both:'auto-ch-both' };
@@ -8920,7 +8924,7 @@ notes,
       "type": "spec2",
       "items": {"H1 22":["ZZBU6101 Managing with Digital Technology"],"H4 22":["ZZBU6503 Managing People, Analytics and Change"],"H1 23":["ZZBU6101 Managing with Digital Technology"],"H4 23":["ZZBU6503 Managing People, Analytics and Change"],"H1 24":["ZZBU6101 Managing with Digital Technology"],"H2 22":["ZZBU6503 Managing People, Analytics and Change"],"H2 23":["ZZBU6503 Managing People, Analytics and Change"],"H2 24":["ZZBU6503 Managing People, Analytics and Change"],"H1 26":["ZZBU6503 Managing People, Analytics and Change"],"H2 26":["ZZBU6101 Managing with Digital Technology"],"H3 26":["ZZBU6503 Managing People, Analytics and Change"],"H5 26":["ZZBU6503 Managing People, Analytics and Change"],"H1 27":["ZZBU6503 Managing People, Analytics and Change"],"H2 27":["ZZBU6101 Managing with Digital Technology"],"H3 27":["ZZBU6503 Managing People, Analytics and Change"],"H5 27":["ZZBU6503 Managing People, Analytics and Change"]}
     }]},
-    "Human Resource Management": {"sps":["H5 23","H6 23","H1 24","H2 24","H3 24","H4 24","H5 24","H6 24","H1 25","H2 25","H3 25","H4 25","H5 25","H6 25","H1 26","H2 26","H3 26","H4 26","H5 26","H6 26","H1 27","H2 27","H3 27","H4 27"],"cats":[{
+    "Human Resource Management": {"sps":["H5 23","H6 23","H1 24","H2 24","H3 24","H4 24","H5 24","H6 24","H1 25","H2 25","H3 25","H4 25","H5 25","H6 25","H1 26","H2 26","H3 26","H4 26","H5 26","H6 26","H1 27","H2 27","H3 27","H4 27","H5 27","H6 27"],"cats":[{
       "label": "Masters Core (4 courses)",
       "type": "coreA",
       "items": {"H3 24":["ZZBU6401 Human Resource Policies and Practices"],"H4 24":["ZZBU6410 Human Resource Strategies"],"H5 24":["ZZBU6412 Managing People and Organisations"],"H6 24":["ZZBU6414 Introduction to Employment Law"],"H1 25":["ZZBU6401 Human Resource Policies and Practices"],"H2 25":["ZZBU6410 Human Resource Strategies"],"H3 25":["ZZBU6412 Managing People and Organisations"],"H4 25":["ZZBU6414 Introduction to Employment Law"],"H5 25":["ZZBU6401 Human Resource Policies and Practices"],"H6 25":["ZZBU6410 Human Resource Strategies"],"H1 26":["ZZBU6401 Human Resource Policies and Practices"],"H2 26":["ZZBU6410 Human Resource Strategies","ZZBU6414 Introduction to Employment Law"],"H3 26":["ZZBU6412 Managing People and Organisations"],"H4 26":["ZZBU6401 Human Resource Policies and Practices"],"H5 26":["ZZBU6410 Human Resource Strategies"],"H6 26":["ZZBU6412 Managing People and Organisations","ZZBU6414 Introduction to Employment Law"],"H1 27":["ZZBU6401 Human Resource Policies and Practices"],"H2 27":["ZZBU6410 Human Resource Strategies"],"H3 27":["ZZBU6412 Managing People and Organisations"],"H4 27":["ZZBU6401 Human Resource Policies and Practices","ZZBU6414 Introduction to Employment Law"],"H5 27":["ZZBU6410 Human Resource Strategies"],"H6 27":["ZZBU6412 Managing People and Organisations"]}
@@ -9004,7 +9008,7 @@ notes,
       "type": "coreB",
       "items": {"H3 26":["ZZCA8301 Project Risk Management"],"H4 26":["ZZCA8310 Project Schedule and Budget Control"],"H5 26":["ZZCA8147 The Business of Managing Projects"],"H1 27":["ZZCA8301 Project Risk Management"],"H2 27":["ZZCA8310 Project Schedule and Budget Control"],"H3 27":["ZZCA8147 The Business of Managing Projects"],"H5 27":["ZZCA8301 Project Risk Management"],"H6 27":["ZZCA8310 Project Schedule and Budget Control"],"H1 28":["ZZCA8147 The Business of Managing Projects"],"H3 28":["ZZCA8301 Project Risk Management"],"H4 28":["ZZCA8310 Project Schedule and Budget Control"],"H5 28":["ZZCA8147 The Business of Managing Projects"]}
     },{
-      "label": "Spec: Leadership (GD/M — all 4)",
+      "label": "Spec: Leadership (GD/M, all 4)",
       "type": "spec1",
       "items": {"H5 26":["ZZCA8145 Environmental, Social and Governance for Projects"],"H6 26":["ZZCA8203 Project Change Management"],"H1 27":["ZZCA8101 Strategic Leadership"],"H2 27":["ZZCA8401 Digital Transformation and AI"],"H3 27":["ZZCA8145 Environmental, Social and Governance for Projects"],"H4 27":["ZZCA8203 Project Change Management"],"H5 27":["ZZCA8101 Strategic Leadership"],"H6 27":["ZZCA8401 Digital Transformation and AI"],"H1 28":["ZZCA8145 Environmental, Social and Governance for Projects"],"H2 28":["ZZCA8203 Project Change Management"],"H3 28":["ZZCA8101 Strategic Leadership"],"H4 28":["ZZCA8401 Digital Transformation and AI"],"H5 28":["ZZCA8145 Environmental, Social and Governance for Projects"],"H6 28":["ZZCA8203 Project Change Management"]}
     },{
@@ -9034,6 +9038,17 @@ notes,
   // cat.items data is preserved — only the sps list (dropdown) is trimmed
   Object.values(PLANNER_PROGRAMS).forEach(prog => {
     prog.sps = prog.sps.filter(sp => parseInt(sp.split(' ')[1]) >= 25);
+  });
+
+  const CAT_TYPE_BY_NAME = {
+    'GC Core': 'coreA', 'GD Core': 'coreB', 'GD Elective Choice': 'listA',
+    'Masters Core': 'capstone', 'Shared Electives': 'elective', 'Electives': 'elective'
+  };
+  Object.values(PLANNER_PROGRAMS).forEach(prog => {
+    prog.cats.forEach(cat => {
+      if (!cat.label) cat.label = cat.name;
+      if (!cat.type) cat.type = CAT_TYPE_BY_NAME[cat.name] || 'elective';
+    });
   });
 
   /* =====================================================
@@ -9489,10 +9504,10 @@ notes,
     const progRuleData = PROGRAM_RULES[progName];
     if (progRuleData) {
       let rulesHTML = '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:9px 12px;margin-bottom:8px;font-size:0.7rem;">';
-      rulesHTML += '<div style="font-weight:800;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.4px;color:#92400e;margin-bottom:5px;">📋 Program Rules <span style="font-weight:400;text-transform:none;font-size:0.65rem;color:#b45309;">(for reference — you may be planning remaining units only)</span></div>';
+      rulesHTML += '<div style="font-weight:800;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.4px;color:#92400e;margin-bottom:5px;">📋 Program Rules <span style="font-weight:400;text-transform:none;font-size:0.65rem;color:#b45309;">(for reference, you may be planning remaining units only)</span></div>';
       progRuleData.levels.forEach(lv => {
         const hbLink = lv.handbookUrl ? ` <a href="${lv.handbookUrl}" target="_blank" rel="noopener" style="font-size:0.63rem;color:#1e40af;text-decoration:none;font-weight:600;">📖 Handbook</a>` : '';
-        rulesHTML += '<div style="padding:2px 0;color:#78350f;line-height:1.45;"><span style="font-weight:700;">' + lv.label + '</span>' + hbLink + ' — ' + lv.note + '</div>';
+        rulesHTML += '<div style="padding:2px 0;color:#78350f;line-height:1.45;"><span style="font-weight:700;">' + lv.label + '</span>' + hbLink + ': ' + lv.note + '</div>';
       });
       rulesHTML += '</div>';
       rulesPanel.innerHTML = rulesHTML + esubPlannerHTML(progName);
@@ -9698,7 +9713,7 @@ notes,
           // Status toggle — full-width pill below the unit name
           const statusBtn = document.createElement('button');
           statusBtn.className = 'plan-chip-status';
-          statusBtn.textContent = u.status === 'completed' ? '✓ Completed — click to mark as Planned' : '○ Planned — click to mark as Completed';
+          statusBtn.textContent = u.status === 'completed' ? '✓ Completed. Click to mark as Planned' : '○ Planned. Click to mark as Completed';
           statusBtn.addEventListener('click', () => {
             const arr = planData[sp] || [];
             const idx = arr.findIndex(x => x.code === u.code);
@@ -9853,7 +9868,7 @@ notes,
     const planSPs = prog ? prog.sps.slice(startIdx, startIdx + count) : [];
     const totalUnits = Object.values(planData).flat().length;
 
-    document.getElementById('plan-modal-title').textContent = `Degree Path Plan — ${progName || 'Unknown Program'}`;
+    document.getElementById('plan-modal-title').textContent = `Degree Path Plan: ${progName || 'Unknown Program'}`;
     document.getElementById('plan-modal-sub').textContent   = `${planSPs.length} study periods · ${totalUnits} unit${totalUnits !== 1 ? 's' : ''} planned`;
 
     const content = document.getElementById('plan-export-content');
@@ -9862,7 +9877,7 @@ notes,
     // Disclaimer
     const disc = document.createElement('div');
     disc.style.cssText = 'background:#fff1f2;border:2px solid #ef4444;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:0.73rem;color:#991b1b;font-weight:700;line-height:1.5;';
-    disc.innerHTML = '⚠️ <strong>IMPORTANT DISCLAIMER</strong><br>Unit availability, assessment details, and study period offerings are subject to change. This plan is indicative only — students must confirm current enrolment requirements directly with UNSW before enrolling in any course.';
+    disc.innerHTML = '⚠️ <strong>IMPORTANT DISCLAIMER</strong><br>Unit availability, assessment details, and study period offerings are subject to change. This plan is indicative only. Students must confirm current enrolment requirements directly with UNSW before enrolling in any course.';
     content.appendChild(disc);
 
     // ── Section 1: compact overview grid (only SPs with units or breaks) ──
@@ -10014,7 +10029,7 @@ body { font-family: Arial, sans-serif; padding: 24px 28px; background: #fff; col
   <h1>${title}</h1>
   <p>${sub} &nbsp;·&nbsp; Prepared ${today}</p>
 </div>
-<div style="background:#fff1f2;border:2px solid #ef4444;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:0.7rem;color:#991b1b;font-weight:700;line-height:1.5;">⚠️ <strong>IMPORTANT DISCLAIMER</strong><br>Unit availability, assessment details, and study period offerings are subject to change. This plan is indicative only — students must confirm current enrolment requirements directly with UNSW before enrolling in any course.</div>
+<div style="background:#fff1f2;border:2px solid #ef4444;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:0.7rem;color:#991b1b;font-weight:700;line-height:1.5;">⚠️ <strong>IMPORTANT DISCLAIMER</strong><br>Unit availability, assessment details, and study period offerings are subject to change. This plan is indicative only. Students must confirm current enrolment requirements directly with UNSW before enrolling in any course.</div>
 ${gridHTML}
 ${cardsHTML}
 <script>window.onload = () => window.print();<\/script>
@@ -10279,7 +10294,7 @@ ${cardsHTML}
   const PROGRAM_RULES = {
     'AI Strategy': { levels: [
       { label:'Graduate Certificate in AI Strategy, 4 courses, 24UOC', code:'GCAIS', totalCourses:4, electiveSlots:1,
-        mandatory:['ZZBU0031','ZZBU0032','ZZBU0033'], electivePool:['GD Core','GD Elective Choice'],
+        mandatory:['ZZBU0031','ZZBU0032','ZZBU0033'], electivePool:['GD Core','GD Elective Choice'], electiveCodes:['ZZBU0036','ZZBU0034'],
         handbookUrl:'https://www.handbook.unsw.edu.au/postgraduate/programs/2027/7494?year=2027',
         note:'Three core courses, then either ZZBU0036 Risk Management and Governance or ZZBU0034 Computational Thinking from the Graduate Diploma list.' },
       { label:'Graduate Diploma in AI Leadership and Strategy, 8 courses, 48UOC', code:'GDAILS', totalCourses:8, electiveSlots:3,
@@ -10424,7 +10439,7 @@ ${cardsHTML}
       { label:'Masters of HRM, 12 courses, 72UOC', code:'MHRM', totalCourses:12, electiveSlots:8,
         mandatory:['ZZBU6401','ZZBU6410','ZZBU6412','ZZBU6414'], electivePool:['spec1','spec2','spec3','elective'],
         handbookUrl:'https://www.handbook.unsw.edu.au/postgraduate/programs/2027/8451?year=2027',
-        note:'Complete 4 core HRM courses + 8 electives from the full HRM elective pool. Can include a specialisation area (HRA, DEI, or LOD — 24UOC each).' }]},
+        note:'Complete 4 core HRM courses + 8 electives from the full HRM elective pool. Can include a specialisation area (HRA, DEI, or LOD, 24UOC each).' }]},
     'Management': { levels: [
       // GCB: Any 4 from the entire core course list (coreA + spec types)
       { label:'GC Business, 4 courses, 24UOC', code:'GCB', totalCourses:4, electiveSlots:2,
@@ -10463,7 +10478,7 @@ ${cardsHTML}
         mandatory:['ZZPS5001','ZZPS5002','ZZPS5003','ZZPS5004','ZZPS5005','ZZPS5006','ZZPS5007','ZZPS5008','ZZPS5009','ZZPS5010'],
         electivePool:[],
         handbookUrl:'https://www.handbook.unsw.edu.au/postgraduate/programs/2027/5334?year=2027',
-        note:'Fully prescribed program — all 10 courses are mandatory in sequence. No elective selection. APAC accredited.' }]},
+        note:'Fully prescribed program: all 10 courses are mandatory in sequence. No elective selection. APAC accredited.' }]},
     'Project Management': { levels: [
       // GC: 2 mandatory core + choose 2 from coreB (Core 2); no free electives
       { label:'Graduate Certificate, 4 courses, 24UOC', code:'GC', totalCourses:4, electiveSlots:2,
@@ -10687,7 +10702,7 @@ ${cardsHTML}
       const allPlanCodes   = Object.values(planData).flat().map(u => u.code);
 
       if (!plannerProgram && !allPlanCodes.length) {
-        alert('Nothing to import — select a program in the Course Planner first.');
+        alert('Nothing to import. Select a program in the Course Planner first.');
         return;
       }
 
@@ -10757,7 +10772,7 @@ ${cardsHTML}
       const seen = {};
       prog.cats.forEach(cat => {
         if (electivePool) {
-          if (!electivePool.includes(cat.type)) return; // only include specified pool
+          if (!electivePool.includes(cat.type) && !electivePool.includes(cat.name)) return; // only include specified pool
         } else {
           if (['coreA','coreB','capstone'].includes(cat.type)) return; // default exclusions
         }
@@ -10777,6 +10792,7 @@ ${cardsHTML}
         });
       });
       if (levelRules) (levelRules.mandatory || []).forEach(c => { delete seen[c]; });
+      if (levelRules && levelRules.electiveCodes) Object.keys(seen).forEach(c => { if (!levelRules.electiveCodes.includes(c)) delete seen[c]; });
       return Object.values(seen);
     }
 
@@ -10824,7 +10840,7 @@ ${cardsHTML}
       const indHits = indKws.filter(kw => corpus.includes(kw));
       if (indHits.length) {
         score += indHits.length * 2;
-        reasons.push('Relevant to your ' + industry + ' background — covers ' + indHits.slice(0,3).join(', '));
+        reasons.push('Relevant to your ' + industry + ' background, covers ' + indHits.slice(0,3).join(', '));
       }
 
       goals.forEach(g => {
@@ -10883,12 +10899,12 @@ ${cardsHTML}
         );
         if (clusterHits.length) {
           score += clusterHits.length * 4;
-          reasons.push('Fits the "' + cluster.name + '" elective group — ' + cluster.forWho.split('.')[0]);
+          reasons.push('Fits the "' + cluster.name + '" elective group: ' + cluster.forWho.split('.')[0]);
         }
       }
 
       if (!reasons.length && info.description)
-        reasons.push('Available elective — review the unit details below to assess fit');
+        reasons.push('Available elective. Review the unit details below to assess fit');
 
       return { score, reasons: [...new Set(reasons)], cluster };
     }
@@ -10914,12 +10930,12 @@ ${cardsHTML}
         const indKws = IND_KW[industry] || [];
         let best = clos[0]; let bestScore = 0;
         clos.forEach(c => { const s = indKws.filter(kw => c.toLowerCase().includes(kw)).length; if (s > bestScore) { bestScore = s; best = c; } });
-        const suffix = goals.includes('promotion') ? ' — key for stepping into a leadership role'
-          : goals.includes('career_change') ? ' — which translates well across industries'
-          : goals.includes('upskill') ? ' — a hands-on, job-ready outcome'
+        const suffix = goals.includes('promotion') ? ', key for stepping into a leadership role'
+          : goals.includes('career_change') ? ', which translates well across industries'
+          : goals.includes('upskill') ? ', a hands-on, job-ready outcome'
           : '';
-        const cloText = best.replace(/^(Gain |Develop |Understand |Apply |Demonstrate |Identify |Analyse |Create |Evaluate )/i,'');
-        parts.push('By the end, students will be able to ' + cloText.toLowerCase().replace(/\.$/, '') + suffix + '.”');
+        const cloText = best.replace(/^[\s\u200b]*(students will )?(be able to )?/i,'');
+        parts.push('By the end, students will be able to ' + cloText.charAt(0).toLowerCase() + cloText.slice(1).replace(/\.$/, '') + suffix + '.”');
       }
 
       return parts.join(' ');
@@ -10975,7 +10991,7 @@ ${cardsHTML}
       if (levelRules && levelRules.electiveSlots === 0) {
         output.innerHTML = '<div class="tr-slots-banner">📋 <strong>' + levelRules.label + '</strong><br>' +
           levelRules.note + '</div>' +
-          '<div class="tr-no-results">This qualification is fully prescribed — no elective selection required. All courses are mandatory.</div>';
+          '<div class="tr-no-results">This qualification is fully prescribed, so no elective selection is required. All courses are mandatory.</div>';
         return;
       }
 
@@ -10987,7 +11003,9 @@ ${cardsHTML}
       }
 
       if (allElectives.length === 0) {
-        output.innerHTML = '<div class="tr-no-results">No elective units available — all have been completed or planned.</div>';
+        output.innerHTML = '<div class="tr-no-results">' + (getElectives(progName, levelCode, null).length
+          ? 'No electives left to recommend. All of them have been completed or planned.'
+          : 'There are no electives on the carousel for this program and level.') + '</div>';
         return;
       }
 
@@ -11007,7 +11025,7 @@ ${cardsHTML}
         const slotsLeft    = Math.max(0, levelRules.electiveSlots - doneCount - plannedCount);
         const mandatoryLeft = levelRules.mandatory.filter(c => !completed.includes(c) && !planned.includes(c));
         bannerHTML = '<div class="tr-slots-banner">';
-        bannerHTML += '📋 <strong>' + levelRules.label + '</strong> — ';
+        bannerHTML += '📋 <strong>' + levelRules.label + '</strong>: ';
         bannerHTML += '<strong>' + slotsLeft + ' elective slot' + (slotsLeft !== 1 ? 's' : '') + ' remaining</strong>';
         if (plannedCount) bannerHTML += ' <span style="opacity:0.8">(' + plannedCount + ' planned, ' + doneCount + ' completed)</span>';
         if (mandatoryLeft.length) bannerHTML += ' · Mandatory still needed: <strong>' + mandatoryLeft.join(', ') + '</strong>';
@@ -11021,12 +11039,13 @@ ${cardsHTML}
       if (allElectives.length <= 2) {
         const unitWord = allElectives.length === 1 ? 'elective unit is' : 'elective units are';
         bannerHTML += '<div style="background:#fefce8;border:1px solid #fde047;border-radius:5px;padding:9px 12px;margin-bottom:10px;font-size:0.71rem;color:#854d0e;">';
-        bannerHTML += '⚠️ <strong>Limited Elective Choice</strong> — Only ' + allElectives.length + ' ' + unitWord + ' available for this program.';
+        bannerHTML += '⚠️ <strong>Limited Elective Choice.</strong> Only ' + allElectives.length + ' ' + unitWord + ' available ' +
+          (filterSP && !spNoteHTML ? 'in ' + filterSP.split(' ')[0] + ' 20' + filterSP.split(' ')[1] : 'for this program') + '.';
         if (allElectives.length === 1) {
           const u = allElectives[0];
           const runs = getUnitRunSPs(progName, u.code).map(sp => sp.split(' ')[0] + ' 20' + sp.split(' ')[1]);
           bannerHTML += ' <strong>' + (u.name || u.code) + '</strong> runs in: <strong>' + (runs.join(', ') || 'check carousel') + '</strong>.';
-          bannerHTML += '<br>⚡ If the student does not complete this unit they will need to wait for the next offering — potentially creating a study break in their degree path.';
+          bannerHTML += '<br>⚡ If the student does not complete this unit they will need to wait for the next offering, potentially creating a study break in their degree path.';
         }
         bannerHTML += '</div>';
       }
@@ -11050,8 +11069,8 @@ ${cardsHTML}
       if (!filterSP || Number(filterSP.split(' ')[1]) >= 27) html += '<div class="tr-slots-banner">🔒 <strong>Secure assessments from H1 2027.</strong> Some courses now have one secure task: a written exam at a set time in Inspera, or an oral booked through Microsoft Bookings. Units with one show a 🔒 line. The Secure assessments tab of the Program Cheat Sheet lists them all and has how to talk it through.</div>';
       const spLabel = filterSP ? ' · ' + filterSP.split(' ')[0] + ' 20' + filterSP.split(' ')[1] : '';
       const hd = top.length === 1 ? '1 Available Elective' : 'Top ' + top.length + ' Recommended Electives';
-      html += '<div class="tr-results-hd">' + hd + ' — ' + progName + spLabel + '</div>';
-      if (!hasContext) html += '<p style="font-size:.72rem;color:#6b7280;margin:0 0 14px">No preferences entered — add industry and goals for personalised recommendations.</p>';
+      html += '<div class="tr-results-hd">' + hd + ': ' + progName + spLabel + '</div>';
+      if (!hasContext) html += '<p style="font-size:.72rem;color:#6b7280;margin:0 0 14px">No preferences entered. Add industry and goals for personalised recommendations.</p>';
 
       top.forEach((u, i) => {
         const runs = getUnitRunSPs(progName, u.code).map(sp => sp.split(' ')[0] + ' 20' + sp.split(' ')[1]);
@@ -11458,7 +11477,7 @@ ${cardsHTML}
     if (bestSP) {
       const cls = rateClass(bestRate);
       const spLbl = bestSP.split(' ')[0] + ' 20' + bestSP.split(' ')[1];
-      return `<div class="dr-rate-locked ${cls}" style="opacity:0.8;" title="Most recent data — last ran in ${spLbl}">
+      return `<div class="dr-rate-locked ${cls}" style="opacity:0.8;" title="Most recent data, last ran in ${spLbl}">
         <span class="dr-lock-icon">📊</span> ${bestRate || '—'}
         <span style="font-size:0.6rem;font-weight:500;opacity:0.8;">${spLbl}</span>
       </div>`;
@@ -11725,7 +11744,7 @@ ${cardsHTML}
         </div>
         <div style="color:#9ca3af;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;">Assessments</div>
         <div style="display:flex;flex-wrap:wrap;gap:3px;">
-          ${digest.assessments.map(a => `<span style="background:#eff6ff;color:#1e40af;border-radius:4px;padding:2px 6px;font-size:0.6rem;white-space:nowrap;">${a}</span>`).join('')}
+          ${digest.assessments.map(a => `<span style="background:#eff6ff;color:#1e40af;border-radius:4px;padding:2px 6px;font-size:0.6rem;">${a}</span>`).join('')}
         </div>
         ${digest.note ? `<div style="margin-top:6px;color:#92400e;font-size:0.6rem;background:#fef3c7;border-radius:4px;padding:2px 6px;">⚠️ ${digest.note}</div>` : ''}
       </div>` : '';
@@ -13409,7 +13428,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-22-11";
+  const HUB_BUILD = "2026-12-23-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -13625,14 +13644,6 @@ ${cardsHTML}
     return true;
   }
 
-  function aiMe() {
-    let who = localStorage.getItem('unsw-me') || '';
-    if (!who) {
-      who = (prompt('Your name, so the board knows who did what') || '').trim();
-      if (who) localStorage.setItem('unsw-me', who);
-    }
-    return who;
-  }
 
 
   async function aiLoad() {
@@ -13736,23 +13747,25 @@ ${cardsHTML}
       return '<button class="ai-fbtn' + (aiFilter === t[0] ? ' active' : '') + '" data-aif="' + t[0] + '">' + t[1] + '</button>';
     }).join('');
 
-    const who = [...new Set(scope.map(function (i) { return i.assignee; }).filter(Boolean))].sort();
+    const me = hubName.toLowerCase();
+    let items = scope;
+    if (aiFilter === 'live') items = scope.filter(function (i) { return i.status !== 'done'; });
+    else if (aiFilter === 'mine') items = scope.filter(function (i) { return me && String(i.assignee).toLowerCase() === me; });
+    else if (aiFilter === 'none') items = scope.filter(function (i) { return !i.assignee && i.status !== 'done'; });
+    else if (aiFilter !== 'all') items = scope.filter(function (i) { return i.status === aiFilter; });
+    const byStatus = items;
+
+    const who = [...new Set(byStatus.map(function (i) { return i.assignee; }).filter(Boolean))].sort();
     if (aiWho !== 'all' && who.indexOf(aiWho) === -1) aiWho = 'all';
     const wf = document.getElementById('ai-whofilters');
     if (wf) wf.innerHTML = who.length
       ? ['<button class="ai-fbtn' + (aiWho === 'all' ? ' active' : '') + '" data-aiwho="all">Everyone</button>']
           .concat(who.map(function (p) {
             return '<button class="ai-fbtn' + (aiWho === p ? ' active' : '') + '" data-aiwho="' + aiEsc(p) + '">' +
-              aiEsc(p) + ' ' + scope.filter(function (i) { return i.assignee === p; }).length + '</button>';
+              aiEsc(p) + ' ' + byStatus.filter(function (i) { return i.assignee === p; }).length + '</button>';
           })).join('')
       : '';
 
-    const me = (localStorage.getItem('unsw-me') || '').toLowerCase();
-    let items = scope;
-    if (aiFilter === 'live') items = scope.filter(function (i) { return i.status !== 'done'; });
-    else if (aiFilter === 'mine') items = scope.filter(function (i) { return me && String(i.assignee).toLowerCase() === me; });
-    else if (aiFilter === 'none') items = scope.filter(function (i) { return !i.assignee; });
-    else if (aiFilter !== 'all') items = scope.filter(function (i) { return i.status === aiFilter; });
     if (aiWho !== 'all') items = items.filter(function (i) { return i.assignee === aiWho; });
     items = items.slice().sort(function (a, b) {
       if ((a.batch || '') !== (b.batch || '')) return (bMax[b.batch] || '') < (bMax[a.batch] || '') ? -1 : 1;
@@ -13760,7 +13773,9 @@ ${cardsHTML}
     });
 
     if (!items.length) {
-      list.innerHTML = '<div class="ai-empty">Nothing under those filters.</div>';
+      list.innerHTML = '<div class="ai-empty">' + (aiFilter === 'mine' && !me
+        ? 'Choose your name to see what is assigned to you.<div style="margin-top:10px;">' + hubNameField() + '</div>'
+        : 'Nothing under those filters.') + '</div>';
       return;
     }
 
@@ -13893,7 +13908,6 @@ ${cardsHTML}
     document.getElementById('ai-filters').addEventListener('click', function (e) {
       const b = e.target.closest('[data-aif]');
       if (!b) return;
-      if (b.dataset.aif === 'mine' && !aiMe()) return;
       aiFilter = b.dataset.aif;
       aiRender();
     });
@@ -13983,7 +13997,10 @@ ${cardsHTML}
     });
 
     document.getElementById('ai-list').addEventListener('input', function (e) {
-      if (hubNameInput(e)) return;
+      if (hubNameInput(e)) {
+        if (e.target.closest('.ai-empty') && hubTakeName()) aiRender();
+        return;
+      }
       const cl = e.target.closest('[data-aiclnote]');
       if (cl) { if (aiClose[cl.dataset.aiclnote]) aiClose[cl.dataset.aiclnote].note = cl.value; return; }
       const ta = e.target.closest('[data-aicdraft]');
@@ -14088,7 +14105,7 @@ ${cardsHTML}
       .filter(p => p === ciProg || byStatus.some(i => i.program === p));
     const pf = document.getElementById('ci-progfilters');
     if (pf) pf.innerHTML = progs.length
-      ? ['<button class="ci-fbtn' + (ciProg === 'all' ? ' active' : '') + '" data-ciprog="all">All programs ' + byStatus.length + '</button>']
+      ? ['<button class="ci-fbtn' + (ciProg === 'all' ? ' active' : '') + '" data-ciprog="all">Every program ' + byStatus.length + '</button>']
           .concat(progs.map(p =>
             '<button class="ci-fbtn' + (ciProg === p ? ' active' : '') + '" data-ciprog="' + ciEsc(p) + '">' +
             ciEsc(p) + ' ' + byStatus.filter(i => i.program === p).length + '</button>')).join('')
