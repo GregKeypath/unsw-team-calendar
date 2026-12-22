@@ -10431,7 +10431,9 @@ ${cardsHTML}
       if (plannerQual) msgs.push('Level imported');
       if (addedC) msgs.push(addedC + ' completed unit' + (addedC !== 1 ? 's' : ''));
       if (addedP) msgs.push(addedP + ' planned unit' + (addedP !== 1 ? 's' : ''));
-      if (!addedC && !addedP && allPlanUnits.length) msgs.push('Units already in your lists');
+      const doneInPlan = allPlanUnits.filter(u => u.status === 'completed').length;
+      if (allPlanUnits.length && !doneInPlan) msgs.push('no units came across because none are marked Completed in the planner. In the planner, click "Planned" on each unit they have finished so it shows Completed, then import again');
+      else if (!addedC && !addedP && allPlanUnits.length) msgs.push('Completed units already in your list');
       if (!plannerQual) msgs.push('select a qualification level to continue');
       if (msgs.length) alert('✅ ' + msgs.join(' · ') + '.');
     });
@@ -13023,7 +13025,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-21-04";
+  const HUB_BUILD = "2026-12-22-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
