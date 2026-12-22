@@ -2307,6 +2307,7 @@
     .sec-pill.oral { background:#ede9fe; color:#5b21b6; }
     .sec-pill.inspera { background:#dbeafe; color:#1e40af; }
     .sec-pill.tbc { background:#f3f4f6; color:#4b5563; }
+    .sec-pill.invig { background:#fee2e2; color:#991b1b; }
     .aa-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
     .aa-navbtn { padding:8px 16px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.8rem; font-weight:700; cursor:pointer; font-family:inherit; color:#6b7280; transition:all .12s; }
     .aa-navbtn:hover { border-color:#1e3a5f; color:#1e3a5f; }
@@ -3430,6 +3431,7 @@
       <li><b>Management (8431):</b> new students move up from Business (7413) or Leadership and Organisational Development (7454). Business Law (7301) is no longer an approved pathway into 8431, except for students already in it.</li>
       <li><b>Business Law entry is the same for the Graduate Certificate (7301) and the Master (8301):</b> a master's degree in any discipline; or a 4-year bachelor's, honours or Graduate Diploma in a cognate discipline; or a 4-year bachelor's, honours or Graduate Diploma in any discipline plus 2 years of work experience; or a 3-year bachelor's or Graduate Certificate in a cognate discipline plus 2 years of work experience. Cognate disciplines: law or legal studies, business, management, commerce, accounting, finance or economics, public policy, public administration or governance, human resource management, communications, justice studies, industrial relations, international relations, political science or related fields. Relevant work experience: responsibility for governance, compliance, risk management, policy implementation, contract administration or business decisions; managing projects or operations, or advising on organisational strategy or commercial outcomes; or supervisory HR, regulatory, administrative or operational responsibilities in a commercial, government, education, community or public sector setting. Internships and part-time roles during undergraduate study do not count.</li>
       <li><b>Business Law new courses:</b> ZZLJ8220 (from H2 2028), ZZLJ8218 (from H3 2028) and ZZLJ8222 (from H4 2028) launch progressively.</li>
+      <li><b>Business Law live classes:</b> synchronous online classes run once or twice a week in the evenings. They are recorded, not compulsory and not assessed. The exception is the secure assessments, which must be done live online: the viva voce in ZZLJ8100, ZZLJ8211 and ZZLJ8220, and the invigilated exam in ZZLJ8212. The ZZLJ8300 capstone final report also includes a 15-minute oral examination.</li>
       <li><b>Data Science entry:</b> the "sufficient data science background" requirement is gone from the Masters, and three level 3 courses in maths, statistics, computer science or econometrics are no longer needed. A student with a non-cognate degree enters through the Graduate Diploma.</li>
       <li><b>FinTech courses discontinued:</b> ZZBU8504 Technical Tools for FinTech, ZZBU8505 and ZZBU8506 Data Management for FinTech are no longer offered. Do not plan them.</li>
       <li><b>Applied Finance and the CFA:</b> never say the program is CFA endorsed. Say it gives "a strong foundation for students preparing for the CFA exams" and "aligns with the CFA program curriculum". ZZBU8703 International Finance is recommended later in the program.</li>
@@ -8997,7 +8999,9 @@ notes,
     { code:'ZZBU6502', name:'Analytics and Business', prog:'Analytics', sp:'H1 27', type:'oral', lms:'Brightspace' },
     { code:'ZZBU6601', name:'Analytics Capstone', prog:'Analytics', sp:'H1 27', type:'oral', lms:'Moodle' },
     { code:'ZZBU8702', name:'Corporate Finance', prog:'Applied Finance', sp:'H1 27', type:'inspera', lms:'Moodle' },
+    { code:'ZZLJ8100', name:'Law, Regulation and Ethics', prog:'Business Law', sp:'H1 27', type:'oral', lms:'To be confirmed' },
     { code:'ZZLJ8211', name:'Corporate Governance and Leadership', prog:'Business Law', sp:'H1 27', type:'oral', lms:'Brightspace' },
+    { code:'ZZLJ8212', name:'Commercial Contract Law', prog:'Business Law', sp:'H1 27', type:'invig', lms:'To be confirmed' },
     { code:'ZZCA9204', name:'Cybersecurity Ethics', prog:'Cyber Security', sp:'H1 27', type:'inspera', lms:'Moodle' },
     { code:'ZZCA9221', name:'Cyber Management and Governance', prog:'Cyber Security', sp:'H1 27', type:'oral', lms:'Moodle' },
     { code:'ZZEN9216', name:'Fundamentals of Coding: C and Assembler', prog:'Cyber Security', sp:'H1 27', type:'inspera', lms:'Moodle' },
@@ -9022,9 +9026,10 @@ notes,
   const SECURE_TYPE = {
     oral: 'Oral exam, booked with the assessor through Microsoft Bookings',
     inspera: 'Written exam in Inspera, at a set time with online invigilation',
+    invig: 'Invigilated exam, done live online at a set time',
     tbc: 'Type to be confirmed'
   };
-  const SECURE_AS_AT = '21st December 2026';
+  const SECURE_AS_AT = '22nd December 2026';
 
   function secureFor(code) {
     return SECURE_ASSESS.find(function (s) { return s.code === code; }) || null;
@@ -9055,7 +9060,7 @@ notes,
       h += '<div class="ov-tbl" style="margin-top:12px;"><table><thead><tr><th>' + secureSpLabel(sp) + ' course</th><th>Program</th><th>Secure assessment</th><th>Platform</th></tr></thead><tbody>';
       rows.forEach(function (s) {
         h += '<tr><td><b>' + s.code + '</b><br>' + eaEsc(s.name) + '</td><td>' + eaEsc(s.prog) + '</td><td><span class="sec-pill ' + s.type + '">' +
-          (s.type === 'oral' ? 'Oral exam' : s.type === 'inspera' ? 'Inspera exam' : 'To be confirmed') + '</span></td><td>' + eaEsc(s.lms) + '</td></tr>';
+          (s.type === 'oral' ? 'Oral exam' : s.type === 'inspera' ? 'Inspera exam' : s.type === 'invig' ? 'Invigilated exam' : 'To be confirmed') + '</span></td><td>' + eaEsc(s.lms) + '</td></tr>';
       });
       h += '</tbody></table></div>';
     });
@@ -13348,7 +13353,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-22-07";
+  const HUB_BUILD = "2026-12-22-08";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
