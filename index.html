@@ -11401,7 +11401,7 @@ ${cardsHTML}
           (filterSP && !spNoteHTML ? 'in ' + spText(filterSP) : 'for this program') + '.';
         if (allElectives.length === 1) {
           const u = allElectives[0];
-          const runs = getUnitRunSPs(progName, u.code).map(spText);
+          const runs = getUnitRunSPs(progName, u.code).filter(trSpNotPast).map(spText);
           bannerHTML += ' <strong>' + (u.name || u.code) + '</strong> runs in: <strong>' + (runs.join(', ') || 'check carousel') + '</strong>.';
           bannerHTML += '<br>⚡ If the student does not complete this unit they will need to wait for the next offering, potentially creating a study break in their degree path.';
         }
@@ -11452,7 +11452,7 @@ ${cardsHTML}
         html += '<div class="tr-results-hd">' + hd + ': ' + progName + spLabel + '</div>';
         if (!hasContext) html += '<p style="font-size:.72rem;color:#6b7280;margin:0 0 14px">No preferences entered. Add industry and goals for personalised recommendations.</p>';
         top.forEach((u, i) => {
-          const runs = getUnitRunSPs(progName, u.code).map(spText);
+          const runs = getUnitRunSPs(progName, u.code).filter(trSpNotPast).map(spText);
           const infoPlus = Object.assign({}, COURSE_INFO[u.code] || {}, { _nextRuns: runs.join(', ') });
           html += buildCard(i + 1, u, u.score, u.reasons, infoPlus, industry, goals);
         });
@@ -13808,7 +13808,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-23-04";
+  const HUB_BUILD = "2026-12-24-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
