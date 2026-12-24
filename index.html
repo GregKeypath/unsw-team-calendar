@@ -960,6 +960,7 @@
     body:not([data-inst="mbs"]) .mbs-only { display:none !important; }
 
     body[data-inst="mbs"] .tab-btn[data-tab="planner"] { display:none !important; }
+    body[data-inst="mbs"] .tab-btn[data-tab="actions"] { display:none !important; }
     body[data-inst="mbs"] .tab-btn[data-tab="chg27"] { display:none !important; }
     .chg27-tblwrap { margin-bottom:6px; }
     .chg27-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px; }
@@ -991,9 +992,6 @@
     .mbu-sub { font-size:0.78rem; color:#6b7280; margin:0 0 12px; line-height:1.55; max-width:900px; }
     #mbu-tabs { padding:0; margin-bottom:12px; }
     .mbu-n { opacity:0.6; margin-left:4px; }
-    .mbu-rules { background:#f8fafc; border:1px solid #e5e7eb; border-radius:10px; padding:10px 16px; margin-bottom:12px; font-size:0.76rem; color:#374151; }
-    .mbu-rules b { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7280; }
-    .mbu-rules ul { margin:6px 0 0; padding-left:18px; line-height:1.55; }
     .mbu-card { border:1px solid #e5e7eb; border-radius:10px; background:#fff; margin-bottom:8px; }
     .mbu-card summary { cursor:pointer; padding:11px 16px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; list-style:none; }
     .mbu-card summary::-webkit-details-marker { display:none; }
@@ -13809,23 +13807,10 @@ ${cardsHTML}
     wd: 'Friday 12th February 2027',
     ends: 'Friday 26th February 2027'
   };
-  const MBU_RULES = {
-    MBA: [
-      'Business Essentials for Managers is always the first subject.',
-      'Students finish every subject in a tier before moving to the next tier. The only exception is a student with no subject left in their tier after leave, who can ask for one from the next tier on the manual enrolment form. Academic prerequisites still apply.',
-      'Electives (advanced subjects) need 112.5 credit points completed first.',
-      'The MBA Capstone is the last subject and needs 212.5 credit points completed.'
-    ],
-    MABA: [
-      'Graduate Certificate: any 4 of the 6 Tier 1 subjects.',
-      'Students finish all Tier 1 subjects before Tier 2, and all Tier 2 subjects before the Masters level. The Capstone is the last subject.',
-      'FLEX stream: the elective can be any MBA subject running at the time.',
-      'Advanced Business Analytics: Machine Learning needs Foundations of Data Analytics and Programming for Analytics.'
-    ]
-  };
   const MBU_UNITS = [
     { prog:'MBA', code:'BUSA90556', name:'Business Essentials for Managers', tier:'Tier 1', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
       pre:'None. It must be the first subject in the program.',
+      rule:['Always the first subject in every MBA award.','Students finish every Tier 1 subject before moving to Tier 2.'],
       about:'The starting point for every MBS Online award. It shows how the parts of an organisation fit together, from its competitive environment and business model to its day-to-day operations, and builds the study and team skills that later subjects rely on.',
       outcomes:['Connect an organisation to its wider economic and social context','Analyse its competitive environment, business model and competitive advantage','Identify the internal and external factors that make a strategy work','Use core management tools for daily operations and strategic decisions','Work effectively in a team'],
       assess:[['Contribution to class learning','Throughout','15%',0],['Two quizzes','Weeks 1 and 5','15%',0],['Syndicate project (groups of 4 to 5)','Second half','30%',0],['Individual assessment (2,500 words)','End of the study period','40%',1]],
@@ -13834,6 +13819,7 @@ ${cardsHTML}
       notes:['Escalate academic concerns to the instructor.','Never waive a deadline. Refer the student to Special Consideration.'] },
     { prog:'MBA', code:'BUSA90003', name:'Financial Accounting', tier:'Tier 2', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
       pre:'Business Essentials for Managers.',
+      rule:['Tier 2. Open once Business Essentials for Managers is done.','Students finish every Tier 2 subject before moving to Tier 3.'],
       about:'Accounting as the language of business. Students learn to read, interpret and use the external financial reports of for-profit companies, so they can judge performance and make better decisions as managers. It is built for managers, not accountants.',
       outcomes:['Read and interpret a company\u2019s financial statements','Analyse financial statements to support decisions','Explain accounting concepts in everyday language','Understand the judgement involved in measuring and reporting'],
       assess:[['Contribution to class learning','Throughout','10%',0],['Five weekly accounting challenges','Weeks 1 to 5','50%',0],['Individual assessment','End of the study period','40%',1]],
@@ -13842,6 +13828,7 @@ ${cardsHTML}
       notes:['If a student is worried before the subject starts, remind them nearly everyone feels this way and most are surprised how much they enjoy it.'] },
     { prog:'MBA', code:'BUSA90246', name:'Marketing', tier:'Tier 3', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
       pre:'Business Essentials for Managers and 50 credit points of Tier 2 (Professional Certificate and Graduate Certificate students don\u2019t need the Tier 2 credit points).',
+      rule:['Tier 3. Students finish every Tier 2 subject first.','If leave means no Tier 2 subject is available, the student can ask for this one early on the manual enrolment form. Academic prerequisites still apply.'],
       about:'How organisations build and protect the market-based assets that drive demand: brand equity, the customer base and support from channels such as retailers. Students learn which marketing investments build those assets and how they turn into sales growth, price premiums, market share and loyal customers.',
       outcomes:['Measure value from the customer\u2019s point of view and design offers that deliver it','Segment a market and judge how attractive each segment is','Build a strong value proposition for a brand','Capture and deliver value through pricing, communications and channels','Manage portfolios of brands and customers'],
       assess:[['Case preparation, discussion and contribution to class learning','Throughout','15%',0],['Syndicate written assignment (groups of 4 to 5)','End of the study period','30%',0],['Syndicate presentation','End of the study period','5%',0],['Final assignment','End of the study period','50%',1]],
@@ -13850,6 +13837,7 @@ ${cardsHTML}
       notes:['Marketing is a prerequisite for Strategic Management and Brand Management.'] },
     { prog:'MBA', code:'BUSA90025', name:'Strategic Management', tier:'Tier 4', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
       pre:'Business Essentials for Managers, plus Financial Accounting and Marketing.',
+      rule:['Tier 4. Students finish every Tier 3 subject first.','If leave means no Tier 3 subject is available, the student can ask for this one early on the manual enrolment form. Academic prerequisites still apply.'],
       about:'Where an organisation should compete and how it wins there. Students use frameworks for industry and competitor analysis and competitive advantage, at business-unit and whole-of-organisation level, and see how functions work together to create an edge.',
       outcomes:['Link strategy to marketing, operations, finance, people and innovation','Take a whole-of-organisation view of business and corporate strategy','Analyse a competitive environment and how advantage is built or lost','Recommend a strategic position based on that analysis'],
       assess:[['Contribution to learning','Throughout','10%',0],['Syndicate assignment (groups of 4 to 5)','Weeks 1 to 5','40%',0],['Individual assignment (2,700 words)','Weeks 2 to 7','50%',1]],
@@ -13858,6 +13846,7 @@ ${cardsHTML}
       notes:['Strategic Management is a prerequisite for Implementing Strategy and Mergers and Acquisitions.'] },
     { prog:'MBA', code:'BUSA90126', name:'Implementing Strategy', tier:'Tier 5', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
       pre:'Business Essentials for Managers, 50 credit points of Tier 2 and 50 credit points of Tier 3, plus Strategic Management. Students should have finished Tiers 1 to 3.',
+      rule:['Tier 5, an advanced subject (elective). Electives need 112.5 credit points completed first.','Students finish every Tier 4 subject first.','If leave means no Tier 4 subject is available, the student can ask for this one early on the manual enrolment form. Academic prerequisites still apply.'],
       about:'Turning a strategy into results. Students test whether an organisation\u2019s structure and culture support its strategy, spot the barriers to implementation, and build a plan to carry it out and sustain an advantage.',
       outcomes:['Develop a strategy implementation plan','Identify and analyse what gets in the way of implementation','Use tools that bring employees into the process','Work across organisational boundaries to get results'],
       assess:[['Contribution to learning','Throughout','15%',0],['Syndicate assignment (groups of 4 to 5)','Weeks 2 to 6','40%',0],['Individual assignment (2,500 words)','Second half','45%',1]],
@@ -13866,6 +13855,7 @@ ${cardsHTML}
       notes:[] },
     { prog:'MBA', code:'BUSA90560', name:'MBA Capstone', tier:'Tier 6', cp:'6.25', hours:'85 hours in total (a half subject). No standard live classes, but more office hours than other subjects.',
       pre:'212.5 credit points completed (Tiers 1 to 5). It must be the last subject.',
+      rule:['The last subject in the MBA. It needs 212.5 credit points completed (Tiers 1 to 5).'],
       about:'The whole MBA comes together in a multi-round business simulation. Syndicates run a company as its executive team, making strategic and cross-functional decisions and using data to drive performance.',
       outcomes:['Combine knowledge from across the MBA to make strategic and operational decisions','Use numbers and other information to make evidence-based decisions','Judge business performance with financial and non-financial measures'],
       assess:[['Simulation tutorial (about 8 hours)','Week 1','Hurdle, no weight',1],['Syndicate business plan (groups of 4 to 5)','Week 2','20%',0],['Syndicate performance report and presentation','Weeks 2 to 6','60%',0],['Individual simulation assessment (CompXm, about 11 hours)','End of the study period','20%',1]],
@@ -13874,6 +13864,7 @@ ${cardsHTML}
       notes:['There is no online Capstone in SP3 2027, because the in-person intensive runs then. Students who can\u2019t travel can take it online in SP4 2027, or in SP2 2027 with approval if their degree path allows.'] },
     { prog:'MABA', code:'BUSA90567', name:'Analytics for Business Decisions', tier:'Tier 1', cp:'12.5', hours:'150 hours in total: 2 hours of lectures and 2 hours of tutorials each week.',
       pre:'None. It is mainly for MABA students; anyone else needs approval through studentservices@mbs.edu.',
+      rule:['Tier 1 (Graduate Certificate level). Any 4 of the 6 Tier 1 subjects make the Graduate Certificate.','Students finish all Tier 1 subjects before Tier 2.'],
       about:'Why good decisions are hard (a complex, uncertain world and strong human biases) and how to make better ones. Students build decision models such as decision trees, optimisation and simulation, and learn to spot and correct bias.',
       outcomes:['Build and analyse decision models, including decision trees, optimisation and simulation','Recognise cognitive biases and how they distort judgement','Choose and apply ways to reduce bias','Design team processes that lead to good decisions'],
       assess:[['Two individual assignments','Weeks 2 to 4','30%',0],['Practical individual assessment','Week 3','20%',0],['Final modelling project','Exam period','50%',1]],
@@ -13882,6 +13873,7 @@ ${cardsHTML}
       notes:['A small number of MBS and University of Melbourne face-to-face students are enrolled in 2027. They are supported by Student Services, and it doesn\u2019t change anything for MABA students.'] },
     { prog:'MABA', code:'BUSA90563', name:'Programming for Analytics', tier:'Tier 1', cp:'12.5', hours:'170 hours in total, with weekly lectures.', isNew:1,
       pre:'None.',
+      rule:['Tier 1 (Graduate Certificate level). Any 4 of the 6 Tier 1 subjects make the Graduate Certificate.','Students finish all Tier 1 subjects before Tier 2.'],
       about:'An introduction to Python for business analytics, built for students with little or no coding experience. Students learn to write and fix code, then use it to clean, analyse and present business data.',
       outcomes:['Read, write and debug Python using core building blocks such as data types, control flow and functions','Write clear, documented programs of small to medium size','Clean, transform, analyse and visualise business data in Python','Explain how machine learning and AI are used in business analytics'],
       assess:[['Coding assignment','Weeks 2 to 3','10%',0],['Group project (pairs)','Weeks 5 to 6','40%',0],['Final exam (2.5 hours)','Exam period','50%',1]],
@@ -13902,8 +13894,7 @@ ${cardsHTML}
     }).join('');
     const units = MBU_UNITS.filter(function (u) { return u.prog === mbuProg; });
     const li = function (a) { return a.map(function (x) { return '<li>' + mbsEsc(x) + '</li>'; }).join(''); };
-    let h = '<div class="mbu-rules"><b>' + (mbuProg === 'MBA' ? 'MBA' : 'MABA') + ' rules</b><ul>' + li(MBU_RULES[mbuProg]) + '</ul></div>';
-    h += units.map(function (u) {
+    let h = units.map(function (u) {
       return '<details class="mbu-card">' +
         '<summary><span class="mbu-code">' + mbsEsc(u.code) + '</span><span class="mbu-name">' + mbsEsc(u.name) + '</span>' +
         '<span class="mbu-chip">' + mbsEsc(u.tier) + '</span><span class="mbu-chip">' + mbsEsc(u.cp) + ' CP</span>' +
@@ -13912,7 +13903,7 @@ ${cardsHTML}
         '<div class="mbu-in">' +
         '<p class="mbu-about">' + mbsEsc(u.about) + '</p>' +
         '<div class="mbu-grid">' +
-          '<div><h4>Prerequisites</h4><p>' + mbsEsc(u.pre) + '</p><h4>Time and format</h4><p>' + mbsEsc(u.hours) + '</p>' +
+          '<div><h4>Prerequisites</h4><p>' + mbsEsc(u.pre) + '</p>' + (u.rule ? '<h4>Where it sits</h4><ul>' + li(u.rule) + '</ul>' : '') + '<h4>Time and format</h4><p>' + mbsEsc(u.hours) + '</p>' +
           '<h4>Learning outcomes</h4><ul>' + li(u.outcomes) + '</ul></div>' +
           '<div><h4>Assessments</h4><table class="mbu-tbl"><thead><tr><th>Task</th><th>When</th><th>Weight</th></tr></thead><tbody>' +
             u.assess.map(function (a) { return '<tr><td>' + mbsEsc(a[0]) + (a[3] ? ' <span class="mbu-h">Hurdle</span>' : '') + '</td><td>' + mbsEsc(a[1]) + '</td><td>' + mbsEsc(a[2]) + '</td></tr>'; }).join('') +
@@ -13978,7 +13969,7 @@ ${cardsHTML}
     mbsCalSwitch(inst === "mbs" ? mbsCalView : "calendar");
     // the Course Planner does not exist for MBS, so do not strand anyone on it
     if (inst === "mbs") {
-      const p = document.querySelector('.tab-btn[data-tab="planner"].active, .tab-btn[data-tab="chg27"].active');
+      const p = document.querySelector('.tab-btn[data-tab="planner"].active, .tab-btn[data-tab="chg27"].active, .tab-btn[data-tab="actions"].active');
       if (p) {
         const c = document.querySelector('.tab-btn[data-tab="calendar"]');
         if (c) c.click();
@@ -13988,7 +13979,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-24-03";
+  const HUB_BUILD = "2026-12-24-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
