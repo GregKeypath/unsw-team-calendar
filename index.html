@@ -983,6 +983,41 @@
     .mbs-subtabs { display:flex; gap:6px; padding:14px 22px 0; }
     .mbs-subtabs button { border:1px solid #e5e7eb; background:#fff; border-radius:999px; padding:6px 16px; font-size:0.72rem; font-weight:800; color:#6b7280; cursor:pointer; font-family:inherit; }
     .mbs-subtabs button.on { background:#16202b; color:#fff; border-color:#16202b; }
+    body[data-inst="mbs"] .tab-btn[data-tab="triage"]::before { content:'📘'; }
+    .mbu-wrap { padding:18px 22px 50px; max-width:1180px; }
+    .mbu-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+    .mbu-head h2 { margin:0; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
+    .mbu-sp { font-size:0.64rem; font-weight:800; color:#0369a1; background:#e0f2fe; border-radius:999px; padding:3px 11px; }
+    .mbu-sub { font-size:0.78rem; color:#6b7280; margin:0 0 12px; line-height:1.55; max-width:900px; }
+    #mbu-tabs { padding:0; margin-bottom:12px; }
+    .mbu-n { opacity:0.6; margin-left:4px; }
+    .mbu-rules { background:#f8fafc; border:1px solid #e5e7eb; border-radius:10px; padding:10px 16px; margin-bottom:12px; font-size:0.76rem; color:#374151; }
+    .mbu-rules b { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7280; }
+    .mbu-rules ul { margin:6px 0 0; padding-left:18px; line-height:1.55; }
+    .mbu-card { border:1px solid #e5e7eb; border-radius:10px; background:#fff; margin-bottom:8px; }
+    .mbu-card summary { cursor:pointer; padding:11px 16px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; list-style:none; }
+    .mbu-card summary::-webkit-details-marker { display:none; }
+    .mbu-card summary::before { content:'\25B8'; color:#9ca3af; font-size:0.8rem; width:12px; }
+    .mbu-card[open] summary::before { content:'\25BE'; }
+    .mbu-card[open] summary { border-bottom:1px solid #eef2f6; }
+    .mbu-code { font-size:0.7rem; font-weight:800; color:#6b7280; letter-spacing:0.3px; }
+    .mbu-name { font-size:0.92rem; font-weight:800; color:#16202b; margin-right:4px; }
+    .mbu-chip { font-size:0.6rem; font-weight:800; color:#475569; background:#f1f5f9; border-radius:999px; padding:2px 9px; }
+    .mbu-chip.new { color:#047857; background:#d1fae5; }
+    .mbu-in { padding:12px 18px 14px; }
+    .mbu-about { margin:0 0 10px; font-size:0.8rem; color:#374151; line-height:1.6; }
+    .mbu-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:22px; }
+    .mbu-grid h4 { margin:10px 0 4px; font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#6b7280; }
+    .mbu-grid h4:first-child { margin-top:0; }
+    .mbu-grid p, .mbu-grid ul { margin:0; font-size:0.76rem; color:#374151; line-height:1.55; }
+    .mbu-grid ul { padding-left:18px; }
+    .mbu-tbl { width:100%; border-collapse:collapse; font-size:0.74rem; }
+    .mbu-tbl th { text-align:left; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; border-bottom:1px solid #e5e7eb; padding:4px 6px; }
+    .mbu-tbl td { border-bottom:1px solid #f1f5f9; padding:5px 6px; vertical-align:top; color:#1f2937; }
+    .mbu-tbl td:last-child { white-space:nowrap; font-weight:700; }
+    .mbu-h { font-size:0.58rem; font-weight:800; color:#b91c1c; background:#fee2e2; border-radius:999px; padding:1px 7px; }
+    .mbu-link { display:inline-block; margin-top:12px; font-size:0.72rem; font-weight:700; color:var(--accent, #0369a1); }
+    @media (max-width: 900px) { .mbu-grid { grid-template-columns:1fr; } }
     .mbs-soon { padding:70px 24px; text-align:center; max-width:560px; margin:0 auto; }
     .mbs-soon h3 { margin:0 0 8px; font-size:1.1rem; font-weight:800; color:#1b2b3d; }
     .mbs-soon p { margin:0; font-size:0.8rem; color:#8b97a5; line-height:1.6; }
@@ -3678,10 +3713,11 @@ Kind regards,</div>
 </div>
 
 <div class="tab-panel" id="tab-triage">
-  <div class="mbs-only mbs-soon">
-    <span class="tagline">MBS</span>
-    <h3>Student Triage</h3>
-    <p>Follows the Course Planner. Once MBS subjects and periods are loaded this comes with them.</p>
+  <div class="mbs-only mbu-wrap">
+    <div class="mbu-head"><h2>📘 Unit Information</h2><span class="mbu-sp" id="mbu-sp"></span></div>
+    <p class="mbu-sub" id="mbu-subline"></p>
+    <div class="mbs-subtabs" id="mbu-tabs"></div>
+    <div id="mbu-body"></div>
   </div>
   <div class="triage-layout">
     <!-- Left: Form -->
@@ -13766,7 +13802,152 @@ ${cardsHTML}
     if (v === "assess") mbsRender();
   }
 
+  const MBU_SP = {
+    key: 'SP1 2027',
+    teach: 'Monday 11th January to Friday 19th February 2027',
+    census: 'Friday 22nd January 2027',
+    wd: 'Friday 12th February 2027',
+    ends: 'Friday 26th February 2027'
+  };
+  const MBU_RULES = {
+    MBA: [
+      'Business Essentials for Managers is always the first subject.',
+      'Students finish every subject in a tier before moving to the next tier. The only exception is a student with no subject left in their tier after leave, who can ask for one from the next tier on the manual enrolment form. Academic prerequisites still apply.',
+      'Electives (advanced subjects) need 112.5 credit points completed first.',
+      'The MBA Capstone is the last subject and needs 212.5 credit points completed.'
+    ],
+    MABA: [
+      'Graduate Certificate: any 4 of the 6 Tier 1 subjects.',
+      'Students finish all Tier 1 subjects before Tier 2, and all Tier 2 subjects before the Masters level. The Capstone is the last subject.',
+      'FLEX stream: the elective can be any MBA subject running at the time.',
+      'Advanced Business Analytics: Machine Learning needs Foundations of Data Analytics and Programming for Analytics.'
+    ]
+  };
+  const MBU_UNITS = [
+    { prog:'MBA', code:'BUSA90556', name:'Business Essentials for Managers', tier:'Tier 1', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
+      pre:'None. It must be the first subject in the program.',
+      about:'The starting point for every MBS Online award. It shows how the parts of an organisation fit together, from its competitive environment and business model to its day-to-day operations, and builds the study and team skills that later subjects rely on.',
+      outcomes:['Connect an organisation to its wider economic and social context','Analyse its competitive environment, business model and competitive advantage','Identify the internal and external factors that make a strategy work','Use core management tools for daily operations and strategic decisions','Work effectively in a team'],
+      assess:[['Contribution to class learning','Throughout','15%',0],['Two quizzes','Weeks 1 and 5','15%',0],['Syndicate project (groups of 4 to 5)','Second half','30%',0],['Individual assessment (2,500 words)','End of the study period','40%',1]],
+      tips:['Get set up on Canvas, Yellowdig and Engageli during O-Week, and report anything that isn\u2019t working straight away.','Do the Quant Refresher self-diagnosis test in Student Central early and aim to finish any revision by Week 2. Week 5 is the most quantitative week.','The Week 1 simulation is engaging, so students should watch the time so it doesn\u2019t eat into their readings and first quiz.','Week 4 is the most intense week, with the syndicate project due. Week 5 is where the most students struggle.','Finish each week\u2019s content before the live class. Coming to class unprepared makes it hard to catch up.'],
+      watch:['Not active on all three platforms (Canvas, Yellowdig and Engageli) by Week 1','Late or missed submissions','Going to live class without doing the weekly online learning','Leaving study to the last moment','Saying the content feels too hard, unfamiliar or not relevant, or that they won\u2019t cope'],
+      notes:['Escalate academic concerns to the instructor.','Never waive a deadline. Refer the student to Special Consideration.'] },
+    { prog:'MBA', code:'BUSA90003', name:'Financial Accounting', tier:'Tier 2', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
+      pre:'Business Essentials for Managers.',
+      about:'Accounting as the language of business. Students learn to read, interpret and use the external financial reports of for-profit companies, so they can judge performance and make better decisions as managers. It is built for managers, not accountants.',
+      outcomes:['Read and interpret a company\u2019s financial statements','Analyse financial statements to support decisions','Explain accounting concepts in everyday language','Understand the judgement involved in measuring and reporting'],
+      assess:[['Contribution to class learning','Throughout','10%',0],['Five weekly accounting challenges','Weeks 1 to 5','50%',0],['Individual assessment','End of the study period','40%',1]],
+      tips:['The weekly challenges are worth 10% each. They open Wednesday 8:30am and are due Friday 11:59pm, and all five use the financial statements of the same listed Australian company.','Learn the terminology properly in Weeks 0 and 1. Everything after builds on it.','Weeks 1 and 2 are the hardest. Tell students this early so they don\u2019t give up at the hardest point; it opens up after Week 2.','The maths is basic: adding, subtracting, multiplying, dividing and one simple equation. For a refresher, point them to the Basic Algebra and Excel modules in MBS HQ.','Office hours run three times a week, and a study buddy found on Yellowdig helps a lot.','Students short on time can use Speechify to listen to Canvas readings on the go.'],
+      watch:['Nervous about the maths or about accounting before they start','Falling behind in Weeks 1 and 2'],
+      notes:['If a student is worried before the subject starts, remind them nearly everyone feels this way and most are surprised how much they enjoy it.'] },
+    { prog:'MBA', code:'BUSA90246', name:'Marketing', tier:'Tier 3', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
+      pre:'Business Essentials for Managers and 50 credit points of Tier 2 (Professional Certificate and Graduate Certificate students don\u2019t need the Tier 2 credit points).',
+      about:'How organisations build and protect the market-based assets that drive demand: brand equity, the customer base and support from channels such as retailers. Students learn which marketing investments build those assets and how they turn into sales growth, price premiums, market share and loyal customers.',
+      outcomes:['Measure value from the customer\u2019s point of view and design offers that deliver it','Segment a market and judge how attractive each segment is','Build a strong value proposition for a brand','Capture and deliver value through pricing, communications and channels','Manage portfolios of brands and customers'],
+      assess:[['Case preparation, discussion and contribution to class learning','Throughout','15%',0],['Syndicate written assignment (groups of 4 to 5)','End of the study period','30%',0],['Syndicate presentation','End of the study period','5%',0],['Final assignment','End of the study period','50%',1]],
+      tips:['Watch the instructor\u2019s Closing the Loop video each week. It ties the topic to the student\u2019s own experience and the upcoming assessments.','Assessments start quickly, so getting a head start on the content helps.','Working well in the syndicate gets students more out of the subject.','Complete the self-paced activities in Canvas before each live class.'],
+      watch:[],
+      notes:['Marketing is a prerequisite for Strategic Management and Brand Management.'] },
+    { prog:'MBA', code:'BUSA90025', name:'Strategic Management', tier:'Tier 4', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
+      pre:'Business Essentials for Managers, plus Financial Accounting and Marketing.',
+      about:'Where an organisation should compete and how it wins there. Students use frameworks for industry and competitor analysis and competitive advantage, at business-unit and whole-of-organisation level, and see how functions work together to create an edge.',
+      outcomes:['Link strategy to marketing, operations, finance, people and innovation','Take a whole-of-organisation view of business and corporate strategy','Analyse a competitive environment and how advantage is built or lost','Recommend a strategic position based on that analysis'],
+      assess:[['Contribution to learning','Throughout','10%',0],['Syndicate assignment (groups of 4 to 5)','Weeks 1 to 5','40%',0],['Individual assignment (2,700 words)','Weeks 2 to 7','50%',1]],
+      tips:['Finish each week\u2019s content before the Thursday live class. Treat Thursday as the finish line for the week, not the start.','At the end of each week, jot down three to five points learned about strategy. It builds a bank of ideas for the assessments.','Choosing an organisation the student knows well makes the written work easier.','Office hours have been on Tuesday evenings.'],
+      watch:[],
+      notes:['Strategic Management is a prerequisite for Implementing Strategy and Mergers and Acquisitions.'] },
+    { prog:'MBA', code:'BUSA90126', name:'Implementing Strategy', tier:'Tier 5', cp:'12.5', hours:'170 hours in total: about 9 hours of live online classes and 16 hours of self-paced learning, with the rest on assessments.',
+      pre:'Business Essentials for Managers, 50 credit points of Tier 2 and 50 credit points of Tier 3, plus Strategic Management. Students should have finished Tiers 1 to 3.',
+      about:'Turning a strategy into results. Students test whether an organisation\u2019s structure and culture support its strategy, spot the barriers to implementation, and build a plan to carry it out and sustain an advantage.',
+      outcomes:['Develop a strategy implementation plan','Identify and analyse what gets in the way of implementation','Use tools that bring employees into the process','Work across organisational boundaries to get results'],
+      assess:[['Contribution to learning','Throughout','15%',0],['Syndicate assignment (groups of 4 to 5)','Weeks 2 to 6','40%',0],['Individual assignment (2,500 words)','Second half','45%',1]],
+      tips:['Students build a Strategy Implementation Plan around a real challenge at their own organisation, so it has value at work too.','The Plan in Progress activities are building blocks, and can go in as appendices to show how the thinking developed.','Live classes have been on Wednesday evenings, with office hours on Tuesday evenings.','Yellowdig is set up as the SIP Circle, a space to test ideas with peers.'],
+      watch:[],
+      notes:[] },
+    { prog:'MBA', code:'BUSA90560', name:'MBA Capstone', tier:'Tier 6', cp:'6.25', hours:'85 hours in total (a half subject). No standard live classes, but more office hours than other subjects.',
+      pre:'212.5 credit points completed (Tiers 1 to 5). It must be the last subject.',
+      about:'The whole MBA comes together in a multi-round business simulation. Syndicates run a company as its executive team, making strategic and cross-functional decisions and using data to drive performance.',
+      outcomes:['Combine knowledge from across the MBA to make strategic and operational decisions','Use numbers and other information to make evidence-based decisions','Judge business performance with financial and non-financial measures'],
+      assess:[['Simulation tutorial (about 8 hours)','Week 1','Hurdle, no weight',1],['Syndicate business plan (groups of 4 to 5)','Week 2','20%',0],['Syndicate performance report and presentation','Weeks 2 to 6','60%',0],['Individual simulation assessment (CompXm, about 11 hours)','End of the study period','20%',1]],
+      tips:['The simulation has 7 rounds, each one a year in the life of the company. Each round runs over 3 to 4 days and always includes a weekend.','A recorded live debrief of about 30 minutes follows each round.','It uses a set simulation, so students can\u2019t base it on their own organisation.','Syndicates should act like a board of directors and agree early what happens if someone misses a meeting.','The final live session in Week 7 is a celebration where syndicates see each other\u2019s presentations and the winner.'],
+      watch:['Not finishing the simulation tutorial in Week 1. Without it they can\u2019t take part.'],
+      notes:['There is no online Capstone in SP3 2027, because the in-person intensive runs then. Students who can\u2019t travel can take it online in SP4 2027, or in SP2 2027 with approval if their degree path allows.'] },
+    { prog:'MABA', code:'BUSA90567', name:'Analytics for Business Decisions', tier:'Tier 1', cp:'12.5', hours:'150 hours in total: 2 hours of lectures and 2 hours of tutorials each week.',
+      pre:'None. It is mainly for MABA students; anyone else needs approval through studentservices@mbs.edu.',
+      about:'Why good decisions are hard (a complex, uncertain world and strong human biases) and how to make better ones. Students build decision models such as decision trees, optimisation and simulation, and learn to spot and correct bias.',
+      outcomes:['Build and analyse decision models, including decision trees, optimisation and simulation','Recognise cognitive biases and how they distort judgement','Choose and apply ways to reduce bias','Design team processes that lead to good decisions'],
+      assess:[['Two individual assignments','Weeks 2 to 4','30%',0],['Practical individual assessment','Week 3','20%',0],['Final modelling project','Exam period','50%',1]],
+      tips:['Assessments are all individual.'],
+      watch:[],
+      notes:['A small number of MBS and University of Melbourne face-to-face students are enrolled in 2027. They are supported by Student Services, and it doesn\u2019t change anything for MABA students.'] },
+    { prog:'MABA', code:'BUSA90563', name:'Programming for Analytics', tier:'Tier 1', cp:'12.5', hours:'170 hours in total, with weekly lectures.', isNew:1,
+      pre:'None.',
+      about:'An introduction to Python for business analytics, built for students with little or no coding experience. Students learn to write and fix code, then use it to clean, analyse and present business data.',
+      outcomes:['Read, write and debug Python using core building blocks such as data types, control flow and functions','Write clear, documented programs of small to medium size','Clean, transform, analyse and visualise business data in Python','Explain how machine learning and AI are used in business analytics'],
+      assess:[['Coding assignment','Weeks 2 to 3','10%',0],['Group project (pairs)','Weeks 5 to 6','40%',0],['Final exam (2.5 hours)','Exam period','50%',1]],
+      tips:['No coding background is needed.'],
+      watch:[],
+      notes:['First run in SP1 2027.','The first MABA subject to trial the Respondus lockdown browser for secure assessment.','With Foundations of Data Analytics, it is a prerequisite for Advanced Business Analytics: Machine Learning.'] }
+  ];
+  let mbuProg = 'MBA';
+  try { mbuProg = sessionStorage.getItem('mbu-prog') || 'MBA'; } catch (e) {}
+
+  function mbuRender() {
+    const box = document.getElementById('mbu-body');
+    if (!box) return;
+    const bar = document.getElementById('mbu-tabs');
+    if (bar) bar.innerHTML = ['MBA', 'MABA'].map(function (p) {
+      const n = MBU_UNITS.filter(function (u) { return u.prog === p; }).length;
+      return '<button class="' + (p === mbuProg ? 'on' : '') + '" data-mbuprog="' + p + '">' + (p === 'MBA' ? 'MBA' : 'MABA') + ' <span class="mbu-n">' + n + '</span></button>';
+    }).join('');
+    const units = MBU_UNITS.filter(function (u) { return u.prog === mbuProg; });
+    const li = function (a) { return a.map(function (x) { return '<li>' + mbsEsc(x) + '</li>'; }).join(''); };
+    let h = '<div class="mbu-rules"><b>' + (mbuProg === 'MBA' ? 'MBA' : 'MABA') + ' rules</b><ul>' + li(MBU_RULES[mbuProg]) + '</ul></div>';
+    h += units.map(function (u) {
+      return '<details class="mbu-card">' +
+        '<summary><span class="mbu-code">' + mbsEsc(u.code) + '</span><span class="mbu-name">' + mbsEsc(u.name) + '</span>' +
+        '<span class="mbu-chip">' + mbsEsc(u.tier) + '</span><span class="mbu-chip">' + mbsEsc(u.cp) + ' CP</span>' +
+        (u.isNew ? '<span class="mbu-chip new">New</span>' : '') +
+        '</summary>' +
+        '<div class="mbu-in">' +
+        '<p class="mbu-about">' + mbsEsc(u.about) + '</p>' +
+        '<div class="mbu-grid">' +
+          '<div><h4>Prerequisites</h4><p>' + mbsEsc(u.pre) + '</p><h4>Time and format</h4><p>' + mbsEsc(u.hours) + '</p>' +
+          '<h4>Learning outcomes</h4><ul>' + li(u.outcomes) + '</ul></div>' +
+          '<div><h4>Assessments</h4><table class="mbu-tbl"><thead><tr><th>Task</th><th>When</th><th>Weight</th></tr></thead><tbody>' +
+            u.assess.map(function (a) { return '<tr><td>' + mbsEsc(a[0]) + (a[3] ? ' <span class="mbu-h">Hurdle</span>' : '') + '</td><td>' + mbsEsc(a[1]) + '</td><td>' + mbsEsc(a[2]) + '</td></tr>'; }).join('') +
+          '</tbody></table>' +
+          (u.tips.length ? '<h4>Tips for advisers</h4><ul>' + li(u.tips) + '</ul>' : '') +
+          (u.watch.length ? '<h4>Watch for</h4><ul>' + li(u.watch) + '</ul>' : '') +
+          (u.notes.length ? '<h4>Good to know</h4><ul>' + li(u.notes) + '</ul>' : '') +
+          '</div>' +
+        '</div>' +
+        '<a class="mbu-link" href="https://handbook.unimelb.edu.au/2027/subjects/' + u.code.toLowerCase() + '" target="_blank" rel="noopener">2027 Handbook page \u2197</a>' +
+        '</div></details>';
+    }).join('');
+    box.innerHTML = h;
+  }
+
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-mbuprog]');
+    if (!b) return;
+    mbuProg = b.dataset.mbuprog;
+    try { sessionStorage.setItem('mbu-prog', mbuProg); } catch (err) {}
+    mbuRender();
+  });
+
+  function mbuHeader() {
+    const sp = document.getElementById('mbu-sp');
+    if (sp) sp.textContent = MBU_SP.key;
+    const sub = document.getElementById('mbu-subline');
+    if (sub) sub.textContent = 'The units running in ' + MBU_SP.key + ' (' + MBU_SP.teach + '), from the MBS carousel, the 2027 University of Melbourne Handbook and the team\u2019s Loop notes. Census is ' + MBU_SP.census + ' and the last day to withdraw without a fail is ' + MBU_SP.wd + '. Click a unit to open it.';
+  }
+
+
   function mbsName(inst) {
+    const trb = document.querySelector('.tab-btn[data-tab="triage"]');
+    if (trb) trb.textContent = (inst === 'mbs') ? 'Unit Information' : 'Student Triage';
+    if (inst === 'mbs') { mbuHeader(); mbuRender(); }
     const n = INST_NAMES[inst] || INST_NAMES.unsw;
     const bar = document.querySelector(".top-bar");
     if (bar) bar.textContent = n.bar;
@@ -13807,7 +13988,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-24-02";
+  const HUB_BUILD = "2026-12-24-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
