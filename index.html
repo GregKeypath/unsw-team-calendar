@@ -952,7 +952,7 @@
 
     body[data-inst="mbs"] .unsw-logo .logo-sydney { letter-spacing:0.5px; }
     .inst-switch { display:inline-flex; margin-left:16px; background:rgba(0,0,0,0.16); border-radius:999px; padding:3px; gap:2px; }
-    .inst-switch button { border:none; background:none; color:rgba(255,255,255,0.72); font-family:inherit; font-size:0.66rem; font-weight:800; letter-spacing:0.5px; padding:4px 13px; border-radius:999px; cursor:pointer; }
+    .inst-switch button { border:none; background:none; color:#4b5563; font-family:inherit; font-size:0.66rem; font-weight:800; letter-spacing:0.5px; padding:4px 13px; border-radius:999px; cursor:pointer; }
     .inst-switch button.on { background:#fff; color:#16202b; }
 
     /* In MBS mode every tab shows only its MBS content. */
@@ -9402,7 +9402,13 @@ notes,
     progSel.addEventListener('change', () => {
       const prog = PLANNER_PROGRAMS[progSel.value];
       spSel.innerHTML = '';
-      if (!prog || prog.sps.length === 0) { spSel.innerHTML = '<option value="">— No current study periods —</option>'; renderPlanMap(); return; }
+      if (!prog || prog.sps.length === 0) {
+        spSel.innerHTML = '<option value="">— ' + (prog ? 'No current study periods' : 'Select program first') + ' —</option>';
+        document.getElementById('planner-qual').innerHTML = '<option value="">— Select level —</option>';
+        document.getElementById('planner-qual-group').style.display = 'none';
+        planData = {}; breakSPs = {};
+        renderPlanner(); renderPlanMap(); return;
+      }
       const _nowD = new Date();
       const _nowK = `${_nowD.getFullYear()}-${String(_nowD.getMonth()+1).padStart(2,'0')}-${String(_nowD.getDate()).padStart(2,'0')}`;
       const _nowWk = UNSW_WEEKS[_nowK];
@@ -9446,7 +9452,7 @@ notes,
         qualGrp.style.display = 'none';
       }
 
-      planData = {}; // Reset plan when program changes
+      planData = {}; breakSPs = {}; // Reset plan when program changes
       renderPlanner();
       renderPlanMap();
     });
@@ -9518,7 +9524,7 @@ notes,
       (_prVia.length ? '  UNSW list only the last course in the chain, so ' + _prVia.join(' and ') +
         ' is needed as well: it is a prerequisite of ' + _pr.needs.join(' and ') + '.' : '');
     const _prTag = (_pr && _pr.needs && _pr.needs.length)
-      ? '<span class="sp-unit-pre" title="' + _prTitle.replace(/"/g, '&quot;') + '">needs ' + _pr.needs.join(' + ') +
+      ? '<span class="sp-unit-pre" title="' + _prTitle.replace(/"/g, '&quot;') + '">needs ' + _pr.needs.join(' + ').replace(/\|/g, ' or ') +
           (_prVia.length ? '<i> + ' + _prVia.join(' + ') + ' first</i>' : '') + '</span>'
       : '';
     c.innerHTML = `<span class="sp-unit-cat">${catLabel}</span><span class="sp-unit-code">${code}</span> <span class="sp-unit-name">${name}</span>` + _prTag;
@@ -9721,7 +9727,7 @@ notes,
         ? breaches.map(function (b) {
             const via = prereqIndirect(b.code, b.sp).filter(function (x) { return b.missing.indexOf(x) > -1; });
             return '<div class=plan-warn>⚠️ <b>' + b.code + '</b> in ' + b.sp +
-              ' needs ' + b.missing.join(' and ') + ' first. Under the ' + b.year + ' rules.' +
+              ' needs ' + b.missing.join(' and ').replace(/\|/g, ' or ') + ' first. Under the ' + b.year + ' rules.' +
               (via.length ? ' ' + via.join(' and ') + ' is not listed against it, but sits behind the course that is.' : '') +
               '</div>';
           }).join('')
@@ -10140,7 +10146,7 @@ ${cardsHTML}
     "ZZBU5611": { "2026":{needs:[],programs:["8646","5646","7446"],text:"Enrolment is restricted to the Data Science programs (8646, 5646 and 7446)."}, "2027":{needs:[],programs:["8646","5646","7446","8513","5513"],text:"Enrolment is restricted to the Data Science programs (8646, 5646 and 7446) and Business Psychology (8513, 5513)."} },
     "ZZBU6008": { "2026":{needs:[],uoc:"36",text:"Maturity requirement: Students must have completed a minimum of 36 UOC to enrol in this course"}, "2027":{needs:[],uoc:"36",text:"Maturity requirement: Students must have completed a minimum of 36 UOC to enrol in this course"} },
     "ZZBU6404": { "2026":{needs:["ZZBU6501"],text:"Prerequisite: ZZBU6501 Introductory Data Analysis"}, "2027":{needs:["ZZBU6501"],text:"Prerequisite: ZZBU6501 Introductory Data Analysis"} },
-    "ZZBU6507": { "2026":{needs:["ZZBU6501","ZZSC9001"],text:"Prerequisite: ZZBU6501 or ZZSC9001"}, "2027":{needs:["ZZBU6501","ZZSC9001"],text:"Prerequisite: ZZBU6501 or ZZSC9001"} },
+    "ZZBU6507": { "2026":{needs:["ZZBU6501|ZZSC9001"],text:"Prerequisite: ZZBU6501 or ZZSC9001"}, "2027":{needs:["ZZBU6501|ZZSC9001"],text:"Prerequisite: ZZBU6501 or ZZSC9001"} },
     "ZZBU6509": { "2026":{needs:["ZZBU6501"],text:"ZZBU6501 Introductory Data Analysis"}, "2027":{needs:["ZZBU6501"],text:"ZZBU6501 Introductory Data Analysis"} },
     "ZZBU6511": { "2026":{needs:["ZZBU6501"],text:"Pre-requisite: ZZBU6501"}, "2027":{needs:["ZZBU6501"],text:"Pre-requisite: ZZBU6501"} },
     "ZZBU6512": { "2026":{needs:["ZZBU6501"],text:"ZZBU6501 Introductory Data Analysis"}, "2027":{needs:["ZZBU6501"],text:"ZZBU6501 Introductory Data Analysis"} },
@@ -10148,7 +10154,7 @@ ${cardsHTML}
     "ZZBU6601": { "2026":{needs:[],uoc:"36",programs:["8437"],text:"36UOC and enrolled in Master of Analytics (8437)"}, "2027":{needs:[],uoc:"36",programs:["8437"],text:"36UOC and enrolled in Master of Analytics (8437)"} },
     "ZZBU8505": { "2026":{needs:["ZZBU8504"],text:"Pre-requisite: ZZBU8504"} },
     "ZZBU8506": { "2026":{needs:["ZZBU8504"],text:"Prerequisite: ZZBU8504"} },
-    "ZZCA6510": { "2026":{needs:["ZZBU6501","ZZSC9001"],text:"Prerequisites ZZBU6501 or ZZSC9001"}, "2027":{needs:["ZZBU6501","ZZSC9001"],text:"Prerequisites ZZBU6501 or ZZSC9001"} },
+    "ZZCA6510": { "2026":{needs:["ZZBU6501|ZZSC9001"],text:"Prerequisites ZZBU6501 or ZZSC9001"}, "2027":{needs:["ZZBU6501|ZZSC9001"],text:"Prerequisites ZZBU6501 or ZZSC9001"} },
     "ZZCA9205": { "2026":{needs:["ZZEN9201"],text:"ZZEN9201"}, "2027":{needs:["ZZEN9201"],text:"ZZEN9201"} },
     "ZZCA9208": { "2026":{needs:[],uoc:"48",programs:["8649"],text:"Enrolment in 8649 and 48 UOC completed"}, "2027":{needs:[],uoc:"48",programs:["8649"],text:"Enrolment in 8649 and 48 UOC completed"} },
     "ZZCA9211": { "2026":{needs:["ZZEN9217"],text:"Prerequisite: ZZEN9217"}, "2027":{needs:["ZZEN9217"],text:"Prerequisite: ZZEN9217"} },
@@ -10234,7 +10240,7 @@ ${cardsHTML}
     Object.entries(planData).forEach(function (e) {
       if (spToSortKey(e[0]) < key) e[1].forEach(function (u) { done[u.code] = 1; });
     });
-    return chain.filter(function (n) { return !done[n]; });
+    return chain.filter(function (n) { return !n.split('|').some(function (x) { return done[x]; }); });
   }
 
   const CHG27_SRC = {
@@ -14020,7 +14026,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-27-01";
+  const HUB_BUILD = "2026-12-28-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
