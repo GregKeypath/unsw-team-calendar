@@ -3234,7 +3234,7 @@
 
     <div class="ov-hd">Pathways and overloading by program</div>
     <ul class="ov-list" style="margin-bottom:12px;">
-      <li><b>Moving up (IPT) rules from 10 December 2026:</b> these apply to every move between nested UNSW Online programs, for example Graduate Certificate to Graduate Diploma to Masters.</li>
+      <li><b>Moving up (IPT) rules from 10th December 2026:</b> these apply to every move between nested UNSW Online programs, for example Graduate Certificate to Graduate Diploma to Masters.</li>
       <li><b>18 UOC</b> completed at UNSW. Recognition of Prior Learning (RPL) does not count.</li>
       <li><b>Good Academic Standing</b> at the time of the application.</li>
       <li><b>WAM</b> only where the WAM column below lists one.</li>
@@ -3465,7 +3465,7 @@
             </td>
             <td>
               <span class="ov-pill no">Not permitted</span>
-              <span class="ov-crit">Confirmed 5 May 2026.</span>
+              <span class="ov-crit">Confirmed 5th May 2026.</span>
             </td>
           </tr>
 
@@ -4804,7 +4804,7 @@ Kind regards,</div>
     // Header label: "26 May – 20 Jun 2026"
     const endDate = new Date(startDate);
     endDate.setDate(startDate.getDate() + 25); // Friday of week 4
-    const fmtD = d => `${d.getDate()} ${MONTH_NAMES[d.getMonth()]}`;
+    const fmtD = d => `${hubOrd(d.getDate())} ${MONTH_NAMES[d.getMonth()]}`;
     const rangeLabel = startDate.getFullYear() === endDate.getFullYear()
       ? `${fmtD(startDate)} – ${fmtD(endDate)} ${endDate.getFullYear()}`
       : `${fmtD(startDate)} ${startDate.getFullYear()} – ${fmtD(endDate)} ${endDate.getFullYear()}`;
@@ -10041,7 +10041,7 @@ notes,
     const planSPs  = prog ? prog.sps.slice(startIdx, startIdx + count) : [];
     const title    = document.getElementById('plan-modal-title').textContent;
     const sub      = document.getElementById('plan-modal-sub').textContent;
-    const today    = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+    const today    = hubDay(new Date(), true, 'long');
 
     // Build grid HTML — only include SPs with units or breaks (skip empty)
     let gridHTML = '<div class="plan-export-grid">';
@@ -12389,6 +12389,16 @@ ${cardsHTML}
   function dpPad(n) { return String(n).padStart(2, '0'); }
   function dpIso(d) { return d.getFullYear() + '-' + dpPad(d.getMonth() + 1) + '-' + dpPad(d.getDate()); }
 
+  function hubOrd(n) {
+    const t = n % 100;
+    return n + (t > 10 && t < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th');
+  }
+
+  function hubDay(v, withYear, month) {
+    const d = new Date(v);
+    return hubOrd(d.getDate()) + ' ' + d.toLocaleDateString('en-AU', { month: month || 'short' }) + (withYear ? ' ' + d.getFullYear() : '');
+  }
+
   function dpMondayOf(d) {
     const x = new Date(d); x.setHours(0, 0, 0, 0);
     const g = x.getDay();
@@ -12401,7 +12411,7 @@ ${cardsHTML}
     const fri = new Date(mon); fri.setDate(mon.getDate() + 4);
     const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const same = mon.getMonth() === fri.getMonth();
-    return mon.getDate() + (same ? '' : ' ' + m[mon.getMonth()]) + ' to ' + fri.getDate() + ' ' + m[fri.getMonth()];
+    return hubOrd(mon.getDate()) + (same ? '' : ' ' + m[mon.getMonth()]) + ' to ' + hubOrd(fri.getDate()) + ' ' + m[fri.getMonth()];
   }
 
   function dpThisMonday() { return dpIso(dpMondayOf(new Date())); }
@@ -13201,6 +13211,7 @@ ${cardsHTML}
   const NB_PINS = { Leave:'📌', Process:'⚙️', Policy:'📋', 'Heads up':'📣', Win:'🎉', Event:'📅' };
 
   let nbNotices = {};
+  let nbReadyFor = '';
   let nbFilter = 'all';
   let nbEditId = null;
   let nbColour = 'yellow';
@@ -13283,7 +13294,7 @@ ${cardsHTML}
         '<b>' + done.length + ' of ' + NB_SSAS.length + '</b></div>' +
       '<div class="nb-ack-row">' + NB_SSAS.map(function (p) {
         const at = a[p];
-        const when = at ? new Date(at).toLocaleDateString("en-AU", { day: "numeric", month: "short" }) : "";
+        const when = at ? hubDay(at) : "";
         return '<button class="nb-ack-btn' + (at ? " on" : "") + '" data-nback="' + n.id + '|' + nbEsc(p) + '"' +
           (at ? ' title="Acknowledged ' + when + '. Click to undo."' : ' title="Tick when you have read this."') + '>' +
           (at ? "\u2713 " : "") + nbEsc(p) + '</button>';
@@ -13291,15 +13302,24 @@ ${cardsHTML}
   }
 
   async function nbLoad() {
+    const url = NB_DB_URL();
     try {
-      const res = await fetch(NB_DB_URL());
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const d = await res.json();
+      if (url !== NB_DB_URL()) return;
       nbNotices = (d && typeof d === 'object') ? d : {};
-    } catch(e) { console.error('Failed to load notices', e); }
+      nbReadyFor = url;
+    } catch(e) {
+      console.error('Failed to load notices', e);
+      if (url !== NB_DB_URL()) return;
+      if (nbReadyFor !== url) { nbNotices = {}; nbReadyFor = ''; }
+    }
     nbRender();
   }
 
   async function nbSave() {
+    if (nbReadyFor !== NB_DB_URL()) return;
     try {
       const res = await fetch(NB_DB_URL(), {
         method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(nbNotices)
@@ -13328,6 +13348,15 @@ ${cardsHTML}
   function nbRender() {
     const board = document.getElementById('nb-board');
     if (!board) return;
+    if (nbReadyFor !== NB_DB_URL()) {
+      board.innerHTML = '<div class="nb-empty">Could not load the board yet, so nothing can be changed here. It tries again every 20 seconds.</div>';
+      const late = document.getElementById('nb-chase');
+      if (late) late.innerHTML = '';
+      const down = document.getElementById('nb-board-old');
+      if (down) down.innerHTML = '';
+      nbBadge();
+      return;
+    }
 
     const fl = document.getElementById('nb-filters');
     const tags = ['all'].concat(NB_TAGS);
@@ -13383,7 +13412,7 @@ ${cardsHTML}
     {
       const body = nbFormat(n.body || '');
       const d = n.ts ? new Date(n.ts) : null;
-      const when = d ? d.toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' }) : '';
+      const when = d ? hubDay(d, true) : '';
       return '<div class="nb-note nb-c-' + (n.colour || 'yellow') +
         (n.pinned ? ' nb-pinned' : '') + (seen[n.id] || n.pinned === false ? '' : ' nb-unread') + '" data-nbid="' + n.id + '">' +
         '<span class="nb-pin">' + (NB_PINS[n.tag] || '📌') + '</span>' +
@@ -13599,6 +13628,7 @@ ${cardsHTML}
       document.getElementById('nb-save').addEventListener('click', () => {
         const title = document.getElementById('nb-f-title').value.trim();
         const body  = document.getElementById('nb-f-body').value.trim();
+        if (nbReadyFor !== NB_DB_URL()) { alert('The board has not loaded yet, so this cannot be saved. Leave this open and try again in 20 seconds.'); return; }
         if (!title && !body) { alert('Give it a title or some words.'); return; }
         const id = nbEditId || ('n' + Date.now());
         const prev = nbNotices[id] || {};
@@ -13615,8 +13645,11 @@ ${cardsHTML}
       });
 
       setInterval(() => {
-        fetch(NB_DB_URL()).then(r => r.json()).then(d => {
+        const url = NB_DB_URL();
+        fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+          if (url !== NB_DB_URL()) return;
           const next = (d && typeof d === 'object') ? d : {};
+          if (nbReadyFor !== url) { nbReadyFor = url; nbNotices = next; nbRender(); return; }
           if (JSON.stringify(next) !== JSON.stringify(nbNotices)) { nbNotices = next; nbRender(); }
         }).catch(() => {});
       }, 20000);
@@ -13664,7 +13697,7 @@ ${cardsHTML}
   function mbsWeekDate(label) {
     const n = mbsNow();
     if (!n || !n.mondays[label]) return "";
-    return n.mondays[label].toLocaleDateString("en-AU", { day: "numeric", month: "short" });
+    return hubDay(n.mondays[label]);
   }
 
   function mbsEsc(s) {
@@ -13987,7 +14020,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-24-05";
+  const HUB_BUILD = "2026-12-27-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -14347,7 +14380,7 @@ ${cardsHTML}
 
       const cmts = i.comments.map(function (c) {
         return '<div class="ai-cmt"><i>' + aiEsc(c.by || 'Unknown') + ' \u00b7 ' +
-          new Date(c.ts || 0).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) +
+          hubDay(c.ts || 0) +
           '</i>' + aiEsc(c.text) + '</div>';
       }).join('');
       const done = i.status === 'done';
@@ -14367,8 +14400,7 @@ ${cardsHTML}
         '<div class="ai-need">' + aiEsc(i.need) + '</div>' +
         '<div class="ai-foot" style="border:none; margin:0; padding:0; color:#9ca3af;">' +
           '<span>' + aiEsc(i.gate) +
-            (i.created ? ' · condition set ' + new Date(i.created + 'T00:00:00')
-              .toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) : '') +
+            (i.created ? ' · condition set ' + hubDay(i.created + 'T00:00:00', true) : '') +
           '</span>' +
           (i.letter ? '<button class="ai-more" data-ailetter="' + i.id + '">' +
             (aiOpen[i.id] ? 'Hide the letter wording' : 'Show the letter wording') + '</button>' : '') +
@@ -14377,7 +14409,7 @@ ${cardsHTML}
         '<div class="ai-who">' +
           (i.status === 'done' && i.closedBy
             ? 'Closed off by <b>' + aiEsc(i.closedBy) + '</b>' +
-              (i.closedAt ? ' on ' + new Date(i.closedAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : '')
+              (i.closedAt ? ' on ' + hubDay(i.closedAt) : '')
             : (i.assignee ? 'Assigned to <b>' + aiEsc(i.assignee) + '</b>' : '<span>Nobody assigned</span>')) +
           '<button data-aiclaim="' + i.id + '">' + (i.assignee ? 'Reassign' : 'Assign') + '</button>' +
           (i.assignee ? '<button data-aiclear="' + i.id + '">Clear</button>' : '') +
@@ -14708,7 +14740,7 @@ ${cardsHTML}
 
     list.innerHTML = items.map(i => {
       const st = CI_STATUS[i.status] || CI_STATUS.open;
-      const when = i.ts ? new Date(i.ts).toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' }) : '';
+      const when = i.ts ? hubDay(i.ts, true) : '';
       const done = i.status === 'resolved' || i.status === 'noissue';
       return '<div class="ci-card ' + st.cls + '">' +
         '<div class="ci-top">' +
@@ -14724,7 +14756,7 @@ ${cardsHTML}
         (i.notes ? '<div class="ci-notes">' + ciEsc(i.notes) + '</div>' : '') +
         (ciComments(i).length ? '<div class="ai-cmts">' + ciComments(i).map(c =>
           '<div class="ai-cmt"><i>' + ciEsc(c.by || 'Unknown') + ' · ' +
-          new Date(c.ts || 0).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) +
+          hubDay(c.ts || 0) +
           '</i>' + ciEsc(c.text) + '</div>').join('') + '</div>' : '') +
         (ciCmt[i.id] !== undefined
           ? '<div class="ai-cbox"><textarea data-cicdraft="' + i.id + '" rows="3" placeholder="Add a comment for the team">' +
