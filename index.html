@@ -9448,7 +9448,7 @@ notes,
         // Auto-select if only one level available
         if (progRules.levels.length === 1) qualSel.value = progRules.levels[0].code;
       plannerSyncCount();
-        qualGrp.style.display = 'block';
+        qualGrp.style.display = 'flex';
       } else {
         qualGrp.style.display = 'none';
       }
@@ -14037,7 +14037,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-28-02";
+  const HUB_BUILD = "2026-12-29-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
