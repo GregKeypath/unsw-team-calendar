@@ -1254,6 +1254,7 @@
     .nb-chase { font-size:0.72rem; color:#6b7280; background:#fffbeb; border:1px solid #fde68a;
       border-radius:8px; padding:8px 13px; margin-bottom:14px; line-height:1.5; }
     .nb-chase b { color:#92400e; }
+    .nb-chase:empty { display:none; }
     .nb-ack { margin-top:9px; padding-top:8px; border-top:1px dashed rgba(0,0,0,0.14); }
     .nb-ack-h { font-size:0.57rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;
       color:rgba(0,0,0,0.42); margin-bottom:5px; }
@@ -2193,7 +2194,7 @@
     .tr-gap-sp { margin-bottom:14px; }
     .tr-gap-sp-label { font-size:0.72rem; font-weight:700; color:#374151; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
     .tr-gap-sp-badge { background:#1e3a5f; color:#fff; font-size:0.6rem; font-weight:800; padding:2px 8px; border-radius:10px; }
-    .plan-drop-hint { font-size: 0.65rem; color: #d1d5db; text-align: center; padding: 12px 4px; font-style: italic; }
+    .plan-drop-hint { font-size: 0.65rem; color: #6b7280; text-align: center; padding: 12px 4px; font-style: italic; }
     .plan-col-body.drag-invalid { background: rgba(239,68,68,0.06); outline: 2px dashed #ef4444; }
     .plan-col-body.drag-invalid .plan-drop-hint { color: #fca5a5; }
     .plan-break-chip { display:inline-flex; align-items:center; gap:5px; background:#f3f4f6; border:2px dashed #9ca3af; border-radius:7px; padding:5px 11px; font-size:0.72rem; color:#6b7280; cursor:grab; user-select:none; white-space:nowrap; }
@@ -3102,7 +3103,7 @@
   <div class="mbs-only mbs-soon">
     <span class="tagline">MBS</span>
     <h3>Daily Schedule</h3>
-    <p>Works the same for any team. Tell me who the MBS advisers are and it can switch on.</p>
+    <p>Not set up for MBS yet. It needs the list of MBS advisers first.</p>
   </div>
   <div class="ds-wrap">
     <div class="dp-shell" id="dp-shell"></div>
@@ -9698,6 +9699,8 @@ notes,
     const startSP = document.getElementById('planner-sp').value;
 
     if (!progName) {
+      const oldWarn = document.getElementById('plan-prereq-warn');
+      if (oldWarn) oldWarn.innerHTML = '';
       scroll.innerHTML = '<div class="plan-empty-msg">Select a program above to start building your degree plan.</div>';
       return;
     }
@@ -9732,6 +9735,13 @@ notes,
               '</div>';
           }).join('')
         : '';
+      const outside = Object.keys(planData).filter(function (sp) { return (planData[sp] || []).length && planSPs.indexOf(sp) === -1; })
+        .sort(function (a, b) { return spToSortKey(a) - spToSortKey(b); });
+      if (outside.length) {
+        warnBox.innerHTML += '<div class=plan-warn>⚠️ Not shown or printed, because they sit outside the periods picked above: ' +
+          outside.map(function (sp) { return '<b>' + planData[sp].map(function (u) { return u.code; }).join(', ') + '</b> in ' + sp; }).join('; ') +
+          '. Change the starting study period or periods to show to see them.</div>';
+      }
     }
 
     planSPs.forEach(sp => {
@@ -9968,7 +9978,7 @@ notes,
     let startIdx = prog ? prog.sps.indexOf(startSP) : -1;
     if (startIdx === -1) startIdx = 0;
     const planSPs = prog ? prog.sps.slice(startIdx, startIdx + count) : [];
-    const totalUnits = Object.values(planData).flat().length;
+    const totalUnits = planSPs.reduce((n, sp) => n + (planData[sp] || []).length, 0);
 
     document.getElementById('plan-modal-title').textContent = `Degree Path Plan: ${progName || 'Unknown Program'}`;
     document.getElementById('plan-modal-sub').textContent   = `${planSPs.length} study periods · ${totalUnits} unit${totalUnits !== 1 ? 's' : ''} planned`;
@@ -10961,6 +10971,7 @@ ${cardsHTML}
 
       // Level dropdown
       levelSel.innerHTML = '<option value="">— Select Level —</option>';
+      document.getElementById('tr-planner-empty-sps').value = '';
       ruleBox.style.display = 'none';
       if (rules) {
         rules.levels.forEach(lv => {
@@ -11369,7 +11380,7 @@ ${cardsHTML}
       const goals      = Array.from(document.querySelectorAll('#tr-goals input:checked')).map(cb => cb.value);
       const output     = document.getElementById('tr-output');
 
-      if (!progName) { alert('Please select a program first.'); return; }
+      if (!progName) { output.innerHTML = '<div class="tr-no-results">Select a program first, then click Find Best Electives.</div>'; return; }
 
       // Look up level rules
       const progRules = PROGRAM_RULES[progName];
@@ -14026,7 +14037,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-28-01";
+  const HUB_BUILD = "2026-12-28-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
