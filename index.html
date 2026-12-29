@@ -2371,7 +2371,7 @@
     .aa-navbtn { padding:8px 16px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.8rem; font-weight:700; cursor:pointer; font-family:inherit; color:#6b7280; transition:all .12s; }
     .aa-navbtn:hover { border-color:#1e3a5f; color:#1e3a5f; }
     .aa-navbtn.active { border-color:#1e3a5f; background:#1e3a5f; color:#fff; }
-    .mbdr-wrap { max-width:1100px; }
+    .mbdr-wrap { padding:18px 22px 50px; max-width:1100px; }
     .mbdr-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
     .mbdr-head h2 { margin:0; font-size:1.3rem; color:#1e3a5f; }
     .mbdr-head select { border:1.5px solid #e5e7eb; border-radius:8px; padding:7px 10px; font-family:inherit; font-size:0.82rem; }
@@ -2383,7 +2383,7 @@
     .mbdr-chip.a { background:#fef3c7; color:#92400e; }
     .mbdr-chip.o { background:#ffedd5; color:#9a3412; }
     .mbdr-chip.r { background:#fee2e2; color:#991b1b; }
-    .mbdr-chip.none { background:#f3f4f6; color:#9ca3af; }
+    .mbdr-chip.none { background:#f3f4f6; color:#6b7280; }
     .mbdr-chip.sus { outline:2px dashed #f59e0b; outline-offset:1px; }
     .mbdr-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:12px 16px; margin-bottom:10px; }
     .mbdr-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -2393,11 +2393,13 @@
     .mbdr-hist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:8px; font-size:0.74rem; }
     .mbdr-hist > b { font-size:0.66rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; width:100%; }
     .mbdr-h i { font-style:normal; color:#6b7280; margin-right:4px; }
+    .mbdr-h .mbdr-chip.sus { margin-left:3px; }
     .mbdr-why { margin-top:8px; font-size:0.8rem; }
     .mbdr-why summary { cursor:pointer; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; }
     .mbdr-why ul { margin:6px 0 0; padding-left:18px; line-height:1.5; }
     .mbdr-warn { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:9px 13px; font-size:0.8rem; margin-bottom:12px; }
-    .mcs-wrap { max-width:1200px; }
+    .mcs-wrap { padding:18px 22px 50px; max-width:1200px; }
+    .mcs-wrap .mbs-subtabs { padding:0; }
     .mcs-head h2 { margin:0 0 4px; font-size:1.3rem; color:#1e3a5f; }
     .mcs-sub { font-size:0.8rem; color:#6b7280; margin:0 0 14px; }
     .mcs-awards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:14px 0; }
@@ -14730,7 +14732,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-29-07";
+  const HUB_BUILD = "2026-12-30-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -15483,7 +15485,7 @@ ${cardsHTML}
               (ciCloseBox[i.id].to === 'noissue' ? 'Marking this as not an issue' : 'Marking this resolved') + '</div>' +
               '<label class="hub-lbl">Signed off by</label>' + hubNameField() +
               '<label class="hub-lbl">What happened? <i>optional</i></label>' +
-              '<textarea data-ciclnote="' + i.id + '" rows="2" placeholder="For example, UNSW updated the carousel">' +
+              '<textarea data-ciclnote="' + i.id + '" rows="2" placeholder="For example, ' + ciPart() + ' updated the carousel">' +
               ciEsc(ciCloseBox[i.id].note || '') + '</textarea><div class="ai-cbox-acts">' +
               '<button class="go" data-ciclok="' + i.id + '">' +
               (ciCloseBox[i.id].to === 'noissue' ? 'Not an issue' : 'Mark resolved') + '</button>' +
@@ -15768,7 +15770,7 @@ ${cardsHTML}
           (info.prog ? '<span class="mbu-chip">' + mbsEsc(info.prog + (info.tier ? ', ' + info.tier : '')) + '</span>' : '') +
           '<span class="mbdr-rate">' + mbdrChip(r[1], true, !!MBDR_SUSPECT[mbdrSp]) + '</span></div>' +
         (r[2] != null ? '<div class="mbdr-last">Drop rate the last time it ran: <b>' + r[2] + '%</b></div>' : '') +
-        (hist.length ? '<div class="mbdr-hist"><b>Rate going into earlier study periods</b>' + hist.join('') + '</div>' : '') +
+        (hist.length ? '<div class="mbdr-hist"><b>Rate going into other study periods</b>' + hist.join('') + '</div>' : '') +
         (u && (u.watch || []).length ? '<details class="mbdr-why"><summary>Watch for, from Unit Information</summary><ul>' + u.watch.map(function (w) { return '<li>' + mbsEsc(w) + '</li>'; }).join('') + '</ul></details>' : '') +
         '</div>';
     }).join('');
