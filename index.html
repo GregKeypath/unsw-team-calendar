@@ -2371,6 +2371,34 @@
     .aa-navbtn { padding:8px 16px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.8rem; font-weight:700; cursor:pointer; font-family:inherit; color:#6b7280; transition:all .12s; }
     .aa-navbtn:hover { border-color:#1e3a5f; color:#1e3a5f; }
     .aa-navbtn.active { border-color:#1e3a5f; background:#1e3a5f; color:#fff; }
+    .mcs-wrap { max-width:1200px; }
+    .mcs-head h2 { margin:0 0 4px; font-size:1.3rem; color:#1e3a5f; }
+    .mcs-sub { font-size:0.8rem; color:#6b7280; margin:0 0 14px; }
+    .mcs-awards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:14px 0; }
+    .mcs-award { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 14px; }
+    .mcs-award b { display:block; font-size:0.84rem; color:#1e3a5f; }
+    .mcs-award span { display:inline-block; font-size:0.68rem; font-weight:800; color:#6b7280; background:#f3f4f6; border-radius:10px; padding:1px 8px; margin:4px 0; }
+    .mcs-award p { margin:4px 0 0; font-size:0.78rem; color:#374151; line-height:1.45; }
+    .mcs-box { background:#f8fafc; border:1px solid #e5e7eb; border-radius:10px; padding:10px 16px; margin-bottom:14px; }
+    .mcs-box b { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7280; }
+    .mcs-box ul { margin:6px 0 0; padding-left:18px; line-height:1.55; font-size:0.82rem; }
+    .mcs-tbl { width:100%; border-collapse:collapse; background:#fff; font-size:0.8rem; border:1px solid #e5e7eb; }
+    .mcs-tbl th { text-align:left; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; background:#f9fafb; padding:8px 10px; border-bottom:1px solid #e5e7eb; }
+    .mcs-tbl td { padding:8px 10px; border-bottom:1px solid #f1f3f6; vertical-align:top; color:#1f2937; }
+    .mcs-band td { background:#eef2f7; font-weight:800; color:#1e3a5f; font-size:0.74rem; }
+    .mcs-code { font-weight:800; color:#1e3a5f; }
+    .mcs-note { display:block; font-size:0.72rem; color:#6b7280; margin-top:2px; }
+    .mcs-none { color:#9ca3af; }
+    .mcs-foot { font-size:0.72rem; color:#6b7280; margin-top:8px; }
+    .mcs-proc { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; margin:14px 0; }
+    .mcs-pi { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 14px; }
+    .mcs-pi b { font-size:0.84rem; color:#1e3a5f; }
+    .mcs-pi p { margin:4px 0 6px; font-size:0.8rem; color:#374151; line-height:1.5; }
+    .mcs-pi a, .mcs-lk b { color:#1d4ed8; font-size:0.78rem; font-weight:700; text-decoration:none; }
+    .mcs-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px; margin:14px 0; }
+    .mcs-lk { display:block; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:9px 13px; text-decoration:none; }
+    .mcs-lk:hover { border-color:#1e3a5f; }
+    .mcs-lk span { display:block; font-size:0.74rem; color:#6b7280; margin-top:2px; }
     .ca-search { margin-bottom:14px; max-width:440px; }
     .ca-item { margin-bottom:12px; }
     .ca-q { font-size:0.9rem; font-weight:800; color:#1e3a5f; display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
@@ -3197,12 +3225,7 @@
 </div>
 <!-- Carousel and DP Issues tab -->
 <div class="tab-panel" id="tab-issues">
-  <div class="mbs-only mbs-soon">
-    <span class="tagline">MBS</span>
-    <h3>Carousel and DP Issues</h3>
-    <p>Ready for MBS issues whenever the team starts logging them.</p>
-  </div>
-  <div class="ci-wrap">
+  <div class="ci-wrap inst-both">
     <div class="ci-head">
       <h2>🔎 Carousel and DP Issues</h2>
       <button class="ci-add" id="ci-add">+ Log an issue</button>
@@ -3243,10 +3266,10 @@
 </div>
 <!-- Program Cheat Sheet tab -->
 <div class="tab-panel" id="tab-overload">
-  <div class="mbs-only mbs-soon">
-    <span class="tagline">MBS</span>
-    <h3>Program Cheat Sheet</h3>
-    <p>MBS runs its own enrolment rules. Nothing on this page applies there.</p>
+  <div class="mbs-only mcs-wrap">
+    <div class="mcs-head"><h2>🎓 Program Cheat Sheet</h2><p class="mcs-sub">MBA and MABA structures, progression rules and the forms to use, from the MBS carousel course rules and our checked processes. Check here before advising.</p></div>
+    <div class="mbs-subtabs" id="mcs-tabs"></div>
+    <div id="mcs-body"></div>
   </div>
   <div class="ov-wrap">
     <div class="ov-head">
@@ -14661,6 +14684,8 @@ ${cardsHTML}
     // Notices are still per institution.
     try { nbLoad(); } catch (e) {}
     try { aaInstChanged(); } catch (e) {}
+    try { ciSwitch(); } catch (e) {}
+    try { if (inst === 'mbs') mcsRender(); } catch (e) {}
     try { if (typeof loadKanban === "function") {
       activeKanbanSchool = (inst === "mbs") ? "MBS" : "UNSW";
       loadKanban();
@@ -14678,7 +14703,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-29-05";
+  const HUB_BUILD = "2026-12-29-06";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -15315,9 +15340,11 @@ ${cardsHTML}
   let ciReady = false;
   async function ciLoad() {
     try {
-      const r = await fetch(CI_DB);
+      const db = ciDb();
+      const r = await fetch(db);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const d = await r.json();
+      if (db !== ciDb()) return;
       ciItems = (d && typeof d === 'object') ? d : {};
       ciReady = true;
     } catch (e) {}
@@ -15326,13 +15353,14 @@ ${cardsHTML}
 
   async function ciSave() {
     try {
-      await fetch(CI_DB, { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(ciItems) });
+      await fetch(ciDb(), { method:'PUT', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(ciItems) });
     } catch (e) {}
   }
 
   function ciRender() {
     const list = document.getElementById('ci-list');
     if (!list) return;
+    ciLabels();
     if (!ciReady) { list.innerHTML = '<div class="ci-empty">Could not load the list yet, so nothing can be changed here. It tries again every 25 seconds.</div>'; return; }
 
     const all = Object.keys(ciItems).map(k => Object.assign({ id:k }, ciItems[k]));
@@ -15344,12 +15372,12 @@ ${cardsHTML}
     const stats = document.getElementById('ci-stats');
     if (stats) stats.innerHTML =
       '<div class="ci-stat"><b>' + (counts.open + counts.unsw + counts.sdit) + '</b><span>Still open</span></div>' +
-      '<div class="ci-stat"><b>' + counts.unsw + '</b><span>With UNSW</span></div>' +
+      '<div class="ci-stat"><b>' + counts.unsw + '</b><span>With ' + ciPart() + '</span></div>' +
       '<div class="ci-stat"><b>' + counts.sdit + '</b><span>With SDIT</span></div>' +
       '<div class="ci-stat"><b>' + counts.resolved + '</b><span>Resolved</span></div>' +
       '<div class="ci-stat"><b>' + all.length + '</b><span>Logged</span></div>';
 
-    const tabs = [['live','Still open'],['open','Open'],['unsw','With UNSW'],['sdit','With SDIT'],['resolved','Resolved'],['noissue','Not an issue'],['all','Everything']];
+    const tabs = [['live','Still open'],['open','Open'],['unsw','With ' + ciPart()],['sdit','With SDIT'],['resolved','Resolved'],['noissue','Not an issue'],['all','Everything']];
     const fl = document.getElementById('ci-filters');
     if (fl) fl.innerHTML = tabs.map(t =>
       '<button class="ci-fbtn' + (ciFilter === t[0] ? ' active' : '') + '" data-cif="' + t[0] + '">' + t[1] + '</button>').join('');
@@ -15441,7 +15469,7 @@ ${cardsHTML}
             '<button data-cicmt="' + i.id + '">Comment</button>' +
             (done ? '' : '<button' + (i.status === 'unsw' ? ' class="on" title="Click again to set back to Open"' : '') +
               ' data-cistat="' + i.id + '|' + (i.status === 'unsw' ? 'open' : 'unsw') + '">' +
-              (i.status === 'unsw' ? '✓ With UNSW' : 'With UNSW') + '</button>') +
+              (i.status === 'unsw' ? '✓ With ' + ciPart() : 'With ' + ciPart()) + '</button>') +
             (done ? '' : '<button' + (i.status === 'sdit' ? ' class="on" title="Click again to set back to Open"' : '') +
               ' data-cistat="' + i.id + '|' + (i.status === 'sdit' ? 'open' : 'sdit') + '">' +
               (i.status === 'sdit' ? '✓ With SDIT' : 'With SDIT') + '</button>') +
@@ -15489,7 +15517,8 @@ ${cardsHTML}
     ciEditId = id;
     const dl = document.getElementById('ci-progs');
     if (dl) {
-      const known = (typeof PLANNER_PROGRAMS !== 'undefined') ? Object.keys(PLANNER_PROGRAMS) : [];
+      ciLabels();
+      const known = isMbs() ? ['MBA', 'MABA'] : (typeof PLANNER_PROGRAMS !== 'undefined') ? Object.keys(PLANNER_PROGRAMS) : [];
       const used = Object.values(ciItems).map(x => x.program).filter(Boolean);
       dl.innerHTML = [...new Set(known.concat(used))].sort()
         .map(p => '<option value="' + ciEsc(p) + '"></option>').join('');
@@ -15508,6 +15537,170 @@ ${cardsHTML}
     document.getElementById('ci-overlay').classList.add('open');
   }
   function ciClose() { document.getElementById('ci-overlay').classList.remove('open'); ciEditId = null; }
+
+  const MCS_ALL = 'PC GC GD MBA';
+  const MCS_MBA = [
+    { tier:'Tier 1', rows:[
+      ['BUSA90556','Business Essentials for Managers','12.5',MCS_ALL,'None','','Always the first subject in every award.'] ]},
+    { tier:'Tier 2', rows:[
+      ['BUSA90003','Financial Accounting','12.5',MCS_ALL,'Business Essentials for Managers','',''],
+      ['BUSA90557','Leadership in a Changing World','6.25',MCS_ALL,'Business Essentials for Managers','',''],
+      ['BUSA90558','Ethics for Managers','6.25',MCS_ALL,'Business Essentials for Managers','',''],
+      ['BUSA90059','Data Analytics for Decision Making','12.5',MCS_ALL,'Business Essentials for Managers','',''],
+      ['BUSA90225','Managing People','12.5',MCS_ALL,'Business Essentials for Managers','',''] ]},
+    { tier:'Tier 3', rows:[
+      ['BUSA90246','Marketing','12.5',MCS_ALL,'Business Essentials for Managers and 50 CP of Tier 2','','Professional and Graduate Certificate students do not need the 50 CP of Tier 2.'],
+      ['BUSA90195','Managerial Economics','12.5',MCS_ALL,'Business Essentials for Managers and 50 CP of Tier 2','Data Analytics for Decision Making','Professional and Graduate Certificate students do not need the 50 CP of Tier 2.'],
+      ['BUSA90095','Finance','12.5','GD MBA','Business Essentials for Managers and 50 CP of Tier 2','Data Analytics for Decision Making',''],
+      ['BUSA90229','Operations','12.5','GD MBA','Business Essentials for Managers and 50 CP of Tier 2','Data Analytics for Decision Making',''] ]},
+    { tier:'Tier 4', rows:[
+      ['BUSA90025','Strategic Management','12.5','GD MBA','Business Essentials for Managers','Financial Accounting and Marketing',''],
+      ['BUSA90559','Leading Sustainability with Data and AI','12.5','MBA','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','Data Analytics for Decision Making',''],
+      ['BUSA90016','Brand Management','12.5','MBA, advanced','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','Marketing',''],
+      ['BUSA90276','Negotiations','12.5','MBA, advanced','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','',''] ]},
+    { tier:'Tier 5', rows:[
+      ['BUSA90126','Implementing Strategy','12.5','MBA, advanced','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','Strategic Management','Should have finished Tiers 1 to 3.'],
+      ['BUSA90575','Managing in a Global Environment','12.5','MBA, advanced','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','','Should have finished Tiers 1 to 3.'],
+      ['BUSA90576','Applied Business Modelling','12.5','MBA, advanced','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','Data Analytics for Decision Making and Leading Sustainability with Data and AI','Should have finished Tiers 1 to 3.'],
+      ['BUSA90272','Mergers and Acquisitions','12.5','MBA, advanced','Business Essentials for Managers, 50 CP of Tier 2 and 50 CP of Tier 3','Finance and Strategic Management','Should have finished Tiers 1 to 3.'] ]},
+    { tier:'Tier 6', rows:[
+      ['BUSA90560','MBA Capstone','6.25','MBA','212.5 CP completed (Tiers 1 to 5)','','Always the last subject in the MBA.'] ]}
+  ];
+  const MCS_MBA_AWARDS = [
+    ['Professional Certificate in Business Administration','25 CP','Business Essentials for Managers, plus 12.5 CP from Core Part One.'],
+    ['Graduate Certificate in Business Administration','50 CP','Business Essentials for Managers, plus 37.5 CP from Core Part One.'],
+    ['Graduate Diploma in Business Administration','112.5 CP','Business Essentials for Managers, plus 75 CP from Core Part One and 25 CP from Finance, Operations or Strategic Management (Strategic Management needs Financial Accounting and Marketing).'],
+    ['Master of Business Administration','218.75 CP','Business Essentials for Managers, all of Core Part One, all of Core Part Two (including the Capstone) and 6 advanced subjects.']
+  ];
+  const MCS_MBA_RULES = [
+    'Business Essentials for Managers is always the first subject.',
+    'Students finish every subject in a tier before moving to the next tier.',
+    'The only exception is a student with no subject left in their tier because of earlier leave. They can ask for a subject from the next tier on the Manual Enrolment Form. Academic prerequisites still apply.',
+    'Advanced subjects (electives) need 112.5 CP completed first.',
+    'The MBA Capstone is the last subject and needs 212.5 CP completed.',
+    'Core Part One: Business Essentials for Managers, Financial Accounting, Leadership in a Changing World, Ethics for Managers, Data Analytics for Decision Making, Managing People, Marketing and Managerial Economics (87.5 CP).',
+    'Core Part Two: Operations, Finance, Strategic Management, Leading Sustainability with Data and AI and the MBA Capstone (56.25 CP).'
+  ];
+  const MCS_MABA = [
+    { tier:'Tier 1 (Graduate Certificate level)', rows:[
+      ['BUSA90578','Foundations of Data Analytics','12.5','GC GD MA','None',''],
+      ['BUSA90567','Analytics for Business Decisions','12.5','GC GD MA','None',''],
+      ['BUSA90566','Data Visualisation for Analytics','12.5','GC GD MA','None',''],
+      ['BUSA90577','AI and Ethics in Analytics','12.5','GC GD MA','None',''],
+      ['BUSA90564','Data Platforms for Analytics','12.5','GC GD MA','None',''],
+      ['BUSA90563','Programming for Analytics','12.5','GC GD MA','None',''] ]},
+    { tier:'Tier 2 (Graduate Diploma level)', rows:[
+      ['BUSA90565','Modelling and Predictive Analytics','12.5','GD MA','Foundations of Data Analytics',''],
+      ['BUSA90568','Advanced Business Analytics: Machine Learning','12.5','GD MA','Foundations of Data Analytics and Programming for Analytics',''] ]}
+  ];
+  const MCS_MABA_AWARDS = [
+    ['Graduate Certificate in Applied Business Analytics','4 subjects','Any 4 of the 6 Tier 1 subjects.'],
+    ['Graduate Diploma in Applied Business Analytics','8 subjects','All 6 Tier 1 subjects and both Tier 2 subjects.'],
+    ['Master of Applied Business Analytics','Tiers 1 and 2, a stream, then the Capstone','After Tiers 1 and 2: both subjects of the Flex stream or of one specialisation, then the 25 CP Capstone last.']
+  ];
+  const MCS_MABA_STREAMS = [
+    ['Flex','Two electives: any subject available at that point from the MBS Online MBA. The elective and the new applied analytics subject can be done in either order.'],
+    ['Finance specialisation','Finance, then Applied Investment Analytics (Finance is its prerequisite).'],
+    ['Marketing specialisation','Marketing, then Applied Marketing Analytics (Marketing is its prerequisite).'],
+    ['Supply Chain specialisation','Operations, then Applied Supply Chain Analytics (Operations is its prerequisite). The order follows the Online MBA carousel.']
+  ];
+  const MCS_MABA_RULES = [
+    'Students finish all Tier 1 subjects before Tier 2, and all Tier 2 subjects before the Masters level.',
+    'Under the standard study plan, subjects in a tier are taken in the order they are offered.',
+    'Students doing the full Masters take the Capstone as their final subject.',
+    'Analytics for Business Decisions is mainly for MABA students. Anyone else needs approval through studentservices@mbs.edu.'
+  ];
+  const MCS_PROCESS = [
+    ['Moving up an award','Professional Certificate to Graduate Certificate, or Graduate Certificate to MBA: the student submits the Articulation form.','Articulation form'],
+    ['Portal says prerequisites are not met','If they have been met, the student submits the Manual Enrolment Form and we confirm once it is approved. Submissions land in the Smartsheet, not an inbox.','Manual Enrolment Form'],
+    ['Two subjects in one study period','The student submits the Overload request form. Face to face elective places go to on-campus students first, need Student Services acceptance, and the student must attend every listed day at the Carlton campus.','Overload request form'],
+    ['Leave of Absence','A last resort. Ask why the student cannot study first, then use the form if leave is still right.','Leave of Absence form'],
+    ['Special consideration','The first recommendation for a late or missed submission. Runs through MBS, not the University of Melbourne. The student applies through the Student forms page in MBS HQ with supporting documents (for illness, the Health Professional Report from their doctor), due by 5pm on the fourth working day after the due date. They should still submit the assessment while they wait.','Student forms (MBS HQ)'],
+    ['Withdrawing from a subject','Before census to avoid fees and a fail.','Subject withdrawal'],
+    ['Leaving the course','Withdraw from subjects first. The adviser sends the form, the student emails it to current-student@online.mbs.edu, we forward it to studentservices@mbs.edu, and Student Services confirm.','Course withdrawal'],
+    ['Marks and feedback','Our team cannot see grades. Questions go to the subject\u2019s Lead Instructor. Canvas marks are raw and unscaled; official results are in my.unimelb. A results review is requested within 10 business days of results.','Grade Distribution Policy (MBS HQ)'],
+    ['Fee remission','For a fail or late withdrawal caused by circumstances beyond the student\u2019s control, with the full impact on or after census. Third party documents, wait for the final grade, apply within 12 months. No fixed processing time, so never quote one. An approved remission turns a fail into a WD.','Fee remission'],
+    ['Invoices','We cannot send them. They come to the student\u2019s email or my.unimelb, or from sa-fees@unimelb.edu.au.','my.unimelb'],
+    ['Assessment sent by email','We cannot accept it. An emailed file is not a submission.','']
+  ];
+  let mcsSec = 'mba';
+  try { mcsSec = sessionStorage.getItem('mcs-sec') || 'mba'; } catch (e) {}
+
+  function mcsLink(name) {
+    const l = MBS_EA_LINKS.find(function (x) { return x.name === name; });
+    return l ? '<a href="' + l.url + '" target="_blank" rel="noopener">' + mbsEsc(l.name) + ' \u2197</a>' : '';
+  }
+
+  function mcsRender() {
+    const bar = document.getElementById('mcs-tabs');
+    const box = document.getElementById('mcs-body');
+    if (!bar || !box) return;
+    const secs = [['mba','MBA'],['maba','MABA'],['rules','Rules and forms'],['links','Key links']];
+    if (!secs.some(function (s) { return s[0] === mcsSec; })) mcsSec = 'mba';
+    bar.innerHTML = secs.map(function (s) { return '<button class="' + (s[0] === mcsSec ? 'on' : '') + '" data-mcssec="' + s[0] + '">' + s[1] + '</button>'; }).join('');
+    const li = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + mbsEsc(x) + '</li>'; }).join('') + '</ul>'; };
+    const awards = function (a) { return '<div class="mcs-awards">' + a.map(function (x) { return '<div class="mcs-award"><b>' + mbsEsc(x[0]) + '</b><span>' + mbsEsc(x[1]) + '</span><p>' + mbsEsc(x[2]) + '</p></div>'; }).join('') + '</div>'; };
+    let h = '';
+    if (mcsSec === 'mba') {
+      h += awards(MCS_MBA_AWARDS) + '<div class="mcs-box"><b>MBA rules</b>' + li(MCS_MBA_RULES) + '</div>';
+      h += '<table class="mcs-tbl"><thead><tr><th>Subject</th><th>CP</th><th>Counts towards</th><th>Progression rule</th><th>Academic prerequisite</th></tr></thead><tbody>' +
+        MCS_MBA.map(function (t) {
+          return '<tr class="mcs-band"><td colspan="5">' + t.tier + '</td></tr>' + t.rows.map(function (r) {
+            return '<tr><td><span class="mcs-code">' + r[0] + '</span> ' + mbsEsc(r[1]) + (r[6] ? '<span class="mcs-note">' + mbsEsc(r[6]) + '</span>' : '') + '</td><td>' + r[2] + '</td><td>' + mbsEsc(r[3]) + '</td><td>' + mbsEsc(r[4]) + '</td><td>' + (r[5] ? mbsEsc(r[5]) : '<span class="mcs-none">None</span>') + '</td></tr>';
+          }).join('');
+        }).join('') + '</tbody></table>';
+    } else if (mcsSec === 'maba') {
+      h += awards(MCS_MABA_AWARDS) + '<div class="mcs-box"><b>MABA rules</b>' + li(MCS_MABA_RULES) + '</div>';
+      h += '<table class="mcs-tbl"><thead><tr><th>Subject</th><th>CP</th><th>Counts towards</th><th>Academic prerequisite</th></tr></thead><tbody>' +
+        MCS_MABA.map(function (t) {
+          return '<tr class="mcs-band"><td colspan="4">' + t.tier + '</td></tr>' + t.rows.map(function (r) {
+            return '<tr><td><span class="mcs-code">' + r[0] + '</span> ' + mbsEsc(r[1]) + '</td><td>' + r[2] + '</td><td>' + mbsEsc(r[3]) + '</td><td>' + (r[4] === 'None' ? '<span class="mcs-none">None</span>' : mbsEsc(r[4])) + '</td></tr>';
+          }).join('');
+        }).join('') + '<tr class="mcs-band"><td colspan="4">Masters level: one stream, then the Capstone</td></tr>' +
+        MCS_MABA_STREAMS.map(function (s) { return '<tr><td><b>' + mbsEsc(s[0]) + '</b></td><td colspan="3">' + mbsEsc(s[1]) + '</td></tr>'; }).join('') +
+        '<tr><td><b>Capstone</b></td><td>25</td><td>MA</td><td>Tiers 1 and 2 and a stream. Always the last subject.</td></tr>' +
+        '</tbody></table><p class="mcs-foot">GC, GD and MA are the Graduate Certificate, Graduate Diploma and Master of Applied Business Analytics.</p>';
+    } else if (mcsSec === 'rules') {
+      h += '<div class="mcs-proc">' + MCS_PROCESS.map(function (p) {
+        return '<div class="mcs-pi"><b>' + mbsEsc(p[0]) + '</b><p>' + mbsEsc(p[1]) + '</p>' + (p[2] ? mcsLink(p[2]) : '') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="mcs-box"><b>Contacts</b><ul><li>Team: 1300 997 115, current-student@online.mbs.edu</li><li>Student Services: studentservices@mbs.edu</li><li>Fees: sa-fees@unimelb.edu.au</li></ul></div>';
+    } else {
+      h += '<div class="mcs-links">' + MBS_EA_LINKS.map(function (l) {
+        return '<a class="mcs-lk" href="' + l.url + '" target="_blank" rel="noopener"><b>' + mbsEsc(l.name) + ' \u2197</b><span>' + mbsEsc(l.when) + '</span></a>';
+      }).join('') + '</div>';
+    }
+    box.innerHTML = h;
+  }
+
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-mcssec]');
+    if (!b) return;
+    mcsSec = b.dataset.mcssec;
+    try { sessionStorage.setItem('mcs-sec', mcsSec); } catch (err) {}
+    mcsRender();
+  });
+
+  function ciPart() { return isMbs() ? 'MBS' : 'UNSW'; }
+  function ciDb() { return isMbs() ? 'https://unsw-team-calendar-default-rtdb.asia-southeast1.firebasedatabase.app/carousel_issues_mbs.json' : CI_DB; }
+  function ciLabels() {
+    CI_STATUS.unsw.label = 'With ' + ciPart();
+    CI_EMPTY.unsw = 'Nothing is with ' + ciPart() + ' right now.';
+    CI_EMPTY.open = 'Nothing is sitting at Open right now. Anything waiting on someone is under With ' + ciPart() + ' or With SDIT.';
+    const c = document.getElementById('ci-f-code');
+    if (c) { c.placeholder = isMbs() ? 'e.g. BUSA90003' : 'e.g. ZZBU6103'; if (c.previousElementSibling) c.previousElementSibling.textContent = isMbs() ? 'Subject code' : 'Unit code'; }
+    const sp = document.getElementById('ci-f-sp');
+    if (sp) sp.placeholder = isMbs() ? 'e.g. SP2 27' : 'e.g. H2 27';
+    const o = document.getElementById('ci-f-other');
+    if (o) o.placeholder = isMbs() ? 'e.g. handbook shows SP4 2027' : 'e.g. handbook shows H4 2027';
+    const cs = document.getElementById('ci-f-carousel');
+    if (cs) cs.placeholder = isMbs() ? 'e.g. available in SP2' : 'e.g. available in Hex 2';
+  }
+  function ciSwitch() {
+    ciItems = {}; ciReady = false; ciCmt = {}; ciCloseBox = {}; ciProg = 'all'; ciQuery = '';
+    ciLabels();
+    ciLoad();
+  }
 
   function initIssues() {
     if (!document.getElementById('ci-list')) return;
@@ -15629,7 +15822,9 @@ ${cardsHTML}
     });
 
     setInterval(() => {
-      fetch(CI_DB).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+      const db = ciDb();
+      fetch(db).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+        if (db !== ciDb()) return;
         if (!ciReady) { ciReady = true; ciItems = (d && typeof d === 'object') ? d : {}; ciRender(); return; }
         const next = (d && typeof d === 'object') ? d : {};
         if (JSON.stringify(next) !== JSON.stringify(ciItems)) { ciItems = next; if (!Object.keys(ciCmt).length && !Object.keys(ciCloseBox).length) ciRender(); }
