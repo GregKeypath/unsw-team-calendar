@@ -3051,6 +3051,7 @@
         <textarea class="ea-textarea" id="ea-draft" placeholder="Paste your email here, subject line and all. Rough is fine, that's the point."></textarea>
 
         <button class="ea-btn" id="ea-go">Rewrite this email</button>
+        <div class="wcn-msg" id="ea-msg"></div>
         <div class="ea-key-note" id="ea-key-note"></div>
       </div>
 
@@ -3078,10 +3079,11 @@
             <button class="ea-tone active" type="button" data-smsfrom="team">The team</button>
             <button class="ea-tone" type="button" data-smsfrom="me">Me</button>
           </div>
-          <div id="sms-me-wrap" hidden><label class="ea-label" for="sms-me">Your first name</label><input class="ea-input" id="sms-me" autocomplete="off" placeholder="e.g. Alex"></div>
+          <div id="sms-me-wrap" hidden><label class="ea-label" for="sms-me">Your first name</label><input class="ea-input" id="sms-me" autocomplete="off" spellcheck="false" placeholder="e.g. Alex"></div>
           <label class="ea-label" for="sms-draft">Draft or rough notes</label>
           <textarea class="ea-textarea" id="sms-draft" style="min-height:150px;"></textarea>
           <button class="ea-btn" id="sms-go">Write the SMS</button>
+          <div class="wcn-msg" id="sms-msg"></div>
         </div>
         <div class="ea-card">
           <div class="ea-card-hd">📱 SMS</div>
@@ -3093,7 +3095,7 @@
     <div class="aa-sec" id="aa-sec-answers" hidden>
       <div class="ea-header"><h2>Common Answers</h2></div>
       <div class="ea-sub">Set replies built automatically from the emails the team rewrites in the Email Assistant. Student names, IDs and contact details are taken out before anything is saved. A question appears here once it has come up 3 times. Use Edit to fix one, or Remove if it is not right.</div>
-      <input class="ea-input ca-search" id="ca-search" autocomplete="off" placeholder="Search, e.g. special consideration or census">
+      <input class="ea-input ca-search" id="ca-search" autocomplete="off" spellcheck="false" placeholder="Search, e.g. special consideration or census">
       <div id="ca-list"></div>
     </div>
 
@@ -6426,9 +6428,13 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
 '- Never invent policy, dates, fees or outcomes.'
   ].join('\n');
 
+  const AA_SWITCHED = 'You switched between UNSW and MBS while this was being written, so it was not kept. Run it again.';
+
   async function eaRewrite() {
     const draft = document.getElementById('ea-draft').value.trim();
-    if (!draft) { alert('Paste a draft email first.'); return; }
+    const wasMbs = isMbs();
+    document.getElementById('ea-msg').textContent = draft ? '' : 'Paste a draft email first.';
+    if (!draft) return;
     const key = EA_PROXY ? null : eaGetKey(false);
     if (!EA_PROXY && !key) return;
 
@@ -6567,6 +6573,7 @@ draft.slice(0, 6000),
       let raw = (data.candidates && data.candidates[0] && data.candidates[0].content &&
                  data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || '';
       raw = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      if (isMbs() !== wasMbs) throw new Error(AA_SWITCHED);
       eaResult = JSON.parse(raw);
       if (!Array.isArray(eaResult.versions) || !eaResult.versions.length) {
         eaResult.versions = [{ label: 'Rewrite', why: '', subject: eaResult.subject, body: eaResult.body }];
@@ -6576,7 +6583,7 @@ draft.slice(0, 6000),
       eaResult.additions = eaDropRepeats(eaResult, draft);
       eaLinkGuard(eaResult, draft);
       eaPick = 0;
-      eaAdded = {};
+      eaAdded = {}; eaWoven = {}; eaWeaveError = '';
       eaQSugg = {}; eaQBusy = -1;
       eaRenderResult(eaResult);
       caLearn(draft, eaResult.versions[0]);
@@ -6728,6 +6735,7 @@ draft.slice(0, 6000),
     const key = EA_PROXY ? null : eaGetKey(false);
     if (!EA_PROXY && !key) return;
 
+    const from = eaResult;
     eaQBusy = i;
     eaRenderResult(eaResult);
 
@@ -6760,8 +6768,10 @@ draft.slice(0, 6000),
       if (cand.finishReason === 'MAX_TOKENS') throw new Error('cut off');
       let raw = (cand.content && cand.content.parts) ? cand.content.parts.map(function (p) { return p.text || ''; }).join('') : '';
       raw = String(raw).replace(/```[a-z]*\n?/g, '').trim().replace(/^["\u201c]|["\u201d]$/g, '');
+      if (eaResult !== from) return;
       eaQSugg[i] = raw || 'Nothing came back. Try again.';
     } catch (e) {
+      if (eaResult !== from) return;
       eaQSugg[i] = 'Could not get a suggestion (' + (e.message || 'failed') + '). Try again.';
     }
     eaQBusy = -1;
@@ -6769,6 +6779,8 @@ draft.slice(0, 6000),
   }
 
   async function eaWeave() {
+    const from = eaResult;
+    const pick = eaPick;
     const v = eaResult.versions[eaPick];
     const chosen = (eaResult.additions || []).filter((a, i) => eaAdded[i]);
     if (!chosen.length) { delete eaWoven[eaPick]; eaRenderResult(eaResult); return; }
@@ -6817,14 +6829,16 @@ draft.slice(0, 6000),
       // A good rework is at least as long as the email it started from. A
       // stub or an apology is the model refusing, so fall back instead.
       if (raw.length < Math.max(80, (v.body || '').length * 0.6)) throw new Error('came back too short to be the email');
-      eaWoven[eaPick] = raw;
+      if (eaResult === from) eaWoven[pick] = raw;
     } catch (e) {
       // Rather than lose the addition, put it on the end and say why.
-      eaWoven[eaPick] = (v.body || '') + '\n' + '\n' + chosen.map(function (a) { return a.paragraph; }).join('\n' + '\n');
-      eaWeaveError = e.message || 'the rework failed';
+      if (eaResult === from) {
+        eaWoven[pick] = (v.body || '') + '\n' + '\n' + chosen.map(function (a) { return a.paragraph; }).join('\n' + '\n');
+        eaWeaveError = e.message || 'the rework failed';
+      }
     }
     eaWeaving = false;
-    eaRenderResult(eaResult);
+    if (eaResult) eaRenderResult(eaResult);
   }
 
   function eaRenderResult(r) {
@@ -7072,6 +7086,7 @@ draft.slice(0, 6000),
     btn.innerHTML = '<span class="ea-spin"></span>Tidying...';
     const code = wcnUnit();
     const prog = wcnProgram();
+    const wasMbs = isMbs();
     const fields = [];
     wcnTpl().forEach(function (sec) { sec.rows.forEach(function (r) { if (r.k) fields.push(r); }); });
     const prompt = [
@@ -7117,6 +7132,7 @@ notes,
       let raw = (cand && cand.content && cand.content.parts && cand.content.parts[0] && cand.content.parts[0].text) || '';
       raw = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
       const d = JSON.parse(raw);
+      if (isMbs() !== wasMbs) throw new Error(AA_SWITCHED);
       const text = wcnBuild(d);
       document.getElementById('wcn-out').value = text;
       wcnLS(wcnK('wcn-out'), text);
@@ -7371,7 +7387,9 @@ notes,
 
   async function smsWrite() {
     const draft = document.getElementById('sms-draft').value.trim();
-    if (!draft) { alert('Type what you need to say first.'); return; }
+    const wasMbs = isMbs();
+    document.getElementById('sms-msg').textContent = draft ? '' : 'Type what you need to say first.';
+    if (!draft) return;
     const btn = document.getElementById('sms-go');
     btn.disabled = true;
     btn.innerHTML = '<span class="ea-spin"></span>Writing...';
@@ -7400,6 +7418,7 @@ notes,
         'Return JSON only: {"versions":[{"label":"two or three words","text":"the SMS"},{"label":"...","text":"..."}],"flags":["anything the adviser must check or fill in before sending"]}'
       ].join('\n');
       const r = await aaAsk(prompt, 0.4, true);
+      if (isMbs() !== wasMbs) throw new Error(AA_SWITCHED);
       const vs = (Array.isArray(r.versions) ? r.versions : []).filter(function (v) { return v && v.text; }).map(function (v) { return { label: v.label || '', text: smsNorm(v.text) }; });
       if (!vs.length) throw new Error('Nothing came back. Try again.');
       const flags = (Array.isArray(r.flags) ? r.flags : []).map(String).filter(Boolean);
@@ -7488,6 +7507,8 @@ notes,
     const list = document.getElementById('ca-list');
     if (!list) return;
     const q = (document.getElementById('ca-search').value || '').trim().toLowerCase();
+    const box = caEditing ? document.getElementById('ca-edit-' + caEditing) : null;
+    const typed = box ? box.value : null;
     const all = Object.keys(caData || {}).map(function (id) { return Object.assign({ id: id }, caData[id]); })
       .filter(function (x) { return x && x.question && x.body && !x.hidden; });
     const hit = function (x) { return !q || (x.question + ' ' + (x.subject || '') + ' ' + x.body).toLowerCase().indexOf(q) >= 0; };
@@ -7502,7 +7523,7 @@ notes,
       h += '<div class="ea-card ca-item">' +
         '<div class="ca-q">' + eaEsc(x.question) + '<span class="ca-n">Asked ' + x.count + ' times</span></div>' +
         (x.subject ? '<div class="ca-subj"><b>Subject:</b> ' + eaEsc(x.subject) + '</div>' : '') +
-        (ed ? '<textarea class="ea-textarea ca-edit" id="ca-edit-' + eaEsc(x.id) + '">' + eaEsc(x.body) + '</textarea>'
+        (ed ? '<textarea class="ea-textarea ca-edit" id="ca-edit-' + eaEsc(x.id) + '">' + eaEsc(typed != null ? typed : x.body) + '</textarea>'
             : '<div class="ea-mail-body">' + eaHtmlBody(x.body) + '</div>') +
         '<div class="ca-acts">' + (ed
           ? '<button class="ea-btn-sm" data-casave="' + eaEsc(x.id) + '">Save</button><button class="ea-btn-sm" data-cacancel="1">Cancel</button>'
@@ -7555,7 +7576,7 @@ notes,
   function caNames(t) {
     const out = [];
     const skip = /^(there|team|all|everyone|student|students|again|and|Dr|Mr|Mrs|Ms|Miss|Prof|Professor)$/;
-    const rx = /(?:^|\n)[ \t]*(?:[Hh]i|[Hh]ello|[Dd]ear|[Hh]ey|[Gg]ood (?:morning|afternoon|evening))[ ,]+(?:(?:Dr|Mr|Mrs|Ms|Miss|Prof)\.? )?([A-Z][A-Za-z'\-]+)(?:[ ]([A-Z][A-Za-z'\-]+))?/g;
+    const rx = /(?:^|\n)[ \t]*(?:[Hh]i|[Hh]ello|[Dd]ear|[Hh]ey|[Gg]ood (?:morning|afternoon|evening))[ ,]+(?:(?:Dr|Mr|Mrs|Ms|Miss|Prof)\.? )?(\p{Lu}[\p{L}'\u2019\-]+)(?:[ ](\p{Lu}[\p{L}'\u2019\-]+))?/gu;
     let m;
     while ((m = rx.exec(String(t || '')))) {
       [m[1], m[2]].forEach(function (n) { if (n && !skip.test(n) && out.indexOf(n) < 0) out.push(n); });
@@ -7579,7 +7600,7 @@ notes,
         return /(^|\.)(unsw\.edu\.au|mbs\.edu|unimelb\.edu\.au)$/i.test(dom) ? m : '[Email]';
       });
       (sign || []).forEach(function (n) { s = s.replace(new RegExp('(^|\\n)[ \\t]*' + n + '([ \\t]*\\n|[ \\t]*$)', 'g'), '$1'); });
-      (names || []).forEach(function (n) { s = s.replace(new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g'), '[Student Name]'); });
+      (names || []).forEach(function (n) { s = s.replace(new RegExp('(?<!\\p{L})' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\p{L})', 'gu'), '[Student Name]'); });
       s = s.replace(/\bz\d{7}\b/gi, '[zID]');
       s = s.replace(/(?:\+?61[ ]?|\b0)[2-478](?:[ -]?\d){8}\b/g, '[Phone]');
       s = s.replace(/\b(?!1[38]00)\d{6,10}\b/g, '[Student ID]');
@@ -7636,7 +7657,7 @@ notes,
         const rec = { question: caScrub(r.question, names, []), subject: subj ? pre + subj : '', body: caScrub(r.body, names, sign), count: 1, first: now, last: now };
         await fetch(CA_DB + inst + '.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
       }
-      if (caInst() === inst && !document.getElementById('aa-sec-answers').hidden) caLoad();
+      if (caInst() === inst && !caEditing && !document.getElementById('aa-sec-answers').hidden) caLoad();
     } catch (e) {}
   }
 
@@ -7705,6 +7726,9 @@ notes,
     if (pick.selectedIndex < 0) { pick.value = ''; wcnLS(wcnK('wcn-prog'), null); }
     if (wcnUnit()) wcnLS(wcnK('wcn-unit'), wcnUnit()); else wcnLS(wcnK('wcn-unit'), null);
     find.value = '';
+    pad.placeholder = 'Rough is fine. Shorthand, half sentences, any order.\n\ne.g. ' + (m
+      ? 'wants to move into management, nervous about accounting, works full time + 2 kids, plans to study weekends, enrolled SP1 and SP2, wants the Graduate Certificate first then decide on the MBA, Perth, best after 5pm'
+      : 'career change into data, nervous about maths, works full time + 2 kids, plans to study weekends, enrolled H1 and H2, wants GC first then decide on masters, Perth, best after 5pm');
     find.placeholder = m ? 'Type to narrow the list, e.g. marketing or BUSA90' : 'Type to narrow the list, e.g. marketing or ZZBU65';
     document.getElementById('wcn-first-hd').textContent = m ? 'First subject' : 'First unit';
     document.getElementById('wcn-first-lbl').textContent = m ? 'First subject (' + MBU_SP.key + ')' : 'First unit';
@@ -14655,7 +14679,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-29-03";
+  const HUB_BUILD = "2026-12-29-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
