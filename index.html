@@ -2371,6 +2371,22 @@
     .aa-navbtn { padding:8px 16px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.8rem; font-weight:700; cursor:pointer; font-family:inherit; color:#6b7280; transition:all .12s; }
     .aa-navbtn:hover { border-color:#1e3a5f; color:#1e3a5f; }
     .aa-navbtn.active { border-color:#1e3a5f; background:#1e3a5f; color:#fff; }
+    .ca-search { margin-bottom:14px; max-width:440px; }
+    .ca-item { margin-bottom:12px; }
+    .ca-q { font-size:0.9rem; font-weight:800; color:#1e3a5f; display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+    .ca-n { font-size:0.66rem; font-weight:700; color:#6b7280; background:#f3f4f6; border-radius:10px; padding:2px 8px; }
+    .ca-subj { font-size:0.76rem; color:#4b5563; margin:0 0 8px; }
+    .ca-acts { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .ca-soon { margin-top:18px; }
+    .ca-soon summary { cursor:pointer; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#6b7280; margin-bottom:8px; }
+    .ca-soon ul { margin:0; padding-left:18px; }
+    .ca-soon li { font-size:0.8rem; color:#374151; margin:5px 0; }
+    .ca-edit { min-height:220px; }
+    .sms-ver { border:1px solid #e5e7eb; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+    .sms-ver > b { display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin-bottom:6px; }
+    .sms-text { min-height:110px; }
+    .sms-meta { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:6px; font-size:0.72rem; color:#6b7280; }
+    .sms-meta .over { color:#b91c1c; font-weight:700; }
     .wcn-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; align-items:start; }
     @media (max-width:1000px){ .wcn-grid { grid-template-columns:1fr; } }
     .wcn-pad { min-height:400px; font-size:0.86rem; }
@@ -3004,14 +3020,10 @@
 <!-- Drop Rate Insight Tab -->
 <!-- Email Assistant Tab -->
 <div class="tab-panel" id="tab-email">
-  <div class="mbs-only mbs-soon">
-    <span class="tagline">MBS</span>
-    <h3>Email Assistant</h3>
-    <p>Needs the MBS resource links, policy rules and subject names before it can write anything safe.</p>
-  </div>
-  <div class="ea-wrap">
+  <div class="ea-wrap inst-both">
     <div class="aa-nav" id="aa-nav">
       <button class="aa-navbtn active" data-aasec="email">✉️ Email Assistant</button>
+      <button class="aa-navbtn" data-aasec="sms">💬 SMS</button>
       <button class="aa-navbtn" data-aasec="answers">📋 Common Answers</button>
       <button class="aa-navbtn" data-aasec="wc">📞 Welcome Call Notes</button>
     </div>
@@ -3019,7 +3031,7 @@
     <div class="ea-header">
       <h2>Email Assistant</h2>
     </div>
-    <div class="ea-sub">Paste a draft. It gets rewritten in the UNSW advisor voice, checked against our key dates and unit names, and you get told what changed and why.</div>
+    <div class="ea-sub" id="ea-sub-line">Paste a draft. It gets rewritten in the UNSW advisor voice, checked against our key dates and unit names, and you get told what changed and why.</div>
 
     <div class="ea-grid">
       <!-- INPUT -->
@@ -3055,10 +3067,34 @@
     </div>
     </div>
 
+    <div class="aa-sec" id="aa-sec-sms" hidden>
+      <div class="ea-header"><h2>SMS Writer</h2></div>
+      <div class="ea-sub" id="sms-sub-line"></div>
+      <div class="ea-grid">
+        <div class="ea-card">
+          <div class="ea-card-hd">✍️ What do you need to say?</div>
+          <label class="ea-label">Sent from</label>
+          <div class="ea-tones" id="sms-from">
+            <button class="ea-tone active" type="button" data-smsfrom="team">The team</button>
+            <button class="ea-tone" type="button" data-smsfrom="me">Me</button>
+          </div>
+          <div id="sms-me-wrap" hidden><label class="ea-label" for="sms-me">Your first name</label><input class="ea-input" id="sms-me" autocomplete="off" placeholder="e.g. Alex"></div>
+          <label class="ea-label" for="sms-draft">Draft or rough notes</label>
+          <textarea class="ea-textarea" id="sms-draft" style="min-height:150px;"></textarea>
+          <button class="ea-btn" id="sms-go">Write the SMS</button>
+        </div>
+        <div class="ea-card">
+          <div class="ea-card-hd">📱 SMS</div>
+          <div id="sms-output"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="aa-sec" id="aa-sec-answers" hidden>
       <div class="ea-header"><h2>Common Answers</h2></div>
-      <div class="ea-sub">Ready-made answers to the questions students ask most, to copy straight into an email or chat.</div>
-      <div class="ea-card"><div class="ea-out-empty">Coming soon.<br>Greg is putting the answers together.</div></div>
+      <div class="ea-sub">Set replies built automatically from the emails the team rewrites in the Email Assistant. Student names, IDs and contact details are taken out before anything is saved. A question appears here once it has come up 3 times. Use Edit to fix one, or Remove if it is not right.</div>
+      <input class="ea-input ca-search" id="ca-search" autocomplete="off" placeholder="Search, e.g. special consideration or census">
+      <div id="ca-list"></div>
     </div>
 
     <div class="aa-sec" id="aa-sec-wc" hidden>
@@ -3075,10 +3111,10 @@
           <div class="wcn-msg" id="wcn-msg"></div>
         </div>
         <div class="ea-card">
-          <div class="ea-card-hd">🎓 First unit</div>
+          <div class="ea-card-hd">🎓 <span id="wcn-first-hd">First unit</span></div>
           <label class="ea-label" for="wcn-prog-pick">Program</label>
           <select class="ea-select" id="wcn-prog-pick"></select>
-          <label class="ea-label" for="wcn-find">First unit <span class="wcn-count" id="wcn-count"></span></label>
+          <label class="ea-label" for="wcn-find"><span id="wcn-first-lbl">First unit</span> <span class="wcn-count" id="wcn-count"></span></label>
           <input class="ea-input" id="wcn-find" spellcheck="false" placeholder="Type to narrow the list, e.g. marketing or ZZBU65" autocomplete="off" style="margin-bottom:6px;">
           <select class="ea-select wcn-unitlist" id="wcn-unit" size="8" aria-label="First unit"></select>
           <div class="wcn-talk" id="wcn-talk"></div>
@@ -6400,15 +6436,15 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
     btn.innerHTML = '<span class="ea-spin"></span>Rewriting...';
 
     const prompt = [
-'You are an expert editor for Student Success Advisors at Keypath Education who write to UNSW Online students. Rewrite the draft below so it follows the house style exactly.',
+(isMbs() ? 'You are an expert editor for Student Success Advisers at Keypath Education who write to MBS Online students (Melbourne Business School, University of Melbourne). Rewrite the draft below so it follows the house style exactly.' : 'You are an expert editor for Student Success Advisors at Keypath Education who write to UNSW Online students. Rewrite the draft below so it follows the house style exactly.'),
 '',
-EA_RULES,
+eaRules(),
 '',
 'EMAIL TYPE: ' + eaType + '. Tone: ' + EA_TYPES[eaType].tone + '.',
-'HOW TO HANDLE THIS TYPE: ' + EA_TYPES[eaType].guide,
+'HOW TO HANDLE THIS TYPE: ' + EA_TYPES[eaType].guide + (isMbs() && EA_TYPES_MBS[eaType] ? ' ' + EA_TYPES_MBS[eaType] : ''),
 '',
-'UNSW REFERENCE DATA. Use this ONLY to check and correct facts the advisor already put in the draft. If the draft states a date, code or unit name that contradicts this data, fix it and raise a flag. Do NOT pull anything from this data into an email that did not already mention it. A check-in email must not gain a deadline, a hexamester or a unit code just because this data contains one. If you are not certain a fact is right, flag it for the advisor rather than asserting it.',
-eaBuildFacts(),
+(isMbs() ? 'MBS' : 'UNSW') + ' REFERENCE DATA. Use this ONLY to check and correct facts the advisor already put in the draft. If the draft states a date, code or unit name that contradicts this data, fix it and raise a flag. Do NOT pull anything from this data into an email that did not already mention it. A check-in email must not gain a deadline, a hexamester or a unit code just because this data contains one. If you are not certain a fact is right, flag it for the advisor rather than asserting it.',
+eaFacts(),
 '',
 'The student name is already in the advisor draft if it is needed. Keep whatever greeting the draft uses, or use a neutral one if there is none.',
 'SIGN OFF AND WELL WISHES: keep the warmth, but do not steer a student away from study. Where the draft wishes them a good weekend or break, frame it as room for both, getting some study in and getting some rest, rather than purely relaxing. Something like hoping they get a good run at their study and some downtime too. Never imply the work can wait.',
@@ -6419,6 +6455,7 @@ eaBuildFacts(),
 draft.slice(0, 6000),
 '"""',
 '',
+(isMbs() ? 'NOTE FOR MBS: the worked examples below come from our UNSW team. Copy their shape, warmth and judgement only. Never copy their UNSW terms, processes, links, unit codes or dates into an MBS email.\n' : ''),
 'SECOND WORKED EXAMPLE, saying no well. The advisor had to chase results that are not out yet.',
 '',
 'ADVISOR WROTE: Hi Matt / Thank you for reaching out, and I understand your frustration. / HEX results are released each Friday during O-Week for the previous HEX period. As we are currently in O-Week, your results for ZZBU6504 are expected to be released this Friday. / I appreciate that waiting for results can be frustrating, particularly when you are preparing for your next course. Unfortunately, results are not available prior to the scheduled release date. / If your results are not available by the end of Friday, please let us know and we will be happy to investigate further.',
@@ -6492,7 +6529,7 @@ draft.slice(0, 6000),
 'Respond ONLY with valid JSON, no markdown fences, no commentary:',
 '{',
 '  "versions": [',
-'    {"label": "a two or three word name for the angle, e.g. Warm and direct", "why": "one short line on when to pick this one", "subject": "UNSW Online | then the subject", "body": "the full email body as plain text with real line breaks between paragraphs, greeting and sign off included"},',
+'    {"label": "a two or three word name for the angle, e.g. Warm and direct", "why": "one short line on when to pick this one", "subject": "' + eaPrefix() + 'then the subject", "body": "the full email body as plain text with real line breaks between paragraphs, greeting and sign off included"},',
 '    {"label": "...", "why": "...", "subject": "...", "body": "..."}',
 '  ],',
 '  "additions": [{"label": "short name for the button, e.g. Assessment detail for ZZBU6501", "why": "one line on why the advisor might want it", "where": "before-ask or before-close", "paragraph": "the paragraph, ready to drop in, written in the same voice"}],',
@@ -6541,6 +6578,7 @@ draft.slice(0, 6000),
       eaAdded = {};
       eaQSugg = {}; eaQBusy = -1;
       eaRenderResult(eaResult);
+      caLearn(draft, eaResult.versions[0]);
     } catch (e) {
       document.getElementById('ea-output').innerHTML =
         '<div class="ea-flag"><div class="ea-flag-t"><b>Could not rewrite.</b><br>' + eaEsc(e.message || e) + '</div></div>';
@@ -6565,7 +6603,7 @@ draft.slice(0, 6000),
 
   function eaLinkGuard(res, draft) {
     const ok = {};
-    EA_LINKS.forEach(function (l) { ok[eaUrlKey(l.url)] = 1; });
+    eaLinkList().forEach(function (l) { ok[eaUrlKey(l.url)] = 1; });
     const rx = /https?:\/\/[^\s<>")\]]+/g;
     (String(draft || '').match(rx) || []).forEach(function (u) { ok[eaUrlKey(u)] = 1; });
     const bad = [];
@@ -6656,8 +6694,8 @@ draft.slice(0, 6000),
 
   function eaSubject(s) {
     let t = String(s == null ? '' : s).trim();
-    t = t.replace(/^(unsw[ ]*online[ ]*[|:–-][ ]*)+/i, '').trim();
-    return EA_SUBJECT_PREFIX + t;
+    t = t.replace(/^((unsw|mbs)[ ]*online[ ]*[|:–-][ ]*)+/i, '').trim();
+    return eaPrefix() + t;
   }
 
   function eaEsc(s) {
@@ -6696,7 +6734,7 @@ draft.slice(0, 6000),
     const prompt = [
       'An advisor is about to send the email below. Someone has raised a question about it. Write the sentence or two they could put in the email to deal with that question.',
       '',
-      EA_RULES.split('WORKED EXAMPLE')[0],
+      eaRules().split('WORKED EXAMPLE')[0],
       '',
       'RULES FOR THIS SUGGESTION:',
       '- Rule Zero above still applies. Use only what is already in the email. If answering needs a fact you do not have, write the sentence with a [placeholder in square brackets] for the advisor to fill.',
@@ -6746,7 +6784,7 @@ draft.slice(0, 6000),
       // The worked examples are for writing an email from scratch. This is
       // an edit, so the style rules go in without them and the request stays
       // small enough to come back whole.
-      EA_RULES.split('WORKED EXAMPLE')[0],
+      eaRules().split('WORKED EXAMPLE')[0],
       '',
       'RULES FOR THIS EDIT:',
       '- Keep every point the email already makes. You are adding, not trimming.',
@@ -6874,7 +6912,7 @@ draft.slice(0, 6000),
       { k:'studentTodo', s:'Student to-do', l:'Student to-do' },
       { k:'ssaTodo', s:'SSA to-do', l:'SSA to-do' },
       { k:'nextCall', s:'Next call', l:'Next call booked (date/time)', blank:'Y / N', ai:'Y | N, then the date and time if given' } ]},
-    { h:'Confirm from SEA Handover Notes/Reminder to student.', rows:[
+    { h:'Confirm from SEA Handover Notes/Reminder to student.', short:'Confirm from SEA handover', link:['Student email activation page', 'https://my.unswcollege.edu.au/tne/account-activation/activate-your-student-email-account'], rows:[
       { k:'emailLms', s:'Email and LMS access', l:'Email + LMS access', blank:'Y / N', ai:'Y | N' },
       { k:'welcomePack', s:'Welcome Pack', l:'Welcome Pack received', blank:'Y / N', ai:'Y | N' },
       { k:'webinar', s:'Webinars', l:'Registered for Welcome & Making Connections Webinar (Excluding Psych students for MC)' } ]}
@@ -6891,6 +6929,7 @@ draft.slice(0, 6000),
   }
 
   function wcnCode(v) {
+    if (isMbs()) { const mm = String(v || '').toUpperCase().match(/BUSA\d{5}/); return mm && wcnMbu(mm[0]) ? mm[0] : ''; }
     const m = String(v || '').toUpperCase().match(/ZZ[A-Z]{2}\d{4}/);
     return m && COURSE_INFO[m[0]] ? m[0] : '';
   }
@@ -6901,11 +6940,12 @@ draft.slice(0, 6000),
     ZZHE5001:['Project Management'], ZZHE5002:['Project Management'], ZZHE5003:['Project Management']
   };
 
-  function wcnUnit() { return wcnCode(wcnLS('wcn-unit')); }
+  function wcnUnit() { return wcnCode(wcnLS(wcnK('wcn-unit'))); }
 
   function wcnProgramsFor(code) {
     const out = [];
     if (!code || typeof PLANNER_PROGRAMS === 'undefined') return out;
+    if (isMbs()) return MBU_UNITS.filter(function (u) { return u.code === code; }).map(function (u) { return u.prog; });
     (WCN_EXTRA_PROGS[code] || []).forEach(function (p) { out.push(p); });
     Object.keys(PLANNER_PROGRAMS).forEach(function (p) {
       const hit = (PLANNER_PROGRAMS[p].cats || []).some(function (c) {
@@ -6919,7 +6959,7 @@ draft.slice(0, 6000),
   }
 
   function wcnProgram() {
-    const pick = wcnLS('wcn-prog');
+    const pick = wcnLS(wcnK('wcn-prog'));
     if (pick) return pick;
     return wcnProgramsFor(wcnUnit())[0] || '';
   }
@@ -6929,17 +6969,18 @@ draft.slice(0, 6000),
     const q = document.getElementById('wcn-find').value.trim().toLowerCase();
     const list = document.getElementById('wcn-unit');
     const cur = wcnUnit();
-    const codes = Object.keys(COURSE_INFO).sort().filter(function (c) {
-      return (!pick || wcnProgramsFor(c).indexOf(pick) >= 0) && (!q || (c + ' ' + COURSE_INFO[c].name).toLowerCase().indexOf(q) >= 0);
+    const codes = wcnAllCodes().filter(function (c) {
+      return (!pick || wcnProgramsFor(c).indexOf(pick) >= 0) && (!q || (c + ' ' + wcnUnitName(c)).toLowerCase().indexOf(q) >= 0);
     });
     list.innerHTML = codes.map(function (c) {
-      return '<option value="' + c + '"' + (c === cur ? ' selected' : '') + '>' + c + ' ' + eaEsc(COURSE_INFO[c].name) + '</option>';
+      return '<option value="' + c + '"' + (c === cur ? ' selected' : '') + '>' + c + ' ' + eaEsc(wcnUnitName(c)) + '</option>';
     }).join('');
     if (codes.indexOf(cur) < 0) list.selectedIndex = -1;
-    document.getElementById('wcn-count').textContent = codes.length ? codes.length + (codes.length === 1 ? ' unit' : ' units') : 'no units match';
+    document.getElementById('wcn-count').textContent = codes.length ? codes.length + (codes.length === 1 ? (isMbs() ? ' subject' : ' unit') : (isMbs() ? ' subjects' : ' units')) : (isMbs() ? 'no subjects match' : 'no units match');
   }
 
   function wcnTalk() {
+    if (isMbs()) return wcnTalkMbs();
     const box = document.getElementById('wcn-talk');
     const code = wcnUnit();
     if (!code) { box.innerHTML = '<div class="wcn-talk-empty">Pick the student\'s first unit to see talking points for it.</div>'; return; }
@@ -6948,7 +6989,7 @@ draft.slice(0, 6000),
     const prog = wcnProgram();
     let h = '<div class="wcn-unit-hd"><span>' + code + '</span> ' + eaEsc(ci.name) + '</div>';
     if (prog) h += '<span class="wcn-prog">' + eaEsc(prog) + '</span>';
-    if (!wcnLS('wcn-prog') && progs.length > 1) h += '<div class="wcn-talk-empty">This unit is in ' + eaEsc(progs.join(', ')) + '. Pick the student\'s program above so the study load advice is right.</div>';
+    if (!wcnLS(wcnK('wcn-prog')) && progs.length > 1) h += '<div class="wcn-talk-empty">This unit is in ' + eaEsc(progs.join(', ')) + '. Pick the student\'s program above so the study load advice is right.</div>';
     const tp = function (t, body) { h += '<div class="wcn-tp"><b>' + t + '</b>' + body + '</div>'; };
     const sent = (ci.description || '').match(/[^.!?]+[.!?]+/g);
     if (sent) tp('What it covers', eaEsc(sent.slice(0, 2).join(' ').trim()));
@@ -6977,10 +7018,10 @@ draft.slice(0, 6000),
 
   function wcnCover() {
     let h = '';
-    WCN_TEMPLATE.forEach(function (sec, si) {
-      h += '<h6>' + eaEsc(si === 4 ? 'Confirm from SEA handover' : sec.h) + '</h6>';
+    wcnTpl().forEach(function (sec, si) {
+      h += '<h6>' + eaEsc(sec.short || sec.h) + '</h6>';
       sec.rows.forEach(function (r) { if (r.k) h += '<button type="button" data-wcnadd="' + eaEsc(r.s) + '">' + eaEsc(r.s) + '</button>'; });
-      if (si === 4) h += '<a href="' + WCN_EMAIL_LINK + '" target="_blank" rel="noopener">Student email activation page</a>';
+      if (sec.link) h += '<a href="' + sec.link[1] + '" target="_blank" rel="noopener">' + eaEsc(sec.link[0]) + '</a>';
     });
     document.getElementById('wcn-cover').innerHTML = h;
   }
@@ -6998,7 +7039,7 @@ draft.slice(0, 6000),
 
   function wcnBuild(d) {
     const out = [];
-    WCN_TEMPLATE.forEach(function (sec) {
+    wcnTpl().forEach(function (sec) {
       out.push(sec.h);
       sec.rows.forEach(function (r) {
         if (r.raw) { out.push(r.raw); return; }
@@ -7015,7 +7056,7 @@ draft.slice(0, 6000),
     list = (list || []).map(wcnClean).filter(Boolean);
     el.innerHTML = list.length ? '<div class="wcn-unplaced"><b>These notes did not fit the template, so they are not in the note above.</b> Add them where you want them.<ul>' +
       list.map(function (x) { return '<li>' + eaEsc(x) + '</li>'; }).join('') + '</ul></div>' : '';
-    wcnLS('wcn-unplaced', list.length ? JSON.stringify(list) : null);
+    wcnLS(wcnK('wcn-unplaced'), list.length ? JSON.stringify(list) : null);
   }
 
   async function wcnTidy() {
@@ -7031,14 +7072,14 @@ draft.slice(0, 6000),
     const code = wcnUnit();
     const prog = wcnProgram();
     const fields = [];
-    WCN_TEMPLATE.forEach(function (sec) { sec.rows.forEach(function (r) { if (r.k) fields.push(r); }); });
+    wcnTpl().forEach(function (sec) { sec.rows.forEach(function (r) { if (r.k) fields.push(r); }); });
     const prompt = [
-'You tidy a Student Success Advisor\'s rough notes from a welcome call with a new UNSW Online student into the team\'s CRM welcome call note.',
+'You tidy a Student Success Advisor\'s rough notes from a welcome call with a new ' + (isMbs() ? 'MBS Online' : 'UNSW Online') + ' student into the team\'s CRM welcome call note.',
 '',
 'CONTEXT',
-'First unit: ' + (code ? code + ' ' + COURSE_INFO[code].name : 'not given') + '.',
+(isMbs() ? 'First subject: ' : 'First unit: ') + (code ? code + ' ' + wcnUnitName(code) : 'not given') + '.',
 'Program: ' + (prog || 'not given') + '.',
-'Expected study load: 20+ hours a week, 25+ for Cyber Security. Psychology students do not attend the Making Connections webinar, only the Welcome webinar.',
+(isMbs() ? 'Expected study load: 20 to 25 hours a week, a bit more for the first subject while they settle in.' : 'Expected study load: 20+ hours a week, 25+ for Cyber Security. Psychology students do not attend the Making Connections webinar, only the Welcome webinar.'),
 '',
 'RULES',
 '1. Use only what is in the notes. Never invent, assume or infer a fact, an answer or a choice. If the notes do not cover a field, return an empty string for it.',
@@ -7077,7 +7118,7 @@ notes,
       const d = JSON.parse(raw);
       const text = wcnBuild(d);
       document.getElementById('wcn-out').value = text;
-      wcnLS('wcn-out', text);
+      wcnLS(wcnK('wcn-out'), text);
       wcnShowUnplaced(Array.isArray(d.unplaced) ? d.unplaced : []);
       const card = document.getElementById('wcn-outcard');
       card.hidden = false;
@@ -7098,24 +7139,14 @@ notes,
     const out = document.getElementById('wcn-out');
     const pick = document.getElementById('wcn-prog-pick');
     const find = document.getElementById('wcn-find');
-    pick.innerHTML = '<option value="">All programs</option>' + Object.keys(PLANNER_PROGRAMS).map(function (p) { return '<option>' + eaEsc(p) + '</option>'; }).join('');
-    pick.value = wcnLS('wcn-prog');
-    if (pick.selectedIndex < 0) { pick.value = ''; wcnLS('wcn-prog', null); }
-    if (wcnUnit()) wcnLS('wcn-unit', wcnUnit()); else wcnLS('wcn-unit', null);
-    wcnFillUnits();
-    pad.value = wcnLS('wcn-pad');
-    out.value = wcnLS('wcn-out');
-    if (out.value) document.getElementById('wcn-outcard').hidden = false;
-    try { const u = JSON.parse(wcnLS('wcn-unplaced') || '[]'); if (u.length) wcnShowUnplaced(u); } catch (e) {}
-    wcnCover();
-    wcnTalk();
-    pad.addEventListener('input', function () { wcnLS('wcn-pad', pad.value); wcnSaved(); });
-    out.addEventListener('input', function () { wcnLS('wcn-out', out.value); });
-    unit.addEventListener('change', function () { wcnLS('wcn-unit', unit.value); wcnTalk(); });
-    pick.addEventListener('change', function () { wcnLS('wcn-prog', pick.value); wcnFillUnits(); wcnTalk(); });
+    wcnLoad();
+    pad.addEventListener('input', function () { wcnLS(wcnK('wcn-pad'), pad.value); wcnSaved(); });
+    out.addEventListener('input', function () { wcnLS(wcnK('wcn-out'), out.value); });
+    unit.addEventListener('change', function () { wcnLS(wcnK('wcn-unit'), unit.value); wcnTalk(); });
+    pick.addEventListener('change', function () { wcnLS(wcnK('wcn-prog'), pick.value); wcnFillUnits(); wcnTalk(); });
     find.addEventListener('input', wcnFillUnits);
     document.getElementById('wcn-talk').addEventListener('change', function (e) {
-      if (e.target && e.target.id === 'wcn-prog') { wcnLS('wcn-prog', e.target.value); wcnTalk(); }
+      if (e.target && e.target.id === 'wcn-prog') { wcnLS(wcnK('wcn-prog'), e.target.value); wcnTalk(); }
     });
     document.getElementById('wcn-cover').addEventListener('click', function (e) {
       const b = e.target.closest('[data-wcnadd]');
@@ -7125,7 +7156,7 @@ notes,
       pad.focus();
       pad.selectionStart = pad.selectionEnd = pad.value.length;
       pad.scrollTop = pad.scrollHeight;
-      wcnLS('wcn-pad', pad.value);
+      wcnLS(wcnK('wcn-pad'), pad.value);
       wcnSaved();
     });
     document.getElementById('wcn-tpl').addEventListener('click', function () {
@@ -7134,14 +7165,14 @@ notes,
       pad.focus();
       const at = pad.value.indexOf(': ', cur.length);
       pad.selectionStart = pad.selectionEnd = at > 0 ? at + 2 : pad.value.length;
-      wcnLS('wcn-pad', pad.value);
+      wcnLS(wcnK('wcn-pad'), pad.value);
       wcnSaved();
     });
     document.getElementById('wcn-tidy').addEventListener('click', wcnTidy);
     document.getElementById('wcn-new').addEventListener('click', function () {
       if ((pad.value.trim() || out.value.trim()) && !confirm('Clear these notes and start a new call?')) return;
       pad.value = ''; out.value = ''; find.value = ''; pick.value = '';
-      ['wcn-pad', 'wcn-unit', 'wcn-out', 'wcn-prog', 'wcn-unplaced'].forEach(function (k) { wcnLS(k, null); });
+      ['wcn-pad', 'wcn-unit', 'wcn-out', 'wcn-prog', 'wcn-unplaced'].forEach(function (k) { wcnLS(wcnK(k), null); });
       wcnFillUnits();
       document.getElementById('wcn-outcard').hidden = true;
       document.getElementById('wcn-unplaced').innerHTML = '';
@@ -7157,12 +7188,596 @@ notes,
     });
   }
 
+  const MBS_EA_LINKS = [
+    { name:'Student forms (MBS HQ)', when:'Special consideration and the other MBS student forms. The student logs in to Canvas to open it.', url:'https://mbsedu.instructure.com/courses/3646/pages/student-forms?module_item_id=179068' },
+    { name:'my.unimelb', when:'Enrolling, accepting an offer, results, fees and invoices', url:'https://my.unimelb.edu.au' },
+    { name:'Manual Enrolment Form', when:'The portal says prerequisites are not met but they are, or a next tier subject after leave', url:'https://app.smartsheet.com/b/form/2ed7e36d93fe4428bfb000bc3f361c4a' },
+    { name:'Overload request form', when:'Two subjects in one study period', url:'https://app.smartsheet.com/b/form/0195f469337e72b4a4153fc122dc69b0' },
+    { name:'Leave of Absence form', when:'Only once you have asked why they cannot study and leave is still the right answer', url:'https://app.smartsheet.com/b/form/aea6fdfa01c746168c8da3da660a5822' },
+    { name:'Articulation form', when:'Moving up an award, for example Professional Certificate to Graduate Certificate, or Graduate Certificate to MBA', url:'https://app.smartsheet.com/b/form/65d24a8d514543af810027af64c369b1' },
+    { name:'Subject withdrawal', when:'Withdrawing from a subject', url:'https://students.unimelb.edu.au/course-admin/subject-withdrawal' },
+    { name:'Census dates', when:'Census and the fee and fail effect of withdrawing', url:'https://students.unimelb.edu.au/course-admin/census-dates' },
+    { name:'Course withdrawal', when:'Leaving the course altogether', url:'https://students.unimelb.edu.au/course-admin/course-withdrawal' },
+    { name:'Fee remission', when:'A fail or late withdrawal caused by circumstances beyond their control', url:'https://students.unimelb.edu.au/fees-finances/fees/fee-credits-refunds/fee-remission' },
+    { name:'Apply for fee remission', when:'Once the student is ready to apply for fee remission', url:'https://students.unimelb.edu.au/fees-finances/fees/fee-credits-refunds/fee-remission/apply' },
+    { name:'Fee remission outcomes', when:'What happens after a fee remission application', url:'https://students.unimelb.edu.au/fees-finances/fees/fee-credits-refunds/fee-remission/outcomes' },
+    { name:'Fees help and support', when:'Fee questions and paying fees', url:'https://students.unimelb.edu.au/fees-finances/fees/help-support' },
+    { name:'Results', when:'When and where results are released', url:'https://students.unimelb.edu.au/course-admin/results' },
+    { name:'Grade Distribution Policy (MBS HQ)', when:'Why a Canvas mark can differ from the final result', url:'https://mbsedu.instructure.com/courses/3646/pages/grade-distribution-policy' },
+    { name:'Reviewing results', when:'Asking for a result to be reviewed', url:'https://students.unimelb.edu.au/support-and-wellbeing/stop-1/categories/exams-and-results' },
+    { name:'Failing a subject', when:'What happens after a fail', url:'https://students.unimelb.edu.au/your-course/manage-your-course/planning-your-course-and-subjects/failing-a-subject' },
+    { name:'Student complaints', when:'A formal complaint', url:'https://students.unimelb.edu.au/support-and-wellbeing/student-complaints' },
+    { name:'Student appeals', when:'A formal appeal about process, not academic judgement', url:'https://about.unimelb.edu.au/strategy/governance/peak-bodies-structures/academic-board/student-appeals' },
+    { name:'Canvas login', when:'Getting into Canvas', url:'https://mbs.edu/canvas' },
+    { name:'Join MBA HQ', when:'A student who cannot see MBA HQ in Canvas', url:'https://mbsedu.instructure.com/enroll/AWTYMX' },
+    { name:'Quantitative Refreshers', when:'Brushing up on maths or Excel before a quantitative subject', url:'https://mbsedu.instructure.com/courses/3646/pages/about-the-quantitative-refreshers?module_item_id=147536' },
+    { name:'Prepare for your subject: Marketing', when:'Getting ready for Marketing', url:'https://mbsedu.instructure.com/courses/3646/pages/prepare-for-your-subject-marketing' },
+    { name:'Academic Skills', when:'Help with writing, referencing and study skills', url:'http://services.unimelb.edu.au/academicskills' },
+    { name:'Counselling and Psychological Services', when:'Any sign the student is not coping', url:'https://services.unimelb.edu.au/counsel' },
+    { name:'Safer Community', when:'Family or domestic violence, harassment or safety concerns', url:'https://safercommunity.unimelb.edu.au/' },
+    { name:'1800RESPECT', when:'Family or domestic violence support, 24/7 on 1800 737 732', url:'https://www.1800respect.org.au/' },
+    { name:'Safe Steps', when:'Family violence support in Victoria, 24/7 on 1800 015 188', url:'https://www.safesteps.org.au/' }
+  ];
+
+  const MBS_EA_FACTS = 'MBS ONLINE FACTS (authoritative): Team phone 1300 997 115, team email current-student@online.mbs.edu. MBS Online students do not sit exams. Enrolment, offer acceptance, results and invoices are all in my.unimelb; offers are accepted there, referencing the admissions email, never through an apply.mbs.edu link. Enrolled students get early access to their subject materials before Week 1 (for SP1 2027 it opens Wednesday 30th December 2026). MBA progression: Business Essentials for Managers is always the first subject; students finish every subject in a tier before moving to the next tier, except a student with no subject left in their tier after leave, who can ask for one from the next tier on the Manual Enrolment Form (academic prerequisites still apply); electives (advanced subjects) need 112.5 credit points completed; the MBA Capstone is the last subject and needs 212.5 credit points. Special consideration runs through MBS, not the University of Melbourne: the student contacts their adviser as soon as possible and applies through the Student forms page in MBS HQ with supporting documents (for illness, the Health Professional Report from their doctor). It is due by 5pm on the fourth working day after the assessment due date. The student should still submit the assessment while they wait, as submitting does not affect the application. It is the first recommendation for a late or missed submission. Our team cannot accept assessment work by email; an emailed file is not a submission. Our team is not academic support and cannot see grades: questions about a mark or feedback go to the subject\u2019s Lead Instructor. Canvas marks are raw and unscaled; official results are in my.unimelb (see the Grade Distribution Policy). Results review follows University of Melbourne policy: request it within 10 business days of results, and the mark can go up, down or stay the same. Subject withdrawal: withdraw before census to avoid fees and a fail. Course withdrawal: withdraw from subjects first, then the adviser sends the form, the student emails it to current-student@online.mbs.edu, and Student Services confirm. Leave of Absence is a last resort: ask why the student cannot study first. Fee remission (never call it readmission): for a fail or late withdrawal caused by circumstances beyond the student\u2019s control that made completion impracticable, with the full impact on or after census; third party documents are needed; wait for the final grade; apply within 12 months; there is no fixed processing time, so never quote one. An approved remission turns a fail into a WD. Our team cannot send invoices: they come to the student\u2019s email or my.unimelb, or from sa-fees@unimelb.edu.au. An overload (two subjects in one study period) needs the Overload request form; face to face elective places go to on-campus students first and need Student Services acceptance, and the student must attend every listed day at the Carlton campus. If the portal says prerequisites are not met but they are, the student submits the Manual Enrolment Form and we confirm once it is approved.';
+
+  const MBS_EA_RULES = [
+'MBS HOUSE STYLE (these win over anything above where they differ):',
+'- The subject line starts with exactly "MBS Online | ".',
+'- Dates always have the day and an ordinal: Monday 11th January 2027, 4th January. Never 11 January or 11/1.',
+'- Say study period (SP1, SP2 and so on), never hexamester or term. Say subject, never unit. Never mention UNSW. Where a rule above names a UNSW process (Program Leave, Program Exit Form, Student Hub, Moodle), use the MBS process from the reference data instead, or a [placeholder] and a flag if there is none.',
+'- Write in paragraphs that link and flow into each other rather than a stack of one line blocks, while keeping the one clear ask.',
+'- No "Good news" or "Great news" openers. Congratulations are fine when the news warrants it, and then make them warm.',
+'- Do not apologise unless the draft says we were at fault or the adviser apologised. Do not over-thank.',
+'- An email from the adviser personally uses "I" and "call me", not "we would love to hear from you".',
+'- Enrolment and retention chasers are assumptive ("once you have enrolled"), make early access to subject materials prominent, and put the reply-by date near the end, plain and direct: "Please let me know by close of business Monday 4th January."',
+'- At risk: encouraging ("you have come this far") but state the consequence plainly, for example a fail grade if nothing is done.',
+'- Covering for an adviser on leave: weave it in warmly, for example "As [Adviser] is away at the moment, I am stepping in to help". Never a bare "I am responding on behalf of".',
+'- When the processing team will do the follow up, write "We will be in touch", not "I will be in touch".',
+'- Holiday wishes stay inclusive ("enjoy the break", "a safe and happy new year"). Never mention Christmas.',
+'- Never write "I can see". Never use the word "unfortunately". No em dashes.',
+'- Keep to what was asked, but answer every question the student raised.'
+  ].join('\n');
+
+  const EA_TYPES_MBS = {
+    'Re-enrolment': 'For MBS: write it assumptively, as if they are continuing, make early access to subject materials prominent, and put the reply-by date near the end.',
+    'At-risk student': 'For MBS: stay encouraging, but if there is a consequence such as a fail grade, state it plainly once.'
+  };
+
+  const SMS_OK_LINKS = {
+    unsw: [{ name:'myUNSW', url:'https://my.unsw.edu.au/portal' }, { name:'UNSW Online key dates calendar', url:'https://studyonline.unsw.edu.au/sites/default/files/UNSW-Key-Dates-Calendar.pdf' }],
+    mbs: [{ name:'my.unimelb', url:'https://my.unimelb.edu.au' }]
+  };
+
+  function eaPrefix() { return isMbs() ? 'MBS Online | ' : 'UNSW Online | '; }
+
+  function eaLinkList() {
+    if (!isMbs()) return (typeof EA_LINKS !== 'undefined') ? EA_LINKS : [];
+    return MBS_EA_LINKS.concat(MBU_UNITS.map(function (u) {
+      return { name: u.name + ' (2027 Handbook)', when: 'What ' + u.code + ' covers, its assessments and prerequisites', url: 'https://handbook.unimelb.edu.au/2027/subjects/' + u.code.toLowerCase() };
+    }));
+  }
+
+  function eaRules() {
+    if (!isMbs()) return EA_RULES;
+    return EA_RULES.replace(/UNSW Online \| /g, 'MBS Online | ')
+      .replace('HOW UNSW ADVISOR EMAILS ARE WRITTEN', 'HOW MBS ONLINE ADVISER EMAILS ARE WRITTEN')
+      .replace(/UNSW STUDENT RESOURCE LINKS/g, 'MBS STUDENT RESOURCE LINKS')
+      .replace('the hexamester week', 'the study period week')
+      .replace(/a hexamester, /g, 'a study period, ') + '\n\n' + MBS_EA_RULES;
+  }
+
+  function eaFacts() { return isMbs() ? mbsFacts() : eaBuildFacts(); }
+
+  function mbsFacts() {
+    const now = new Date();
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    const wk = MBS_CAL_WEEKS[now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())];
+    const lines = ['Today: ' + now.toDateString() + (wk ? ', MBS Study Period ' + wk.sp + ', ' + wk.label : '')];
+    try {
+      const soon = [];
+      const from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const limit = new Date(from.getTime() + 120 * 864e5);
+      Object.keys(MBS_DATES).forEach(function (d) {
+        const p = d.split('-').map(Number);
+        const dt = new Date(p[0], p[1] - 1, p[2]);
+        if (dt >= from && dt <= limit) (MBS_DATES[d] || []).forEach(function (it) { if (it.type !== 'huddle') soon.push(d + ': ' + it.label); });
+      });
+      soon.sort();
+      if (soon.length) lines.push('\nUPCOMING MBS KEY DATES (authoritative, correct the email if it contradicts these):\n' + soon.join('\n'));
+    } catch (e) {}
+    lines.push('\nSUBJECTS RUNNING ' + MBU_SP.key + ' (teaching ' + MBU_SP.teach + ', census ' + MBU_SP.census + ', last day to withdraw without a fail ' + MBU_SP.wd + ', study period ends ' + MBU_SP.ends + '). Correct any wrong code or subject name:\n' +
+      MBU_UNITS.map(function (u) {
+        return u.code + ' ' + u.name + ' | ' + u.prog + ' ' + u.tier + ' | needs: ' + u.pre + ' | assessments: ' +
+          u.assess.map(function (a) { return a[0] + ' ' + a[2] + ' (' + a[1] + ')' + (a[3] ? ', hurdle' : ''); }).join('; ');
+      }).join('\n'));
+    lines.push('\n' + MBS_EA_FACTS);
+    lines.push('\nMBS STUDENT RESOURCE LINKS. These URLs are verified. You may ONLY use a URL that appears in this list, copied exactly. Never shorten, guess, or build a URL, and never link to a deeper page or section of a listed page. Format is: name | when to use it | url');
+    eaLinkList().forEach(function (l) { lines.push(l.name + ' | ' + l.when + ' | ' + l.url); });
+    return lines.join('\n');
+  }
+
+  function eaKeyQuiet() {
+    if (EA_PROXY) return '';
+    const k = (EA_GEMINI_KEY && EA_GEMINI_KEY !== EA_PLACEHOLDER) ? EA_GEMINI_KEY : localStorage.getItem('unsw-gemini-key');
+    return k || null;
+  }
+
+  async function aaCall(prompt, key, temp, json, quiet) {
+    const cfg = { temperature: temp, maxOutputTokens: 8000 };
+    if (json) cfg.responseMimeType = 'application/json';
+    const url = EA_PROXY || ('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=' + key);
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: cfg }) });
+    if (!quiet && (res.status === 400 || res.status === 401 || res.status === 403)) {
+      if (EA_PROXY) throw new Error('The team connection was refused. Let Greg know the Admin Assistant needs checking.');
+      localStorage.removeItem('unsw-gemini-key');
+      throw new Error('This browser is no longer connected. Ask Greg for a fresh setup link.');
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const cand = (data.candidates || [])[0] || {};
+    if (cand.finishReason === 'MAX_TOKENS') throw new Error('The reply was cut off before it finished. Try a shorter draft.');
+    let raw = (cand.content && cand.content.parts) ? cand.content.parts.map(function (p) { return p.text || ''; }).join('') : '';
+    raw = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    return json ? JSON.parse(raw) : raw;
+  }
+
+  async function aaAsk(prompt, temp, json) {
+    const key = EA_PROXY ? null : eaGetKey(false);
+    if (!EA_PROXY && !key) throw new Error('This browser is not set up yet. Ask Greg for your one-time setup link.');
+    return aaCall(prompt, key, temp, json, false);
+  }
+
+  let smsFrom = 'team';
+  let smsRes = null;
+  const SMS_GSM = '@\u00a3$\u00a5\u00e8\u00e9\u00f9\u00ec\u00f2\u00c7\n\u00d8\u00f8\r\u00c5\u00e5\u0394_\u03a6\u0393\u039b\u03a9\u03a0\u03a8\u03a3\u0398\u039e\u00c6\u00e6\u00df\u00c9 !"#\u00a4%&\'()*+,-./0123456789:;<=>?\u00a1ABCDEFGHIJKLMNOPQRSTUVWXYZ\u00c4\u00d6\u00d1\u00dc\u00a7\u00bfabcdefghijklmnopqrstuvwxyz\u00e4\u00f6\u00f1\u00fc\u00e0';
+  const SMS_EXT = '^{}\\[~]|\u20ac';
+
+  function smsNorm(t) {
+    return String(t || '').replace(/[\u2018\u2019\u201b]/g, "'").replace(/[\u201c\u201d]/g, '"')
+      .replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\u2026/g, '...').replace(/\u00a0/g, ' ').trim();
+  }
+
+  function smsCount(t) {
+    let n = 0, gsm = true;
+    for (const ch of String(t || '')) {
+      if (SMS_GSM.indexOf(ch) >= 0) n += 1;
+      else if (SMS_EXT.indexOf(ch) >= 0) n += 2;
+      else { gsm = false; break; }
+    }
+    if (!gsm) { const len = Array.from(String(t || '')).length; return { n: len, seg: len <= 70 ? 1 : Math.ceil(len / 67), gsm: false }; }
+    return { n: n, seg: n <= 160 ? 1 : Math.ceil(n / 153), gsm: true };
+  }
+
+  function smsHouse() {
+    const name = (document.getElementById('sms-me').value || '').trim();
+    const me = smsFrom === 'me' && name;
+    if (isMbs()) return [
+      'You write SMS messages for Student Success Advisers at Keypath Education texting MBS Online students (Melbourne Business School, University of Melbourne).',
+      me ? 'OPENER: "Hi [Name], it\'s ' + name + ' from the MBS Online team."' : 'OPENER: "Hi [Name], it\'s the MBS Online team." Never name an individual adviser.',
+      'CLOSE: end with "Need help? Call us on 1300 997 115 or email current-student@online.mbs.edu". You may drop "Need help?" to fit, but keep the number and email exactly.',
+      'ENROLMENT LINK: https://my.unimelb.edu.au . Never use a click.e.online.mbs.edu tracked link. If the draft has one, use https://my.unimelb.edu.au instead and flag it.',
+      'TERMS: say study period (SP1, SP2 and so on), never hexamester or term. Say subject, never unit.'
+    ].join('\n');
+    return [
+      'You write SMS messages for Student Success Advisers at Keypath Education texting UNSW Online students.',
+      me ? 'OPENER: "Hi [Name], this is ' + name + ', your Student Success Adviser at UNSW Online."' : 'OPENER: "Hi [Name]," and sign off as "The Student Success Team at UNSW Online". Never name an individual adviser.',
+      'CLOSE: offer a reply, a call or an email, for example "Reply here, call 1300 501 037 or email current-students@studyonline.unsw.edu.au". Keep the number and email exactly.',
+      'CLASS REGISTRATION happens in myUNSW (https://my.unsw.edu.au/portal), never Moodle. Enrolment can take up to 24 hours to process.',
+      'TERMS: hexamester, written H1, H2 and so on. Unit or course for a subject.'
+    ].join('\n');
+  }
+
+  async function smsWrite() {
+    const draft = document.getElementById('sms-draft').value.trim();
+    if (!draft) { alert('Type what you need to say first.'); return; }
+    const btn = document.getElementById('sms-go');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ea-spin"></span>Writing...';
+    const inst = isMbs() ? 'mbs' : 'unsw';
+    const links = SMS_OK_LINKS[inst].concat(eaLinkList());
+    try {
+      const prompt = [
+        smsHouse(),
+        '',
+        'RULE ZERO, NEVER INVENT A FACT. Use only what the adviser wrote. Apart from the fixed opener, close and link above, never add a date, time, deadline, subject, unit code, fee, person or link the adviser did not give you. If something the SMS needs is missing, write a [placeholder] and add a flag.',
+        'LENGTH: two SMS segments at most, which is 306 characters counting every space, link and the close. One segment (160 characters) is better when it fits. Count carefully.',
+        'STYLE: warm, plain and direct, with one clear action. Plain text only: no emojis, no curly quotes, no bullet points. Australian English. Never use the word "unfortunately". No dashes as punctuation. Dates with the day and an ordinal, for example Monday 11th January.',
+        'NAME: if the adviser gave the student\'s first name, use it. Otherwise write [Name].',
+        'LINKS: keep any link the adviser gave exactly as written. Add a link only if the SMS asks the student to go somewhere and the page is on this list, copied exactly:',
+        links.map(function (l) { return l.name + ' | ' + l.url; }).join('\n'),
+        '',
+        'REFERENCE DATA, only to check facts the adviser already wrote. Never pull a new fact from it into the SMS:',
+        eaFacts(),
+        '',
+        'ADVISER DRAFT:',
+        '"""',
+        draft.slice(0, 3000),
+        '"""',
+        '',
+        'Write TWO versions that differ in approach, for example one shorter and more direct and one warmer, both inside the limit.',
+        'Return JSON only: {"versions":[{"label":"two or three words","text":"the SMS"},{"label":"...","text":"..."}],"flags":["anything the adviser must check or fill in before sending"]}'
+      ].join('\n');
+      const r = await aaAsk(prompt, 0.4, true);
+      const vs = (Array.isArray(r.versions) ? r.versions : []).filter(function (v) { return v && v.text; }).map(function (v) { return { label: v.label || '', text: smsNorm(v.text) }; });
+      if (!vs.length) throw new Error('Nothing came back. Try again.');
+      const flags = (Array.isArray(r.flags) ? r.flags : []).map(String).filter(Boolean);
+      const ok = {};
+      links.forEach(function (l) { ok[eaUrlKey(l.url)] = 1; });
+      const rx = /https?:\/\/[^\s<>")\]]+/g;
+      (draft.match(rx) || []).forEach(function (u) { ok[eaUrlKey(u)] = 1; });
+      vs.forEach(function (v) {
+        (v.text.match(rx) || []).forEach(function (u) {
+          u = u.replace(/[.,;:)\]]+$/, '');
+          const f = 'Unverified link: ' + u + ' is not on the hub\u2019s approved list. Check it before sending.';
+          if (!ok[eaUrlKey(u)] && flags.indexOf(f) < 0) flags.unshift(f);
+        });
+      });
+      smsRes = { versions: vs, flags: flags };
+    } catch (e) {
+      smsRes = { versions: [], flags: ['Could not write the SMS. ' + (e && e.message ? e.message : e)] };
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Write the SMS';
+    }
+    smsRender();
+  }
+
+  function smsRender() {
+    const box = document.getElementById('sms-output');
+    if (!box) return;
+    if (!smsRes) { box.innerHTML = '<div class="ea-out-empty">Two versions will appear here, each with a character count.<br>Two segments (306 characters) at most.</div>'; return; }
+    let h = (smsRes.versions || []).map(function (v, i) {
+      return '<div class="sms-ver"><b>' + eaEsc(v.label || ('Version ' + (i + 1))) + '</b>' +
+        '<textarea class="ea-textarea sms-text" data-smsi="' + i + '">' + eaEsc(v.text) + '</textarea>' +
+        '<div class="sms-meta" id="sms-meta-' + i + '"></div>' +
+        '<div class="ca-acts"><button class="ea-btn-sm" data-smscopy="' + i + '">\ud83d\udccb Copy SMS</button></div></div>';
+    }).join('');
+    const fl = smsRes.flags || [];
+    if (fl.length) h += '<div class="ea-card-hd" style="margin-top:14px;">\ud83d\udd0e Check before sending</div>' + fl.map(function (f) { return '<div class="ea-flag warn"><div class="ea-flag-t">' + eaEsc(f) + '</div></div>'; }).join('');
+    if ((smsRes.versions || []).length) h += '<div class="ea-note">AI drafted. Read it before sending and check any date or link. You can edit it here and the count updates.</div>';
+    box.innerHTML = h;
+    (smsRes.versions || []).forEach(function (v, i) { smsMeta(i); });
+  }
+
+  function smsMeta(i) {
+    const ta = document.querySelector('[data-smsi="' + i + '"]');
+    const el = document.getElementById('sms-meta-' + i);
+    if (!ta || !el) return;
+    const c = smsCount(ta.value);
+    el.innerHTML = '<span class="' + (c.seg > 2 ? 'over' : '') + '">' + c.n + ' characters, ' + c.seg + (c.seg === 1 ? ' segment' : ' segments') + '</span>' +
+      (c.gsm ? '' : '<span class="over">It has a special character (such as an emoji or curly quote), so each segment holds 70 characters, not 160.</span>') +
+      (c.seg > 2 ? '<span class="over">Over two segments. Trim it before sending.</span>' : '');
+  }
+
+  function smsSetFrom(f) {
+    smsFrom = f === 'me' ? 'me' : 'team';
+    try { localStorage.setItem('sms-from', smsFrom); } catch (e) {}
+    document.querySelectorAll('#sms-from [data-smsfrom]').forEach(function (b) { b.classList.toggle('active', b.dataset.smsfrom === smsFrom); });
+    document.getElementById('sms-me-wrap').hidden = smsFrom !== 'me';
+  }
+
+  const CA_DB = 'https://unsw-team-calendar-default-rtdb.asia-southeast1.firebasedatabase.app/common_answers/';
+  const CA_LIVE = 3;
+  let caData = {};
+  let caEditing = '';
+
+  function caInst() { return isMbs() ? 'mbs' : 'unsw'; }
+  function caPath(id) { return CA_DB + caInst() + (id ? '/' + id : '') + '.json'; }
+
+  async function caLoad() {
+    const list = document.getElementById('ca-list');
+    if (!list) return;
+    const inst = caInst();
+    list.innerHTML = '<div class="ea-card"><div class="ea-out-empty">Loading\u2026</div></div>';
+    try {
+      const r = await fetch(CA_DB + inst + '.json');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      if (inst !== caInst()) return;
+      caData = d || {};
+    } catch (e) {
+      list.innerHTML = '<div class="ea-card"><div class="ea-out-empty">Could not load the common answers. Refresh to try again.</div></div>';
+      return;
+    }
+    caRender();
+  }
+
+  function caRender() {
+    const list = document.getElementById('ca-list');
+    if (!list) return;
+    const q = (document.getElementById('ca-search').value || '').trim().toLowerCase();
+    const all = Object.keys(caData || {}).map(function (id) { return Object.assign({ id: id }, caData[id]); })
+      .filter(function (x) { return x && x.question && x.body && !x.hidden; });
+    const hit = function (x) { return !q || (x.question + ' ' + (x.subject || '') + ' ' + x.body).toLowerCase().indexOf(q) >= 0; };
+    const byCount = function (a, b) { return ((b.count || 0) - (a.count || 0)) || ((b.last || 0) - (a.last || 0)); };
+    const live = all.filter(function (x) { return (x.count || 0) >= CA_LIVE && hit(x); }).sort(byCount);
+    const soon = all.filter(function (x) { return (x.count || 0) < CA_LIVE && hit(x); }).sort(byCount);
+    let h = '';
+    if (!live.length) h += '<div class="ea-card"><div class="ea-out-empty">' + (q ? 'No set replies match that search.' :
+      'No set replies yet.<br>They build up from the emails the team rewrites in the Email Assistant.<br>A question appears here once it has come up ' + CA_LIVE + ' times.') + '</div></div>';
+    live.forEach(function (x) {
+      const ed = caEditing === x.id;
+      h += '<div class="ea-card ca-item">' +
+        '<div class="ca-q">' + eaEsc(x.question) + '<span class="ca-n">Asked ' + x.count + ' times</span></div>' +
+        (x.subject ? '<div class="ca-subj"><b>Subject:</b> ' + eaEsc(x.subject) + '</div>' : '') +
+        (ed ? '<textarea class="ea-textarea ca-edit" id="ca-edit-' + eaEsc(x.id) + '">' + eaEsc(x.body) + '</textarea>'
+            : '<div class="ea-mail-body">' + eaHtmlBody(x.body) + '</div>') +
+        '<div class="ca-acts">' + (ed
+          ? '<button class="ea-btn-sm" data-casave="' + eaEsc(x.id) + '">Save</button><button class="ea-btn-sm" data-cacancel="1">Cancel</button>'
+          : '<button class="ea-btn-sm" data-cacopy="' + eaEsc(x.id) + '">\ud83d\udccb Copy reply</button>' +
+            (x.subject ? '<button class="ea-btn-sm" data-cacopys="' + eaEsc(x.id) + '">Copy subject</button>' : '') +
+            '<button class="ea-btn-sm" data-caedit="' + eaEsc(x.id) + '">Edit</button>' +
+            '<button class="ea-btn-sm" data-cadel="' + eaEsc(x.id) + '">Remove</button>') +
+        '</div></div>';
+    });
+    if (soon.length) h += '<details class="ca-soon"><summary>Coming up (' + soon.length + ')</summary>' +
+      '<div class="ea-sub">Questions seen once or twice so far. Each one becomes a set reply once it has come up ' + CA_LIVE + ' times.</div><ul>' +
+      soon.map(function (x) { return '<li>' + eaEsc(x.question) + ' <span class="ca-n">' + (x.count || 1) + ' of ' + CA_LIVE + '</span></li>'; }).join('') +
+      '</ul></details>';
+    list.innerHTML = h;
+  }
+
+  async function caPatch(id, obj) {
+    const r = await fetch(caPath(id), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+  }
+
+  async function caClick(e) {
+    const t = e.target.closest('button');
+    if (!t) return;
+    const d = t.dataset;
+    if (d.cacopy) { const x = caData[d.cacopy]; if (x) eaToClipboard(eaPlain(x.body), eaHtmlBody(x.body), t, '\ud83d\udccb Copy reply'); return; }
+    if (d.cacopys) { const x = caData[d.cacopys]; if (x) eaToClipboard(x.subject, eaEsc(x.subject), t, 'Copy subject'); return; }
+    if (d.caedit) { caEditing = d.caedit; caRender(); return; }
+    if (d.cacancel) { caEditing = ''; caRender(); return; }
+    if (d.casave) {
+      const id = d.casave;
+      const ta = document.getElementById('ca-edit-' + id);
+      const body = ta ? ta.value.trim() : '';
+      if (!body) return;
+      t.disabled = true;
+      try { await caPatch(id, { body: body, edited: Date.now() }); caData[id].body = body; caEditing = ''; }
+      catch (err) { alert('Could not save that. Try again.'); }
+      caRender();
+      return;
+    }
+    if (d.cadel) {
+      if (!confirm('Remove this set reply for everyone?\n\nIf the question keeps coming up, it stays hidden.')) return;
+      const id = d.cadel;
+      try { await caPatch(id, { hidden: true }); caData[id].hidden = true; }
+      catch (err) { alert('Could not remove it. Try again.'); }
+      caRender();
+    }
+  }
+
+  function caNames(t) {
+    const out = [];
+    const skip = /^(there|team|all|everyone|student|students|again|and|Dr|Mr|Mrs|Ms|Miss|Prof|Professor)$/;
+    const rx = /(?:^|\n)[ \t]*(?:[Hh]i|[Hh]ello|[Dd]ear|[Hh]ey|[Gg]ood (?:morning|afternoon|evening))[ ,]+(?:(?:Dr|Mr|Mrs|Ms|Miss|Prof)\.? )?([A-Z][A-Za-z'\-]+)(?:[ ]([A-Z][A-Za-z'\-]+))?/g;
+    let m;
+    while ((m = rx.exec(String(t || '')))) {
+      [m[1], m[2]].forEach(function (n) { if (n && !skip.test(n) && out.indexOf(n) < 0) out.push(n); });
+    }
+    return out;
+  }
+
+  function caSignoff(body) {
+    const ls = String(body || '').trim().split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    const last = ls[ls.length - 1] || '';
+    return /^[A-Z][a-z'\-]+( [A-Z][a-z'\-]+)?$/.test(last) && ls.length > 2 ? last.split(' ') : [];
+  }
+
+  function caScrub(t, names, sign) {
+    const parts = String(t || '').replace(/\s*\u2014\s*/g, ', ').split(/(https?:\/\/[^\s)\]]+)/);
+    return parts.map(function (p, i) {
+      if (i % 2) return p;
+      let s = p;
+      s = s.replace(/[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, function (m, dom) {
+        if (/^z\d{7}@/i.test(m) || /^student\./i.test(dom)) return '[Student Email]';
+        return /(^|\.)(unsw\.edu\.au|mbs\.edu|unimelb\.edu\.au)$/i.test(dom) ? m : '[Email]';
+      });
+      (sign || []).forEach(function (n) { s = s.replace(new RegExp('(^|\\n)[ \\t]*' + n + '([ \\t]*\\n|[ \\t]*$)', 'g'), '$1'); });
+      (names || []).forEach(function (n) { s = s.replace(new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g'), '[Student Name]'); });
+      s = s.replace(/\bz\d{7}\b/gi, '[zID]');
+      s = s.replace(/(?:\+?61[ ]?|\b0)[2-478](?:[ -]?\d){8}\b/g, '[Phone]');
+      s = s.replace(/\b(?!1[38]00)\d{6,10}\b/g, '[Student ID]');
+      s = s.replace(/\[Student Name\]( \[Student Name\])+/g, '[Student Name]');
+      return s;
+    }).join('').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  async function caLearn(draft, ver) {
+    try {
+      if (!ver || !ver.body || eaType === 'Internal / stakeholder') return;
+      const key = eaKeyQuiet();
+      if (key === null) return;
+      const inst = caInst();
+      const pre = eaPrefix();
+      const r0 = await fetch(CA_DB + inst + '.json');
+      if (!r0.ok) return;
+      const lib = (await r0.json()) || {};
+      const libList = Object.keys(lib).filter(function (id) { return lib[id] && lib[id].question; })
+        .sort(function (a, b) { return (lib[b].count || 0) - (lib[a].count || 0); }).slice(0, 300)
+        .map(function (id) { return id + ' | ' + lib[id].question; });
+      const prompt = [
+        'You keep the ' + (inst === 'mbs' ? 'MBS Online' : 'UNSW Online') + ' student success team\u2019s library of common answers: set replies advisers copy when students ask the same thing.',
+        'An adviser has just written the email below to a student. Decide two things.',
+        '1. Does it answer a question or request that many students have? Examples: how special consideration works, when results come out, how to withdraw from a ' + (inst === 'mbs' ? 'subject' : 'unit') + ', how to enrol, what census means, how to get into the learning platform. If it is mainly about this one student\u2019s own situation, a chaser for a reply, a one-off arrangement or a message to staff, return {"reusable": false}.',
+        '2. If it is reusable, does it answer the same question as one already in the library below? Judge by what the student is asking, not the wording. If so, put that id in "match". Otherwise leave "match" empty.',
+        'If it is reusable, write the general version:',
+        '- "question": the student\u2019s question in plain words, the way a student would ask it, at most 12 words. Example: How do I apply for special consideration?',
+        '- "subject": a subject line starting exactly "' + pre + '".',
+        '- "body": the reply as a reusable template anyone on the team could send. Take out EVERYTHING that identifies the student or the adviser: their name becomes [Student Name], an ID becomes [Student ID], and anything about their own situation (their ' + (inst === 'mbs' ? 'subject' : 'unit') + ', dates, marks, circumstances) becomes a [placeholder] such as [Subject] or [Date]. Keep official links, team phone numbers, team email addresses, policy and process exactly as the email has them. Open with "Hi [Student Name]," and end at the closing line, with no name or signature.',
+        '- Never add a fact the email does not contain. Australian English, no em dashes, never the word "unfortunately", dates with ordinals.',
+        '',
+        'LIBRARY (id | question):',
+        libList.length ? libList.join('\n') : '(empty)',
+        '',
+        'THE EMAIL:',
+        '"""',
+        'Subject: ' + (ver.subject || ''),
+        '',
+        eaPlain(ver.body).slice(0, 5000),
+        '"""',
+        '',
+        'Return JSON only: {"reusable": true or false, "match": "an id from the library or empty", "question": "...", "subject": "...", "body": "..."}'
+      ].join('\n');
+      const r = await aaCall(prompt, key, 0.2, true, true);
+      if (!r || r.reusable !== true || !r.question || !r.body) return;
+      const now = Date.now();
+      if (r.match && lib[r.match]) {
+        await fetch(CA_DB + inst + '/' + r.match + '.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ count: (lib[r.match].count || 1) + 1, last: now }) });
+      } else {
+        const names = caNames(draft + '\n' + ver.body);
+        const sign = caSignoff(ver.body);
+        let subj = caScrub(r.subject || '', names, []).replace(/^((unsw|mbs)[ ]*online[ ]*[|:\u2013-][ ]*)+/i, '').trim();
+        const rec = { question: caScrub(r.question, names, []), subject: subj ? pre + subj : '', body: caScrub(r.body, names, sign), count: 1, first: now, last: now };
+        await fetch(CA_DB + inst + '.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
+      }
+      if (caInst() === inst && !document.getElementById('aa-sec-answers').hidden) caLoad();
+    } catch (e) {}
+  }
+
+  const WCN_TEMPLATE_MBS = [
+    { h:'Settling in', rows:[
+      { k:'motivation', s:'Motivation', l:"Motivation / what's driving them" },
+      { k:'feeling', s:'How they feel about starting', l:"How they're feeling about starting" },
+      { k:'ssaRole', s:'SSA role explained', l:'SSA role, ongoing support' } ]},
+    { h:'Retention notes', rows:[
+      { k:'concerns', s:'Concerns', l:'Concerns raised (work / family / time / online study)' },
+      { k:'time', s:'Time commitment', l:'Time commitment 20 to 25 hours per week, how will they manage this' },
+      { raw:'(First subject will be a bit more, while they settle in)' },
+      { k:'support', s:'Support discussed', l:'Support discussed', plain:true } ]},
+    { h:'Study plan', rows:[
+      { k:'degreePath', s:'Study plan and credit', l:'Study plan reviewed (check for credit)', blank:'Y / N', ai:'Y | N' },
+      { k:'enrolment', s:'Enrolment', l:'Enrolment (all study periods)', blank:'Confirmed / Pending / Not done', ai:'Confirmed | Pending | Not done' },
+      { k:'nextAward', s:'Next award', l:'Next award intention (for example Graduate Certificate to MBA)', blank:'Interested / Not Interested (Reason) / Undecided', ai:'Interested | Not Interested (put the reason in brackets) | Undecided' } ]},
+    { h:'Next steps', rows:[
+      { k:'timezone', s:'Time zone and best time', l:'Time zone / best contact time' },
+      { k:'studentTodo', s:'Student to-do', l:'Student to-do' },
+      { k:'ssaTodo', s:'SSA to-do', l:'SSA to-do' },
+      { k:'nextCall', s:'Next call', l:'Next call booked (date/time)', blank:'Y / N', ai:'Y | N, then the date and time if given' } ]},
+    { h:'Confirm access', short:'Confirm access', link:['Canvas login', 'https://mbs.edu/canvas'], rows:[
+      { k:'emailLms', s:'Email and Canvas access', l:'Student email + Canvas access', blank:'Y / N', ai:'Y | N' },
+      { k:'platforms', s:'Yellowdig and Engageli', l:'Set up on Yellowdig and Engageli', blank:'Y / N', ai:'Y | N' },
+      { k:'quant', s:'Quant Refresher', l:'Quant Refresher self-diagnosis test mentioned', blank:'Y / N', ai:'Y | N' } ]}
+  ];
+
+  function wcnK(k) { return isMbs() ? 'mbs-' + k : k; }
+  function wcnTpl() { return isMbs() ? WCN_TEMPLATE_MBS : WCN_TEMPLATE; }
+  function wcnMbu(code) { return MBU_UNITS.find(function (u) { return u.code === code; }) || null; }
+  function wcnAllCodes() {
+    if (!isMbs()) return Object.keys(COURSE_INFO).sort();
+    return MBU_UNITS.map(function (u) { return u.code; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+  }
+  function wcnUnitName(c) { return isMbs() ? ((wcnMbu(c) || {}).name || '') : ((COURSE_INFO[c] || {}).name || ''); }
+
+  function wcnTalkMbs() {
+    const box = document.getElementById('wcn-talk');
+    const u = wcnMbu(wcnUnit());
+    if (!u) { box.innerHTML = '<div class="wcn-talk-empty">Pick the student\'s first subject to see talking points for it.</div>'; return; }
+    let h = '<div class="wcn-unit-hd"><span>' + u.code + '</span> ' + eaEsc(u.name) + '</div><span class="wcn-prog">' + eaEsc(u.prog + ', ' + u.tier) + '</span>';
+    const tp = function (t, body) { h += '<div class="wcn-tp"><b>' + t + '</b>' + body + '</div>'; };
+    const ul = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + eaEsc(x) + '</li>'; }).join('') + '</ul>'; };
+    tp('What it covers', eaEsc(u.about));
+    tp('Assessments', '<ul>' + u.assess.map(function (a) { return '<li>' + eaEsc(a[0] + ' (' + a[2] + '), ' + a[1]) + (a[3] ? ', hurdle' : '') + '</li>'; }).join('') + '</ul>');
+    tp('Needs first', eaEsc(u.pre));
+    tp('Time and format', eaEsc(u.hours));
+    tp('Study load', '20 to 25 hours a week. The first subject takes a bit more while they settle in.');
+    if ((u.tips || []).length) tp('Tips to share', ul(u.tips));
+    if ((u.watch || []).length) tp('Watch for', ul(u.watch));
+    tp('Runs in', eaEsc(MBU_SP.key + ', ' + MBU_SP.teach));
+    if ((u.outcomes || []).length) h += '<div class="wcn-tp"><details><summary>What they will be able to do</summary>' + ul(u.outcomes) + '</details></div>';
+    box.innerHTML = h;
+  }
+
+  function wcnLoad() {
+    const m = isMbs();
+    const pad = document.getElementById('wcn-pad');
+    const out = document.getElementById('wcn-out');
+    const pick = document.getElementById('wcn-prog-pick');
+    const find = document.getElementById('wcn-find');
+    const progs = m ? ['MBA', 'MABA'] : Object.keys(PLANNER_PROGRAMS);
+    pick.innerHTML = '<option value="">All programs</option>' + progs.map(function (p) { return '<option>' + eaEsc(p) + '</option>'; }).join('');
+    pick.value = wcnLS(wcnK('wcn-prog'));
+    if (pick.selectedIndex < 0) { pick.value = ''; wcnLS(wcnK('wcn-prog'), null); }
+    if (wcnUnit()) wcnLS(wcnK('wcn-unit'), wcnUnit()); else wcnLS(wcnK('wcn-unit'), null);
+    find.value = '';
+    find.placeholder = m ? 'Type to narrow the list, e.g. marketing or BUSA90' : 'Type to narrow the list, e.g. marketing or ZZBU65';
+    document.getElementById('wcn-first-hd').textContent = m ? 'First subject' : 'First unit';
+    document.getElementById('wcn-first-lbl').textContent = m ? 'First subject (' + MBU_SP.key + ')' : 'First unit';
+    wcnFillUnits();
+    pad.value = wcnLS(wcnK('wcn-pad'));
+    out.value = wcnLS(wcnK('wcn-out'));
+    document.getElementById('wcn-outcard').hidden = !out.value;
+    document.getElementById('wcn-unplaced').innerHTML = '';
+    document.getElementById('wcn-msg').textContent = '';
+    try { const u = JSON.parse(wcnLS(wcnK('wcn-unplaced')) || '[]'); if (u.length) wcnShowUnplaced(u); } catch (e) {}
+    wcnCover();
+    wcnTalk();
+  }
+
+  function aaInstText() {
+    const m = isMbs();
+    const s = document.getElementById('ea-sub-line');
+    if (s) s.textContent = m
+      ? 'Paste a draft. It gets rewritten in the MBS Online adviser voice, checked against our MBS key dates, subjects and processes, and you get told what changed and why.'
+      : 'Paste a draft. It gets rewritten in the UNSW advisor voice, checked against our key dates and unit names, and you get told what changed and why.';
+    const ss = document.getElementById('sms-sub-line');
+    if (ss) ss.textContent = 'Type what you need to say, rough is fine. You get two versions in the ' + (m ? 'MBS Online' : 'UNSW Online') + ' SMS style, each kept to two segments (306 characters) at most, with the team number and email in the close.';
+    const sd = document.getElementById('sms-draft');
+    if (sd) sd.placeholder = m
+      ? 'e.g. remind Priya to enrol in Financial Accounting for SP1 before Monday 11th January, early access opens once enrolled'
+      : 'e.g. remind Sam to register for their ZZBU6501 class in myUNSW before Week 1';
+  }
+
+  function aaInstChanged() {
+    if (!initEmailAssistant._done) return;
+    aaInstText();
+    eaResult = null; eaWoven = {}; eaAdded = {}; eaQSugg = {}; eaQBusy = -1; eaWeaveError = '';
+    document.getElementById('ea-output').innerHTML = '<div class="ea-out-empty">Your rewritten email will appear here,<br>along with what changed and why.</div>';
+    document.getElementById('ea-copy').style.display = 'none';
+    smsRes = null;
+    smsRender();
+    caData = {}; caEditing = '';
+    if (!document.getElementById('aa-sec-answers').hidden) caLoad();
+    if (wcnInit._done) wcnLoad();
+  }
+
+  function aaBind() {
+    aaInstText();
+    let from = 'team';
+    try { from = localStorage.getItem('sms-from') || 'team'; document.getElementById('sms-me').value = localStorage.getItem('sms-me') || ''; } catch (e) {}
+    smsSetFrom(from);
+    document.getElementById('sms-from').addEventListener('click', function (e) { const b = e.target.closest('[data-smsfrom]'); if (b) smsSetFrom(b.dataset.smsfrom); });
+    document.getElementById('sms-me').addEventListener('input', function () { try { localStorage.setItem('sms-me', this.value.trim()); } catch (e) {} });
+    document.getElementById('sms-go').addEventListener('click', smsWrite);
+    document.getElementById('sms-output').addEventListener('input', function (e) {
+      const t = e.target.closest('[data-smsi]');
+      if (!t || !smsRes) return;
+      const i = +t.dataset.smsi;
+      if (smsRes.versions[i]) smsRes.versions[i].text = t.value;
+      smsMeta(i);
+    });
+    document.getElementById('sms-output').addEventListener('click', function (e) {
+      const b = e.target.closest('[data-smscopy]');
+      if (!b) return;
+      const ta = document.querySelector('[data-smsi="' + b.dataset.smscopy + '"]');
+      if (ta) eaToClipboard(ta.value, eaEsc(ta.value), b, '\ud83d\udccb Copy SMS');
+    });
+    document.getElementById('ca-search').addEventListener('input', caRender);
+    document.getElementById('ca-list').addEventListener('click', caClick);
+    smsRender();
+  }
+
   function aaShow(sec) {
-    if (['email', 'answers', 'wc'].indexOf(sec) < 0) sec = 'email';
+    if (['email', 'sms', 'answers', 'wc'].indexOf(sec) < 0) sec = 'email';
     document.querySelectorAll('#aa-nav .aa-navbtn').forEach(function (b) { b.classList.toggle('active', b.dataset.aasec === sec); });
     document.querySelectorAll('#tab-email .aa-sec').forEach(function (el) { el.hidden = el.id !== 'aa-sec-' + sec; });
     wcnLS('aa-sec', sec);
     if (sec === 'wc') wcnInit();
+    if (sec === 'answers') caLoad();
   }
 
   function aaInit() {
@@ -7181,7 +7796,7 @@ notes,
     document.getElementById('ea-tones').addEventListener('click', function(e) {
       const b = e.target.closest('.ea-tone');
       if (!b) return;
-      document.querySelectorAll('.ea-tone').forEach(function(x) { x.classList.remove('active'); });
+      document.querySelectorAll('#ea-tones .ea-tone').forEach(function(x) { x.classList.remove('active'); });
       b.classList.add('active');
       eaType = b.dataset.tone;
       document.getElementById('ea-tone-hint').textContent = (EA_TYPES[eaType] || {}).hint || '';
@@ -7242,6 +7857,7 @@ notes,
     });
 
     document.getElementById('ea-tone-hint').textContent = (EA_TYPES[eaType] || {}).hint || '';
+    aaBind();
     eaKeyNote();
   }
 
@@ -14020,6 +14636,7 @@ ${cardsHTML}
     try { render(); } catch (e) {}
     // Notices are still per institution.
     try { nbLoad(); } catch (e) {}
+    try { aaInstChanged(); } catch (e) {}
     try { if (typeof loadKanban === "function") {
       activeKanbanSchool = (inst === "mbs") ? "MBS" : "UNSW";
       loadKanban();
@@ -14037,7 +14654,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-29-01";
+  const HUB_BUILD = "2026-12-29-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
