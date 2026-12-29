@@ -2371,33 +2371,20 @@
     .aa-navbtn { padding:8px 16px; border-radius:20px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.8rem; font-weight:700; cursor:pointer; font-family:inherit; color:#6b7280; transition:all .12s; }
     .aa-navbtn:hover { border-color:#1e3a5f; color:#1e3a5f; }
     .aa-navbtn.active { border-color:#1e3a5f; background:#1e3a5f; color:#fff; }
-    .mbdr-wrap { padding:18px 22px 50px; max-width:1100px; }
-    .mbdr-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
-    .mbdr-head h2 { margin:0; font-size:1.3rem; color:#1e3a5f; }
-    .mbdr-head select { border:1.5px solid #e5e7eb; border-radius:8px; padding:7px 10px; font-family:inherit; font-size:0.82rem; }
-    .mbdr-sub { font-size:0.8rem; color:#6b7280; margin:0 0 12px; line-height:1.5; }
-    .mbdr-key { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
-    .mbdr-chip { display:inline-block; border-radius:10px; padding:2px 9px; font-size:0.72rem; font-weight:800; }
-    .mbdr-chip.big { font-size:0.9rem; padding:4px 12px; }
+    .mbdr-wrap .mbs-subtabs { padding:0; margin:0 0 14px; }
+    .mbdr-chip { display:inline-block; border-radius:10px; padding:2px 9px; font-size:0.66rem; font-weight:800; }
     .mbdr-chip.g { background:#d1fae5; color:#065f46; }
     .mbdr-chip.a { background:#fef3c7; color:#92400e; }
     .mbdr-chip.o { background:#ffedd5; color:#9a3412; }
     .mbdr-chip.r { background:#fee2e2; color:#991b1b; }
     .mbdr-chip.none { background:#f3f4f6; color:#6b7280; }
-    .mbdr-chip.sus { outline:2px dashed #f59e0b; outline-offset:1px; }
-    .mbdr-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:12px 16px; margin-bottom:10px; }
-    .mbdr-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .mbdr-name { font-weight:800; color:#1f2937; font-size:0.92rem; }
-    .mbdr-rate { margin-left:auto; }
-    .mbdr-last { font-size:0.78rem; color:#4b5563; margin-top:6px; }
-    .mbdr-hist { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:8px; font-size:0.74rem; }
-    .mbdr-hist > b { font-size:0.66rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; width:100%; }
-    .mbdr-h i { font-style:normal; color:#6b7280; margin-right:4px; }
-    .mbdr-h .mbdr-chip.sus { margin-left:3px; }
-    .mbdr-why { margin-top:8px; font-size:0.8rem; }
-    .mbdr-why summary { cursor:pointer; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; }
-    .mbdr-why ul { margin:6px 0 0; padding-left:18px; line-height:1.5; }
-    .mbdr-warn { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:9px 13px; font-size:0.8rem; margin-bottom:12px; }
+    .mbdr-chip.sus, .dr-rate-locked.sus { outline:2px dashed #f59e0b; outline-offset:1px; }
+    .mbdr-hist { display:flex; flex-wrap:wrap; gap:5px 10px; align-items:center; font-size:0.64rem; }
+    .mbdr-hist > b { font-size:0.58rem; text-transform:uppercase; letter-spacing:0.4px; color:#9ca3af; width:100%; font-weight:700; }
+    .mbdr-h i { font-style:normal; color:#6b7280; margin-right:3px; }
+    .mbdr-warn { grid-column:1/-1; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:9px 13px; font-size:0.78rem; }
+    .mbdr-src { font-size:0.58rem; color:#9ca3af; margin-top:4px; }
+    .mbdr-tag { display:inline-block; margin-top:4px; margin-right:4px; font-size:0.6rem; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; padding:2px 7px; border-radius:10px; background:#f3f4f6; color:#374151; }
     .mcs-wrap { padding:18px 22px 50px; max-width:1200px; }
     .mcs-wrap .mbs-subtabs { padding:0; }
     .mcs-head h2 { margin:0 0 4px; font-size:1.3rem; color:#1e3a5f; }
@@ -3017,11 +3004,51 @@
 
 <!-- Historical Drop Rate Tab -->
 <div class="tab-panel" id="tab-droprate">
-  <div class="mbs-only mbdr-wrap">
-    <div class="mbdr-head"><h2>📉 Historical Drop Rate</h2><select id="mbdr-sp" aria-label="Study period"></select></div>
-    <p class="mbdr-sub">The drop rate each subject carried into a study period, from the MBS Results and Forecasts workbook (29th December 2026). It shows where students have walked away from a subject before, so it tells you where a call changes an outcome, not who is in trouble. Highest first. Name the subject, never the rate. No history means unknown, not safe, and 0% can mean there was no earlier run to go on.</p>
-    <div class="mbdr-key"><span class="mbdr-chip g">5% or less</span><span class="mbdr-chip a">to 10%</span><span class="mbdr-chip o">to 14%</span><span class="mbdr-chip r">over 14%</span><span class="mbdr-chip none">No history</span></div>
-    <div id="mbdr-list"></div>
+  <div class="mbs-only droprate-wrap mbdr-wrap">
+    <div class="droprate-header">
+      <h2>Historical Drop Rate</h2>
+      <select id="mbdr-sp" class="droprate-sp-select" aria-label="Study period"></select>
+      <input id="mbdr-search" spellcheck="false" class="dr-search" type="text" placeholder="Search subjects…">
+      <span class="droprate-save-note">Notes are shared with the team when you press Save</span>
+    </div>
+    <div class="dr-howto">
+      <div class="dr-howto-hd">🧭 How to use these insights</div>
+      <div class="dr-howto-lead">A drop rate is where students have walked away from this subject before. It tells you where a call changes an outcome, not who is in trouble.</div>
+      <div class="dr-howto-cols">
+        <div class="dr-howto-col">
+          <h4>Reading it</h4>
+          <div class="dr-key">
+            <span style="background:#d1fae5;color:#065f46;">≤5%</span>
+            <span style="background:#fef3c7;color:#92400e;">to 10%</span>
+            <span style="background:#ffedd5;color:#9a3412;">to 14%</span>
+            <span style="background:#fee2e2;color:#991b1b;">14%+</span>
+            <span style="background:#f3f4f6;color:#6b7280;">no history</span>
+          </div>
+          <ul>
+            <li>Over 10% is flagged and sorts first. Under 5% is hidden, so this page is already the shortlist.</li>
+            <li>🔒 is the rate for this study period. 📊 is the rate from the last time the subject ran.</li>
+            <li><strong>No history means unknown, not safe.</strong></li>
+          </ul>
+        </div>
+        <div class="dr-howto-col">
+          <h4>Using it</h4>
+          <ul>
+            <li><strong>This is your call order.</strong> Week one beats week five, because most of these reasons bite early.</li>
+            <li><strong>Name the subject, never the rate.</strong> The Watch for and What helps lines come from Unit Information.</li>
+          </ul>
+        </div>
+        <div class="dr-howto-col">
+          <h4>On each card</h4>
+          <ul>
+            <li>Tier, credit points, what comes before it, and every assessment with its weight. The objection is usually about one piece of work.</li>
+            <li>Your notes save straight to the team.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dr-howto-foot">Leave of Absence is a last resort. Ask why first, then point at what is still available to them. Rates come from the MBS Results and Forecasts workbook (29th December 2026).</div>
+    </div>
+    <div class="mbs-subtabs" id="mbdr-tabs"></div>
+    <div id="mbdr-list" class="droprate-grid"></div>
   </div>
   <div class="droprate-wrap">
     <div class="droprate-header">
@@ -14732,7 +14759,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-30-01";
+  const HUB_BUILD = "2026-12-30-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -15729,11 +15756,15 @@ ${cardsHTML}
   let mbdrSp = 'SP1 2027';
   try { mbdrSp = sessionStorage.getItem('mbdr-sp') || 'SP1 2027'; } catch (e) {}
 
+  let mbdrProg = 'MBA';
+  try { mbdrProg = sessionStorage.getItem('mbdr-prog') || 'MBA'; } catch (e) {}
+  let mbdrNotes = null;
+
   function mbdrInfo(code) {
     let hit = null;
-    MCS_MBA.forEach(function (t) { t.rows.forEach(function (r) { if (r[0] === code) hit = { name: r[1], prog: 'MBA', tier: t.tier }; }); });
-    MCS_MABA.forEach(function (t) { t.rows.forEach(function (r) { if (r[0] === code) hit = { name: r[1], prog: 'MABA', tier: t.tier.replace(/ \(.*/, '') }; }); });
-    return hit || { name: code, prog: '', tier: '' };
+    MCS_MBA.forEach(function (t) { t.rows.forEach(function (r) { if (r[0] === code) hit = { name: r[1], prog: 'MBA', tier: t.tier, cp: r[2], pre: r[4] + (r[5] ? '. Plus ' + r[5] : '') }; }); });
+    MCS_MABA.forEach(function (t) { t.rows.forEach(function (r) { if (r[0] === code) hit = { name: r[1], prog: 'MABA', tier: t.tier.replace(/ \(.*/, ''), cp: r[2], pre: r[4] }; }); });
+    return hit || { name: code, prog: 'MBA', tier: '', cp: '', pre: '' };
   }
   function mbdrCls(v) {
     if (v == null) return 'none';
@@ -15742,40 +15773,157 @@ ${cardsHTML}
     if (v <= 14) return 'o';
     return 'r';
   }
-  function mbdrChip(v, big, sus) {
-    return '<span class="mbdr-chip ' + mbdrCls(v) + (big ? ' big' : '') + (sus ? ' sus' : '') + '"' + (sus ? ' title="Check this figure"' : '') + '>' + (v == null ? 'No history' : v + '%') + '</span>';
+  function mbdrKey(s) { const m = s.match(/SP(\d) (\d{4})/); return m ? +m[2] * 10 + +m[1] : 0; }
+  function mbdrRate(sp, code) {
+    const row = (MBDR[sp] || []).find(function (x) { return x[0] === code; });
+    if (row && row[1] != null) return { v: row[1], src: 'exact' };
+    if (row && row[2] != null) return { v: row[2], src: 'last', lbl: 'last run' };
+    const ck = mbdrKey(sp);
+    let best = null, bk = -1;
+    MBDR_ORDER.forEach(function (s) {
+      const k = mbdrKey(s);
+      if (k >= ck || k <= bk) return;
+      const x = (MBDR[s] || []).find(function (y) { return y[0] === code; });
+      if (x && x[1] != null) { best = { v: x[1], src: 'prior', lbl: s, sus: !!MBDR_SUSPECT[s] }; bk = k; }
+    });
+    if (best) return best;
+    const man = parseFloat((((mbdrNotes || {})[code] || {}).dropRates || {})[sp]);
+    if (!isNaN(man)) return { v: man, src: 'manual' };
+    return { v: null, src: 'none' };
+  }
+  function mbdrRateHtml(sp, code, rt) {
+    const cls = 'rate-' + ({ g: 'green', a: 'amber', o: 'orange', r: 'red', none: 'none' })[mbdrCls(rt.v)];
+    if (rt.src === 'exact') {
+      const sus = !!MBDR_SUSPECT[sp];
+      return '<div class="dr-rate-locked ' + cls + (sus ? ' sus' : '') + '"' + (sus ? ' title="Check this figure"' : '') + '><span class="dr-lock-icon">🔒</span> ' + rt.v + '%</div>';
+    }
+    if (rt.src === 'last' || rt.src === 'prior') {
+      return '<div class="dr-rate-locked ' + cls + (rt.sus ? ' sus' : '') + '" style="opacity:0.8;" title="Most recent data, ' + (rt.src === 'last' ? 'the last time it ran' : 'from ' + rt.lbl) + '"><span class="dr-lock-icon">📊</span> ' + rt.v + '% <span style="font-size:0.6rem;font-weight:500;opacity:0.8;">' + rt.lbl + '</span></div>';
+    }
+    const cur = (((mbdrNotes || {})[code] || {}).dropRates || {})[sp] || '';
+    return '<input class="dr-rate-input" type="text" placeholder="e.g. 12%" spellcheck="false" value="' + mbsEsc(cur) + '" data-code="' + code + '">';
+  }
+  function mbdrCard(code, sp) {
+    const info = mbdrInfo(code), rt = mbdrRate(sp, code);
+    const u = MBU_UNITS.find(function (x) { return x.code === code; });
+    const high = rt.v != null && rt.v > 10;
+    const saved = (mbdrNotes || {})[code] || {};
+    const hist = [];
+    MBDR_ORDER.forEach(function (s) {
+      if (s === sp) return;
+      (MBDR[s] || []).forEach(function (x) {
+        if (x[0] === code && x[1] != null) hist.push('<span class="mbdr-h"><i>' + s + '</i><span class="mbdr-chip ' + mbdrCls(x[1]) + (MBDR_SUSPECT[s] ? ' sus" title="Check this figure' : '') + '">' + x[1] + '%</span></span>');
+      });
+    });
+    const lbl = function (t) { return '<div style="color:#9ca3af;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:1px;">' + t + '</div>'; };
+    const otherSp = u && sp !== MBU_SP.key;
+    let digest = '<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:14px;' + (u ? 'margin-bottom:7px;' : '') + '">' +
+        '<span style="font-size:0.66rem;">' + lbl('Tier') + '<span style="font-weight:600;">' + mbsEsc(info.tier || 'Not listed') + '</span></span>' +
+        '<span style="font-size:0.66rem;">' + lbl('Credit points') + '<span style="font-weight:600;">' + mbsEsc(info.cp || 'Not listed') + '</span></span>' +
+        '<span style="font-size:0.66rem;flex:1;min-width:160px;">' + lbl('Before it') + '<span style="font-weight:600;">' + mbsEsc(info.pre || 'Not listed') + '</span></span>' +
+      '</div>';
+    if (u) {
+      digest += lbl('Assessments') + '<div style="display:flex;flex-wrap:wrap;gap:3px;">' + u.assess.map(function (a) {
+        return '<span style="background:#eff6ff;color:#1e40af;border-radius:4px;padding:2px 6px;font-size:0.6rem;">' + mbsEsc(a[0]) + ' (' + mbsEsc(a[2]) + ')' + (a[3] ? ' hurdle' : '') + '</span>';
+      }).join('') + '</div>' + (otherSp ? '<div class="mbdr-src">Subject details from ' + MBU_SP.key + ' Unit Information</div>' : '');
+    }
+    digest += '</div>';
+    const ws = u && ((u.watch || []).length || (u.tips || []).length) ? '<div class="dr-ws" title="From Unit Information, not from student survey data">' +
+      ((u.watch || []).length ? '<div class="dr-ws-row"><span class="dr-ws-lbl">Watch for</span>' + mbsEsc(u.watch.join('. ')) + '</div>' : '') +
+      ((u.tips || []).length ? '<div class="dr-ws-row say"><span class="dr-ws-lbl">What helps</span>' + mbsEsc(u.tips[0]) + '</div>' : '') + '</div>' : '';
+    return '<div class="dr-card' + (high ? ' high-drop' : '') + '" data-search="' + mbsEsc((code + ' ' + info.name + ' ' + info.tier).toLowerCase()) + '"' + (high ? '' : ' style="border-top-color:' + (info.prog === 'MABA' ? '#065f46' : '#1e3a5f') + ';"') + '>' +
+      '<div style="display:flex;align-items:flex-start;gap:10px;">' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div class="dr-card-head"><div class="dr-code">' + code + '</div><div class="dr-name">' + mbsEsc(info.name) + '</div></div>' +
+          (high ? '<span class="dr-high-badge">⚠️ High Drop Risk</span> ' : '') + (info.tier ? '<span class="mbdr-tag">' + mbsEsc(info.tier) + '</span>' : '') +
+        '</div>' +
+        '<div style="flex-shrink:0;text-align:right;min-width:95px;"><div class="dr-field-label" style="margin-bottom:4px;white-space:nowrap;">' + sp + '</div>' + mbdrRateHtml(sp, code, rt) + '</div>' +
+      '</div>' +
+      (u && u.about ? '<div style="font-size:0.67rem;color:#6b7280;line-height:1.4;">' + mbsEsc(u.about.length > 160 ? u.about.substring(0, 160) + '…' : u.about) + '</div>' : '') +
+      digest + ws +
+      (hist.length ? '<div class="mbdr-hist"><b>Other study periods</b>' + hist.join('') + '</div>' : '') +
+      '<div><div class="dr-field-label" style="margin-bottom:4px;">Selling Points & Notes <span style="font-weight:400;font-size:0.6rem;color:#9ca3af;">• bullet per line</span></div>' +
+      '<textarea class="dr-notes-input" placeholder="• Add a selling point&#10;• Talk to specific outcomes&#10;• Flag any considerations" data-code="' + code + '">' + mbsEsc(saved.notes || '') + '</textarea></div>' +
+      '<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;"><span class="dr-saved">✓ Saved</span><button class="dr-save-btn" data-mbdrsave="' + code + '"' + (mbdrNotes ? '' : ' disabled title="Notes could not load, so saving is off to protect the team\u2019s notes"') + '>Save</button></div>' +
+    '</div>';
   }
 
-  function mbdrRender() {
+  function mbdrLoadNotes() {
+    fetch(DROPRATE_DB).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
+      mbdrNotes = (d && typeof d === 'object') ? d : {};
+      unitNotes = mbdrNotes;
+      mbdrRender();
+    }).catch(function () { mbdrNotes = null; mbdrRender(true); });
+  }
+
+  function mbdrRender(loadFailed) {
     const sel = document.getElementById('mbdr-sp');
+    const bar = document.getElementById('mbdr-tabs');
     const box = document.getElementById('mbdr-list');
-    if (!sel || !box) return;
+    if (!sel || !bar || !box) return;
     if (!MBDR[mbdrSp]) mbdrSp = MBDR_ORDER[0];
     sel.innerHTML = MBDR_ORDER.map(function (s) { return '<option' + (s === mbdrSp ? ' selected' : '') + '>' + s + '</option>'; }).join('');
-    const rows = (MBDR[mbdrSp] || []).slice().sort(function (a, b) {
-      const x = a[1] == null ? (a[2] == null ? -1 : a[2]) : a[1], y = b[1] == null ? (b[2] == null ? -1 : b[2]) : b[1];
-      return y - x;
+    if (mbdrNotes === null && loadFailed !== true) { box.innerHTML = '<div class="dr-empty">Loading…</div>'; mbdrLoadNotes(); return; }
+    const srch = document.getElementById('mbdr-search');
+    if (srch) srch.value = '';
+    const shown = (MBDR[mbdrSp] || []).map(function (r) { return r[0]; }).filter(function (c) {
+      const v = mbdrRate(mbdrSp, c).v;
+      return v === null || v > 5;
     });
-    let h = MBDR_SUSPECT[mbdrSp] ? '<div class="mbdr-warn">\u26a0\ufe0f ' + mbsEsc(MBDR_SUSPECT[mbdrSp]) + '</div>' : '';
-    h += rows.map(function (r) {
-      const code = r[0], info = mbdrInfo(code);
-      const hist = [];
-      MBDR_ORDER.forEach(function (s) {
-        if (s === mbdrSp) return;
-        (MBDR[s] || []).forEach(function (x) { if (x[0] === code && x[1] != null) hist.push('<span class="mbdr-h"><i>' + s + '</i>' + mbdrChip(x[1], false, !!MBDR_SUSPECT[s]) + '</span>'); });
+    const by = { MBA: [], MABA: [] };
+    shown.forEach(function (c) { by[mbdrInfo(c).prog].push(c); });
+    if (mbdrProg !== 'MBA' && mbdrProg !== 'MABA') mbdrProg = 'MBA';
+    bar.innerHTML = ['MBA', 'MABA'].map(function (p) { return '<button class="' + (p === mbdrProg ? 'on' : '') + '" data-mbdrprog="' + p + '">' + p + ' · ' + by[p].length + '</button>'; }).join('');
+    const list = by[mbdrProg].sort(function (a, b) {
+      const va = mbdrRate(mbdrSp, a).v, vb = mbdrRate(mbdrSp, b).v;
+      const x = va == null ? -1 : va, y = vb == null ? -1 : vb;
+      if (y !== x) return y - x;
+      return mbdrInfo(a).name.localeCompare(mbdrInfo(b).name);
+    });
+    let h = MBDR_SUSPECT[mbdrSp] ? '<div class="mbdr-warn">⚠️ ' + mbsEsc(MBDR_SUSPECT[mbdrSp]) + '</div>' : '';
+    if (loadFailed === true) h += '<div class="mbdr-warn">Team notes could not load, so saving is switched off. Refresh the page to try again.</div>';
+    h += list.map(function (c) { return mbdrCard(c, mbdrSp); }).join('');
+    box.innerHTML = list.length ? h : h + '<div class="dr-empty" style="grid-column:1/-1;">No ' + mbdrProg + ' subjects with a drop rate above 5% in ' + mbdrSp + '.</div>';
+    box.querySelectorAll('.dr-notes-input').forEach(function (ta) {
+      ta.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const pos = ta.selectionStart;
+        ta.value = ta.value.slice(0, pos) + '\n• ' + ta.value.slice(pos);
+        ta.selectionStart = ta.selectionEnd = pos + 3;
       });
-      const u = (mbdrSp === MBU_SP.key) ? MBU_UNITS.find(function (x) { return x.code === code; }) : null;
-      return '<div class="mbdr-card">' +
-        '<div class="mbdr-top"><span class="mcs-code">' + code + '</span><span class="mbdr-name">' + mbsEsc(info.name) + '</span>' +
-          (info.prog ? '<span class="mbu-chip">' + mbsEsc(info.prog + (info.tier ? ', ' + info.tier : '')) + '</span>' : '') +
-          '<span class="mbdr-rate">' + mbdrChip(r[1], true, !!MBDR_SUSPECT[mbdrSp]) + '</span></div>' +
-        (r[2] != null ? '<div class="mbdr-last">Drop rate the last time it ran: <b>' + r[2] + '%</b></div>' : '') +
-        (hist.length ? '<div class="mbdr-hist"><b>Rate going into other study periods</b>' + hist.join('') + '</div>' : '') +
-        (u && (u.watch || []).length ? '<details class="mbdr-why"><summary>Watch for, from Unit Information</summary><ul>' + u.watch.map(function (w) { return '<li>' + mbsEsc(w) + '</li>'; }).join('') + '</ul></details>' : '') +
-        '</div>';
-    }).join('');
-    box.innerHTML = h || '<div class="ea-out-empty">No subjects for this study period.</div>';
+      ta.addEventListener('focus', function () { if (!ta.value.trim()) ta.value = '• '; });
+    });
   }
+
+  document.addEventListener('click', function (e) {
+    const p = e.target.closest('[data-mbdrprog]');
+    if (p) {
+      mbdrProg = p.dataset.mbdrprog;
+      try { sessionStorage.setItem('mbdr-prog', mbdrProg); } catch (err) {}
+      mbdrRender();
+      return;
+    }
+    const s = e.target.closest('[data-mbdrsave]');
+    if (!s || !mbdrNotes) return;
+    const card = s.closest('.dr-card');
+    const code = s.dataset.mbdrsave;
+    const ri = card.querySelector('.dr-rate-input');
+    const ta = card.querySelector('.dr-notes-input');
+    unitNotes = mbdrNotes;
+    saveUnitNote(code, ri ? mbdrSp : null, ri ? ri.value.trim() : '', ta.value.trim()).then(function () {
+      const ok = card.querySelector('.dr-saved');
+      ok.style.display = 'inline';
+      setTimeout(function () { ok.style.display = 'none'; }, 2000);
+    });
+  });
+
+  document.addEventListener('input', function (e) {
+    if (!e.target || e.target.id !== 'mbdr-search') return;
+    const q = e.target.value.toLowerCase().trim();
+    document.querySelectorAll('#mbdr-list .dr-card').forEach(function (c) { c.style.display = (!q || c.dataset.search.indexOf(q) >= 0) ? '' : 'none'; });
+  });
 
   document.addEventListener('change', function (e) {
     if (!e.target || e.target.id !== 'mbdr-sp') return;
