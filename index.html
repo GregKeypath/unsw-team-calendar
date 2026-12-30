@@ -131,6 +131,99 @@
     .tab-btn[data-tab="overload"]::before  { content: '🎓'; }
     .tab-btn[data-tab="chg27"]::before     { content: '🆕'; }
 
+    .tab-btn[data-tab="jar"]::before { content: '🫙'; }
+    .jar-wrap { padding:18px 22px 60px; max-width:1180px; }
+    .jar-head h2 { margin:0 0 4px; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
+    .jar-head p { margin:0 0 18px; font-size:0.84rem; color:#4b5563; line-height:1.55; max-width:760px; }
+    .jar-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:stretch; }
+    @media (max-width:980px){ .jar-grid { grid-template-columns:1fr; } }
+    .jar-stage { position:relative; border-radius:18px; padding:18px 18px 20px; background:radial-gradient(ellipse at 50% 38%, #fff7e6 0%, #fdeccd 45%, #f6dcb4 100%); border:1px solid #f1d3a5; box-shadow:0 2px 12px rgba(146,64,14,0.08); text-align:center; overflow:hidden; }
+    .jar-svg { width:min(300px, 80%); height:auto; display:block; margin:6px auto 0; overflow:visible; position:relative; z-index:1; cursor:pointer; }
+    #jar-body { transform-box:fill-box; transform-origin:50% 100%; }
+    #jar-lid { transform-box:fill-box; transform-origin:100% 100%; }
+    #jar-tag { transform-box:fill-box; transform-origin:0% 0%; animation:jarSwing 4.5s ease-in-out infinite; }
+    @keyframes jarSwing { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(5deg); } }
+    .jar-svg:hover #jar-lid { transform:translateY(-3px); transition:transform .2s; }
+    .jar-drop-in { transform-box:fill-box; transform-origin:50% 50%; animation:jarFall .75s cubic-bezier(.3,1.35,.5,1) both; }
+    @keyframes jarFall { from { transform:translateY(var(--d)) rotate(var(--r)); opacity:.4; } to { transform:none; opacity:1; } }
+    .jar-twinkles { position:absolute; inset:0; pointer-events:none; z-index:0; }
+    .jar-twinkles span { position:absolute; color:#f59e0b; font-size:16px; opacity:0; animation:jarTwinkle 3.6s ease-in-out infinite; }
+    .jar-twinkles span:nth-child(1) { left:14%; top:22%; animation-delay:0s; }
+    .jar-twinkles span:nth-child(2) { left:82%; top:18%; animation-delay:.7s; font-size:12px; }
+    .jar-twinkles span:nth-child(3) { left:88%; top:55%; animation-delay:1.4s; }
+    .jar-twinkles span:nth-child(4) { left:9%; top:60%; animation-delay:2.1s; font-size:12px; }
+    .jar-twinkles span:nth-child(5) { left:22%; top:8%; animation-delay:2.8s; font-size:11px; }
+    .jar-twinkles span:nth-child(6) { left:72%; top:76%; animation-delay:1s; font-size:13px; }
+    @keyframes jarTwinkle { 0%,100% { opacity:0; transform:scale(.4) rotate(0deg); } 50% { opacity:.9; transform:scale(1.1) rotate(25deg); } }
+    .jar-count { position:relative; z-index:1; margin-top:8px; font-size:0.95rem; font-weight:800; color:#78350f; min-height:1.4em; }
+    .jar-count b { display:inline-block; font-size:1.5rem; color:#b45309; margin-right:4px; }
+    .jar-count b.bump { animation:jarBump .6s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes jarBump { 0% { transform:scale(1); } 40% { transform:scale(1.45); } 100% { transform:scale(1); } }
+    .jar-count small { display:block; font-size:0.72rem; font-weight:600; color:#92400e; opacity:.8; margin-top:2px; }
+    .jar-acts { position:relative; z-index:1; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+    .jar-btn { padding:9px 16px; border-radius:22px; border:none; background:#b45309; color:#fff; font-weight:800; font-size:0.8rem; cursor:pointer; font-family:inherit; box-shadow:0 2px 8px rgba(180,83,9,0.25); transition:transform .12s, background .12s; }
+    .jar-btn:hover { transform:translateY(-2px); background:#92400e; }
+    .jar-btn.alt { background:#fff; color:#92400e; border:1.5px solid #f1d3a5; box-shadow:none; }
+    .jar-btn.alt:hover { background:#fffbeb; }
+    .jar-btn:disabled { opacity:.5; cursor:default; transform:none; }
+    .jar-form { background:#fff; border:1px solid #e5e7eb; border-radius:18px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.04); display:flex; flex-direction:column; }
+    .jar-form-hd { font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#92400e; margin-bottom:10px; }
+    .jar-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin:10px 0 5px; display:block; }
+    .jar-text { width:100%; min-height:120px; border:1.5px solid #e5e7eb; border-radius:10px; padding:11px 13px; font-size:0.86rem; font-family:inherit; line-height:1.5; resize:vertical; background:#fffdf7; transition:background .2s; }
+    .jar-text:focus, .jar-name:focus, .jar-search:focus { outline:none; border-color:#d97706; box-shadow:0 0 0 3px rgba(217,119,6,0.12); }
+    .jar-len { text-align:right; font-size:0.66rem; color:#9ca3af; margin-top:3px; }
+    .jar-cols { display:flex; gap:8px; }
+    .jar-cols button { width:30px; height:30px; border-radius:8px; border:2px solid rgba(0,0,0,0.08); cursor:pointer; transition:transform .12s; transform:rotate(-4deg); }
+    .jar-cols button:nth-child(even) { transform:rotate(5deg); }
+    .jar-cols button.on { border-color:#1e3a5f; transform:scale(1.15) rotate(0deg); }
+    .jar-who { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+    .jar-name { flex:1; min-width:140px; border:1.5px solid #e5e7eb; border-radius:9px; padding:9px 11px; font-size:0.82rem; font-family:inherit; }
+    .jar-name:disabled { background:#f3f4f6; color:#9ca3af; }
+    .jar-anon { font-size:0.78rem; color:#374151; display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .jar-check { margin-top:12px; border:1px solid #c7d2fe; background:#eef2ff; border-radius:10px; padding:10px 12px; font-size:0.76rem; color:#312e81; line-height:1.5; }
+    .jar-check b { display:block; margin-bottom:4px; }
+    .jar-check mark { background:#c7d2fe; color:#312e81; border-radius:4px; padding:0 3px; }
+    .jar-check .jar-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .jar-check .jar-chips button { font-size:0.7rem; font-weight:700; border-radius:14px; padding:3px 10px; border:1px solid #a5b4fc; background:#fff; color:#3730a3; cursor:pointer; font-family:inherit; }
+    .jar-check .jar-chips button.kept { background:#dcfce7; border-color:#86efac; color:#166534; }
+    .jar-drop { margin-top:14px; padding:12px 18px; border-radius:12px; border:none; background:linear-gradient(135deg,#d97706,#b45309); color:#fff; font-size:0.92rem; font-weight:800; cursor:pointer; font-family:inherit; box-shadow:0 3px 10px rgba(180,83,9,0.3); transition:transform .12s; }
+    .jar-drop:hover { transform:translateY(-2px); }
+    .jar-drop:disabled { opacity:.6; cursor:default; transform:none; }
+    .jar-msg { font-size:0.76rem; color:#b91c1c; min-height:1.2em; margin-top:6px; }
+    .jar-msg.ok { color:#15803d; }
+    .jar-hint { font-size:0.68rem; color:#6b7280; line-height:1.45; margin-top:auto; padding-top:8px; }
+    .jar-fly { position:fixed; z-index:9999; width:46px; height:30px; border-radius:5px; pointer-events:none; box-shadow:0 4px 10px rgba(0,0,0,0.18); background-image:linear-gradient(transparent 46%, rgba(0,0,0,0.09) 48%, transparent 52%); }
+    .jar-spark { position:fixed; z-index:9999; pointer-events:none; font-size:16px; color:#f59e0b; }
+    .jar-all { margin-top:26px; }
+    .jar-all-hd { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .jar-all-hd h3 { margin:0; font-size:1.05rem; font-weight:800; color:#1b2b3d; }
+    .jar-filters { display:flex; gap:6px; }
+    .jar-filters button { padding:5px 13px; border-radius:16px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.74rem; font-weight:700; color:#6b7280; cursor:pointer; font-family:inherit; }
+    .jar-filters button.on { background:#92400e; border-color:#92400e; color:#fff; }
+    .jar-search { margin-left:auto; min-width:200px; border:1.5px solid #e5e7eb; border-radius:9px; padding:7px 11px; font-size:0.8rem; font-family:inherit; }
+    .jar-wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:18px; }
+    .jar-note-card { position:relative; border-radius:6px; padding:20px 16px 14px; box-shadow:0 3px 10px rgba(0,0,0,0.08); font-size:0.84rem; color:#1f2937; line-height:1.5; transform:rotate(var(--rot)); animation:jarCardIn .5s cubic-bezier(.3,1.3,.5,1) both; animation-delay:var(--dl); transition:transform .18s, box-shadow .18s; word-wrap:break-word; }
+    .jar-note-card:hover { transform:rotate(0deg) translateY(-4px) scale(1.02); box-shadow:0 8px 20px rgba(0,0,0,0.12); z-index:2; }
+    .jar-note-card::before { content:''; position:absolute; top:-8px; left:50%; width:62px; height:18px; transform:translateX(-50%) rotate(-3deg); background:rgba(255,255,255,0.6); border:1px solid rgba(0,0,0,0.05); }
+    @keyframes jarCardIn { from { opacity:0; transform:translateY(16px) rotate(0deg) scale(.9); } to { opacity:1; transform:rotate(var(--rot)); } }
+    .jar-note-meta { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; margin-top:12px; font-size:0.68rem; color:#6b7280; }
+    .jar-note-meta b { color:#374151; }
+    .jar-note-del { border:none; background:none; color:#9ca3af; font-size:0.66rem; cursor:pointer; padding:0; font-family:inherit; text-decoration:underline; }
+    .jar-note-del:hover { color:#b91c1c; }
+    .jar-inst { font-size:0.6rem; font-weight:800; letter-spacing:0.4px; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,0.7); color:#6b7280; margin-left:4px; }
+    .jar-empty { grid-column:1/-1; text-align:center; padding:36px 20px; color:#9ca3af; font-size:0.86rem; }
+    .jar-modal { position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.45); display:flex; align-items:center; justify-content:center; padding:20px; animation:jarFade .25s ease both; }
+    .jar-modal[hidden] { display:none; }
+    @keyframes jarFade { from { opacity:0; } to { opacity:1; } }
+    .jar-paper { position:relative; width:min(440px, 92vw); border-radius:8px; padding:34px 30px 22px; box-shadow:0 20px 50px rgba(0,0,0,0.3); transform-origin:50% 0; animation:jarUnfold .65s cubic-bezier(.3,1.25,.5,1) both; }
+    .jar-paper::before { content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(0,0,0,0.07); }
+    @keyframes jarUnfold { 0% { transform:perspective(800px) rotateX(-88deg) scale(.4); opacity:0; } 60% { opacity:1; } 100% { transform:perspective(800px) rotateX(0deg) scale(1); } }
+    .jar-paper-text { position:relative; font-size:1.12rem; line-height:1.55; color:#1f2937; font-weight:600; }
+    .jar-paper-meta { position:relative; margin-top:16px; font-size:0.76rem; color:#4b5563; }
+    .jar-paper-acts { position:relative; display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+    @media (prefers-reduced-motion: reduce) {
+      #jar-tag, .jar-twinkles span, .jar-note-card, .jar-paper, .jar-drop-in, .jar-count b.bump { animation:none !important; }
+    }
     .ov-wrap { padding:18px 22px 50px; max-width:1180px; }
     .ov-head h2 { margin:0 0 4px; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
     .ov-sub { font-size:0.78rem; color:#6b7280; margin:0 0 6px; line-height:1.55; max-width:800px; }
@@ -2732,6 +2825,7 @@
   <button class="tab-btn" data-tab="issues">Carousel and DP Issues</button>
   <button class="tab-btn" data-tab="overload">Program Cheat Sheet</button>
   <button class="tab-btn" data-tab="chg27">2027 Changes</button>
+  <button class="tab-btn" data-tab="jar">2027 Jar</button>
   <!-- Wishlist retired Oct 2026, nobody was using it. Uncomment this and the panel below to bring it back.
   <button class="tab-btn" data-tab="wishlist">Wishlist</button> -->
   <div class="theme-picker-wrap">
@@ -3790,6 +3884,92 @@ Kind regards,</div>
 </div>
 
 <!-- Notice Board tab -->
+<div class="tab-panel" id="tab-jar">
+  <div class="jar-wrap inst-both">
+    <div class="jar-head">
+      <h2>🫙 Our 2027 Jar</h2>
+      <p>Every time something good happens at work, write it on a note and drop it in. A student win, a kind email, a call that went well, a colleague who helped you out. Open it any time you need a lift, and at the end of the year we look back at all of it together.</p>
+    </div>
+    <div class="jar-grid">
+      <div class="jar-stage" id="jar-stage">
+        <div class="jar-twinkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+        <svg class="jar-svg" id="jar-svg" viewBox="0 0 300 360" role="img" aria-label="The 2027 jar">
+          <defs>
+            <linearGradient id="jar-glass" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.28"/>
+              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
+              <stop offset="1" stop-color="#bae6fd" stop-opacity="0.24"/>
+            </linearGradient>
+            <linearGradient id="jar-gold" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fcd34d"/>
+              <stop offset="1" stop-color="#d97706"/>
+            </linearGradient>
+            <clipPath id="jar-clip"><path d="M99,86 L99,94 C99,106 56,114 56,140 L56,310 C56,326 68,334 84,334 L216,334 C232,334 244,326 244,310 L244,140 C244,114 201,106 201,94 L201,86 Z"/></clipPath>
+          </defs>
+          <ellipse cx="150" cy="346" rx="100" ry="9" fill="rgba(15,23,42,0.13)"/>
+          <g id="jar-body">
+            <path d="M95,80 L95,92 C95,104 52,112 52,140 L52,312 C52,330 66,338 84,338 L216,338 C234,338 248,330 248,312 L248,140 C248,112 205,104 205,92 L205,80 Z" fill="#f8fafc" fill-opacity="0.55"/>
+            <g id="jar-notes" clip-path="url(#jar-clip)"></g>
+            <path d="M95,80 L95,92 C95,104 52,112 52,140 L52,312 C52,330 66,338 84,338 L216,338 C234,338 248,330 248,312 L248,140 C248,112 205,104 205,92 L205,80 Z" fill="url(#jar-glass)" stroke="#94a3b8" stroke-width="2.5"/>
+            <rect x="66" y="142" width="9" height="150" rx="4.5" fill="#fff" opacity="0.55"/>
+            <rect x="80" y="150" width="4" height="60" rx="2" fill="#fff" opacity="0.4"/>
+            <rect x="90" y="72" width="120" height="14" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          </g>
+          <g id="jar-lid">
+            <rect x="84" y="44" width="132" height="30" rx="8" fill="url(#jar-gold)" stroke="#b45309" stroke-width="2"/>
+            <rect x="92" y="52" width="116" height="3" rx="1.5" fill="#fff" opacity="0.45"/>
+            <rect x="92" y="61" width="116" height="2" rx="1" fill="#92400e" opacity="0.25"/>
+          </g>
+          <g id="jar-tag">
+            <path d="M206,82 C222,90 228,100 232,112" fill="none" stroke="#a16207" stroke-width="1.6"/>
+            <g transform="translate(232 112) rotate(14)">
+              <rect x="-24" y="0" width="48" height="28" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <circle cx="0" cy="5" r="2.2" fill="#d97706"/>
+              <text x="0" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e" font-family="inherit">2027</text>
+            </g>
+          </g>
+        </svg>
+        <div class="jar-count" id="jar-count"></div>
+        <div class="jar-acts">
+          <button class="jar-btn" id="jar-pull" type="button">✨ Pull out a good thing</button>
+          <button class="jar-btn alt" id="jar-readall" type="button">📜 Read them all</button>
+        </div>
+      </div>
+      <div class="jar-form">
+        <div class="jar-form-hd">✍️ Add a good thing</div>
+        <label class="jar-label" for="jar-text">What good thing happened?</label>
+        <textarea class="jar-text" id="jar-text" maxlength="300" placeholder="e.g. A student who nearly dropped out passed their first unit and emailed to say thank you."></textarea>
+        <div class="jar-len" id="jar-len">0 / 300</div>
+        <label class="jar-label">Paper</label>
+        <div class="jar-cols" id="jar-cols"></div>
+        <div class="jar-who">
+          <input class="jar-name" id="jar-name" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your first name">
+          <label class="jar-anon"><input type="checkbox" id="jar-anon"> Stay anonymous</label>
+        </div>
+        <div class="jar-check" id="jar-check" hidden></div>
+        <button class="jar-drop" id="jar-drop" type="button">🫙 Drop it in</button>
+        <div class="jar-msg" id="jar-msg"></div>
+        <div class="jar-hint">Never name a student. Possible names, IDs and contact details are hidden before your note goes in, and you can see exactly what will be saved.</div>
+      </div>
+    </div>
+    <div class="jar-all" id="jar-all">
+      <div class="jar-all-hd">
+        <h3 id="jar-all-title">All the good things</h3>
+        <div class="jar-filters" id="jar-filters">
+          <button type="button" class="on" data-jf="all">All</button>
+          <button type="button" data-jf="month">This month</button>
+          <button type="button" data-jf="mine">Mine</button>
+        </div>
+        <input class="jar-search" id="jar-search" autocomplete="off" spellcheck="false" placeholder="Search the notes">
+      </div>
+      <div class="jar-wall" id="jar-wall"></div>
+    </div>
+    <div class="jar-modal" id="jar-modal" hidden>
+      <div class="jar-paper" id="jar-paper"></div>
+    </div>
+  </div>
+</div>
+
 <div class="tab-panel" id="tab-chg27">
   <div class="mbs-only mbs-soon">
     <span class="tagline">MBS</span>
@@ -7706,7 +7886,7 @@ notes,
     }).join('\n');
   }
 
-  function rpScrub(t, toks, st) {
+  function rpScrub(t, toks, st, keepPersonal) {
     if (!String(t || '').trim()) return '';
     const tag = function (k, label) { return function () { st[k]++; return label; }; };
     const okUrl = {};
@@ -7746,7 +7926,7 @@ notes,
       caNames(x).forEach(function (n) { if (toks.indexOf(n) < 0) x = rpHideName(x, n, '[Adviser Name]', st); });
       return x.replace(/\[Student Name\](?:[ ]\[Student Name\])+/g, '[Student Name]');
     }).join('');
-    return rpPersonal(s, st).replace(/\n{3,}/g, '\n\n').trim();
+    return (keepPersonal ? s : rpPersonal(s, st)).replace(/\n{3,}/g, '\n\n').trim();
   }
 
   function rpBuild() {
@@ -8402,6 +8582,431 @@ notes,
     eaKeyNote();
   }
 
+  const JAR_COLS = ['#fde68a', '#fbcfe8', '#bfdbfe', '#bbf7d0', '#ddd6fe', '#fed7aa'];
+  const JAR_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const JAR_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const JAR_TEAM = ['milly', 'james', 'priscilla', 'daljeet', 'kimmi', 'andrew', 'steph', 'greg', 'robyn'];
+  const JAR_WORDS = ('i im ive id ill me my mine we our us you your he she they them their his her it its the a an and but or so if then this that these those there here what when where why who how which ' +
+    'monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december christmas easter new year years ' +
+    'unsw mbs keypath canvas moodle teams outlook brightspace crm zoom genesys victa vcita loop excel word google microsoft linkedin hub ok okay ai online student students success advisor adviser advisors advisers ' +
+    'team leader pod huddle graduate certificate diploma master masters mba maba business school university uni sydney melbourne australia australian o-week week weeks hexamester study period subject unit units course program ' +
+    'today yesterday tonight finally just got had have has was were being getting spoke called helped made seeing hearing nothing everyone everything someone somebody huge massive big great lovely amazing awesome ' +
+    'thank thanks shout shoutout love loved such best first last another one two three all every each some many most few not no yes oh wow omg lol haha happy proud grateful feeling felt went came did do does can could would should will ' +
+    'also plus even still now after before during since because when while had having one another small little quick really very super so much more less had got received student\u2019s students\u2019 well good bad hard tough ' +
+    'congrats congratulations welcome hello hi dear cheers team\u2019s friday\u2019s monday\u2019s week\u2019s years\u2019 pass passed fail graduation graduated enrolled enrolment census results result grade grades distinction credit hd').split(/\s+/);
+  const JAR_AFTER = /^(?:['\u2019]s\b|\s+(?:and\s+\p{Lu}|passed|has|had|was|is|got|finally|just|called|emailed|said|told|sent|enrolled|re-enrolled|graduated|submitted|came|made|thanked|reached|replied|rang|messaged|from|who|left|wrote|completed|finished|smashed|aced|nailed|received|booked|started|returned|decided|chose|agreed|loved|shared|asked|managed|achieved|topped|rocked|did|is|will|can|says|texted)\b)/u;
+  let jarNotes = {};
+  let jarLoaded = false;
+  let jarCol = '';
+  let jarKeep = {};
+  let jarFilter = 'all';
+  let jarLastPull = '';
+  let jarOk = null;
+  let jarCheckTimer = 0;
+  let jarBusy = false;
+
+  function jarUrl(id) { return DB_BASE + '/jar_2027' + (id ? '/' + id : '') + '.json'; }
+  function jarEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function jarHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function jarSafeCol(c) { return JAR_COLS.indexOf(c) >= 0 ? c : JAR_COLS[0]; }
+  function jarReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function jarMine() { try { return JSON.parse(localStorage.getItem('jar-mine') || '[]'); } catch (e) { return []; } }
+  function jarOrd(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function jarDate(ts, long) {
+    const d = new Date(ts || 0);
+    return long ? JAR_DAYS[d.getDay()] + ' ' + jarOrd(d.getDate()) + ' ' + JAR_MONTHS[d.getMonth()] + ' ' + d.getFullYear() : jarOrd(d.getDate()) + ' ' + JAR_MONTHS[d.getMonth()];
+  }
+  function jarAgo(ts) {
+    const d = new Date(ts || 0), n = new Date();
+    const day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    const diff = Math.round((day(n) - day(d)) / 864e5);
+    return diff <= 0 ? 'today' : diff === 1 ? 'yesterday' : 'on ' + jarDate(ts, true);
+  }
+  function jarIds() { return Object.keys(jarNotes).filter(function (id) { return jarNotes[id] && jarNotes[id].text; }); }
+
+  function jarOkSet() {
+    if (jarOk) return jarOk;
+    const set = new Set(JAR_WORDS.concat(JAR_TEAM));
+    const add = function (t) { String(t || '').toLowerCase().split(/[^\p{L}\-]+/u).forEach(function (w) { if (w) set.add(w); }); };
+    try {
+      Object.keys(COURSE_INFO).forEach(function (c) { add((COURSE_INFO[c] || {}).name); });
+      Object.keys(PLANNER_PROGRAMS).forEach(add);
+      MBU_UNITS.forEach(function (u) { add(u.name); });
+      MCS_MBA.concat(MCS_MABA).forEach(function (t) { t.rows.forEach(function (r) { add(r[1]); }); });
+    } catch (e) {}
+    jarOk = set;
+    return set;
+  }
+
+  function jarClean(raw) {
+    const st = { name:0, email:0, phone:0, id:0, bank:0, address:0, dob:0, link:0, personal:0, risk:false };
+    let s = rpScrub(raw, [], st, true).replace(/\[(?:Adviser Name|Name removed)\]/g, '\u0001a student\u0002');
+    s = s.replace(/\[([^\]\n]{1,30} removed)\]/g, '\u0001[$1]\u0002');
+    const ok = jarOkSet();
+    const me = (document.getElementById('jar-name').value || '').trim().toLowerCase();
+    const cands = [];
+    s = s.replace(/\p{Lu}[\p{Ll}\-]+(?:['\u2019]s)?/gu, function (m, off, str) {
+      const w = m.replace(/['\u2019]s$/, '');
+      const lw = w.toLowerCase();
+      if (ok.has(lw) || lw === me || w.length < 2) return m;
+      const before = str.slice(0, off);
+      const start = !before.trim() || /[.!?:\n\u0002]\s*$/.test(before) || /^\s*$/.test(before.split('\n').pop());
+      if (start && !JAR_AFTER.test(str.slice(off + w.length))) return m;
+      if (cands.indexOf(w) < 0) cands.push(w);
+      if (jarKeep[w]) return m;
+      const rep = (start ? 'A student' : 'a student') + (m.length > w.length ? m.slice(w.length) : '');
+      return '\u0001' + rep + '\u0002';
+    });
+    s = s.replace(/\u0001a student\u0002/g, function (m, off, str) {
+      const before = str.slice(0, off);
+      return (!before.trim() || /[.!?:\n]\s*$/.test(before)) ? '\u0001A student\u0002' : m;
+    });
+    const hidden = (s.match(/\u0001/g) || []).length;
+    return {
+      text: s.replace(/[\u0001\u0002]/g, '').replace(/[ \t]{2,}/g, ' ').trim(),
+      html: jarEsc(s).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>'),
+      cands: cands,
+      hidden: hidden
+    };
+  }
+
+  function jarCheck() {
+    const box = document.getElementById('jar-check');
+    const raw = document.getElementById('jar-text').value;
+    document.getElementById('jar-len').textContent = raw.length + ' / 300';
+    if (!raw.trim()) { box.hidden = true; return null; }
+    const c = jarClean(raw);
+    if (!c.cands.length && !c.hidden) { box.hidden = true; return c; }
+    box.hidden = false;
+    box.innerHTML = '<b>🔒 This is what goes in the jar</b>' + c.html.replace(/\n/g, '<br>') +
+      (c.cands.length ? '<div class="jar-chips">' + c.cands.map(function (w) {
+        return jarKeep[w]
+          ? '<button type="button" class="kept" data-jk="' + jarEsc(w) + '">✓ ' + jarEsc(w) + ' kept, tap to hide</button>'
+          : '<button type="button" data-jk="' + jarEsc(w) + '">' + jarEsc(w) + ' hidden as a possible name. Not a student? Tap to keep</button>';
+      }).join('') + '</div>' : '');
+    return c;
+  }
+
+  function jarPile(newId, intro) {
+    const g = document.getElementById('jar-notes');
+    if (!g) return;
+    const ids = jarIds().sort(function (a, b) { return (jarNotes[a].ts || 0) - (jarNotes[b].ts || 0); }).slice(-126);
+    const calm = jarReduced();
+    g.innerHTML = ids.map(function (id, i) {
+      const h = jarHash(id);
+      const row = Math.floor(i / 6), col = i % 6;
+      const x = 75 + col * 30 + (row % 2 ? 15 : 0) + (h % 11) - 5;
+      const y = 322 - row * 11 + ((h >>> 4) % 7) - 3;
+      const r = ((h >>> 8) % 70) - 35;
+      const anim = !calm && (id === newId || intro);
+      const delay = intro ? Math.min(i * 22, 1400) : 0;
+      return '<g' + (anim ? ' class="jar-drop-in" style="--d:' + (70 - y) + 'px;--r:' + (r * 3) + 'deg;animation-delay:' + delay + 'ms"' : '') + '>' +
+        '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><rect x="-15" y="-9" width="30" height="18" rx="3" fill="' + jarSafeCol(jarNotes[id].colour) + '" stroke="rgba(0,0,0,0.13)" stroke-width="0.8"/>' +
+        '<line x1="-15" y1="0" x2="15" y2="0" stroke="rgba(0,0,0,0.1)" stroke-width="0.8"/></g></g>';
+    }).join('');
+  }
+
+  function jarCount(bump) {
+    const el = document.getElementById('jar-count');
+    if (!el) return;
+    const ids = jarIds();
+    if (!jarLoaded) { el.innerHTML = 'Opening the jar\u2026'; return; }
+    if (!ids.length) { el.innerHTML = 'The jar is empty so far<small>Add the first good thing of 2027</small>'; return; }
+    const last = ids.reduce(function (a, b) { return (jarNotes[b].ts || 0) > (jarNotes[a].ts || 0) ? b : a; });
+    const ln = jarNotes[last];
+    el.innerHTML = '<b' + (bump ? ' class="bump"' : '') + '>' + ids.length + '</b> good ' + (ids.length === 1 ? 'thing' : 'things') + ' in the jar' +
+      '<small>Latest from ' + (ln.name ? jarEsc(ln.name) : 'someone') + ' ' + jarAgo(ln.ts) + '</small>';
+  }
+
+  function jarWall(anim) {
+    const wall = document.getElementById('jar-wall');
+    if (!wall) return;
+    const q = (document.getElementById('jar-search').value || '').trim().toLowerCase();
+    const mine = jarMine();
+    const now = new Date();
+    const all = jarIds();
+    let ids = all.slice().sort(function (a, b) { return (jarNotes[b].ts || 0) - (jarNotes[a].ts || 0); });
+    if (jarFilter === 'month') ids = ids.filter(function (id) { const d = new Date(jarNotes[id].ts || 0); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+    if (jarFilter === 'mine') ids = ids.filter(function (id) { return mine.indexOf(id) >= 0; });
+    if (q) ids = ids.filter(function (id) { return ((jarNotes[id].text || '') + ' ' + (jarNotes[id].name || '')).toLowerCase().indexOf(q) >= 0; });
+    document.getElementById('jar-all-title').textContent = 'All the good things (' + all.length + ')';
+    if (!ids.length) {
+      wall.innerHTML = '<div class="jar-empty">' + (!jarLoaded ? 'Loading the notes\u2026' : all.length ? 'No notes match that.' : 'The jar is empty so far. Add the first good thing of 2027.') + '</div>';
+      return;
+    }
+    const calm = jarReduced() || !anim;
+    wall.innerHTML = ids.map(function (id, i) {
+      const n = jarNotes[id];
+      const h = jarHash(id);
+      const rot = (((h % 50) - 25) / 10).toFixed(1);
+      return '<div class="jar-note-card" style="background:' + jarSafeCol(n.colour) + ';--rot:' + rot + 'deg;--dl:' + Math.min(i * 45, 700) + 'ms' + (calm ? ';animation:none' : '') + '">' +
+        jarEsc(n.text).replace(/\n/g, '<br>') +
+        '<div class="jar-note-meta"><span><b>' + (n.name ? jarEsc(n.name) : 'Anonymous') + '</b>' + (n.inst === 'mbs' ? '<span class="jar-inst">MBS</span>' : n.inst === 'unsw' ? '<span class="jar-inst">UNSW</span>' : '') +
+        '<br>' + jarDate(n.ts, false) + '</span>' +
+        (mine.indexOf(id) >= 0 ? '<button type="button" class="jar-note-del" data-jdel="' + jarEsc(id) + '">Take it out</button>' : '') + '</div></div>';
+    }).join('');
+  }
+
+  function jarRefresh(newId, bump, intro) {
+    jarPile(newId, intro);
+    jarCount(bump);
+    jarWall(!!intro);
+  }
+
+  async function jarLoad(intro) {
+    if (!intro && (document.hidden || !document.getElementById('tab-jar').classList.contains('active'))) return;
+    try {
+      const r = await fetch(jarUrl());
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = (await r.json()) || {};
+      const changed = JSON.stringify(d) !== JSON.stringify(jarNotes);
+      const first = !jarLoaded;
+      jarNotes = d;
+      jarLoaded = true;
+      if (first || changed) jarRefresh('', false, first);
+    } catch (e) {
+      if (!jarLoaded) document.getElementById('jar-count').innerHTML = 'The jar would not open<small>Check your connection and refresh the page</small>';
+    }
+  }
+
+  function jarMouth() {
+    const r = document.getElementById('jar-svg').getBoundingClientRect();
+    const k = r.width / 300;
+    return { x: r.left + 150 * k, y: r.top + 70 * k, k: k };
+  }
+
+  function jarLid(open) {
+    const lid = document.getElementById('jar-lid');
+    if (lid.getAnimations) lid.getAnimations().forEach(function (a) { a.cancel(); });
+    if (open) return lid.animate([{ transform: 'none' }, { transform: 'translate(4px,-8px) rotate(-32deg)' }], { duration: 320, fill: 'forwards', easing: 'ease-out' });
+    const a = lid.animate([{ transform: 'translate(4px,-8px) rotate(-32deg)' }, { transform: 'translateY(4px)', offset: 0.75 }, { transform: 'none' }], { duration: 400, easing: 'ease-in' });
+    return a;
+  }
+
+  function jarBurst(x, y, n) {
+    if (jarReduced()) return;
+    const ch = ['✦', '✧', '★', '♥', '✨'];
+    const cols = ['#f59e0b', '#ec4899', '#3b82f6', '#10b981', '#8b5cf6'];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.className = 'jar-spark';
+      s.textContent = ch[i % ch.length];
+      s.style.color = cols[i % cols.length];
+      s.style.left = (x - 8) + 'px';
+      s.style.top = (y - 10) + 'px';
+      document.body.appendChild(s);
+      const a = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+      const dist = 60 + Math.random() * 70;
+      s.animate([
+        { transform: 'translate(0,0) scale(.3)', opacity: 1 },
+        { transform: 'translate(' + Math.cos(a) * dist + 'px,' + (Math.sin(a) * dist - 30) + 'px) scale(1.2) rotate(' + (Math.random() * 180) + 'deg)', opacity: 0 }
+      ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = function () { s.remove(); };
+    }
+  }
+
+  function jarFlyIn(id, note) {
+    return new Promise(function (done) {
+      if (jarReduced() || !document.getElementById('tab-jar').classList.contains('active')) { jarRefresh(id, true); done(); return; }
+      const btn = document.getElementById('jar-drop').getBoundingClientRect();
+      const m = jarMouth();
+      const fly = document.createElement('div');
+      fly.className = 'jar-fly';
+      fly.style.backgroundColor = jarSafeCol(note.colour);
+      const sx = btn.left + btn.width / 2 - 23, sy = btn.top - 8;
+      fly.style.left = sx + 'px';
+      fly.style.top = sy + 'px';
+      document.body.appendChild(fly);
+      const dx = m.x - 23 - sx, dy = m.y - 15 - sy;
+      setTimeout(function () { jarLid(true); }, 450);
+      fly.animate([
+        { transform: 'translate(0,0) rotate(0deg) scale(1)' },
+        { transform: 'translate(' + dx * 0.5 + 'px,' + (Math.min(dy, 0) - 130) + 'px) rotate(200deg) scale(1.15)', offset: 0.5 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(380deg) scale(0.55)' }
+      ], { duration: 950, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }).onfinish = function () {
+        fly.remove();
+        jarPile(id, false);
+        jarCount(true);
+        jarWall(false);
+        setTimeout(function () {
+          jarLid(false);
+          document.getElementById('jar-body').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(2.5deg)' }, { transform: 'rotate(-1.5deg)' }, { transform: 'rotate(0deg)' }], { duration: 700, delay: 200 });
+          jarBurst(m.x, m.y - 20 * m.k, 14);
+          done();
+        }, 560);
+      };
+    });
+  }
+
+  async function jarDropIt() {
+    if (jarBusy) return;
+    const msg = document.getElementById('jar-msg');
+    msg.className = 'jar-msg';
+    const raw = document.getElementById('jar-text').value.trim();
+    if (!raw) { msg.textContent = 'Write your good thing first.'; return; }
+    const anon = document.getElementById('jar-anon').checked;
+    const name = anon ? '' : (document.getElementById('jar-name').value || '').trim().slice(0, 30);
+    if (!anon && !name) { msg.textContent = 'Add your first name, or tick Stay anonymous.'; return; }
+    const c = jarClean(raw);
+    if (!c.text) { msg.textContent = 'Nothing was left after the privacy check. Try writing it another way.'; return; }
+    const note = { text: c.text.slice(0, 300), name: name, colour: jarSafeCol(jarCol), ts: Date.now(), inst: caInst() };
+    const btn = document.getElementById('jar-drop');
+    jarBusy = true;
+    btn.disabled = true;
+    msg.textContent = '';
+    let id = '';
+    try {
+      const r = await fetch(jarUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(note) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      id = ((await r.json()) || {}).name;
+      if (!id) throw new Error('no id');
+    } catch (e) {
+      msg.textContent = 'That did not save. Check your connection and try again.';
+      btn.disabled = false;
+      jarBusy = false;
+      return;
+    }
+    const mine = jarMine();
+    mine.push(id);
+    try { localStorage.setItem('jar-mine', JSON.stringify(mine)); } catch (e) {}
+    jarNotes[id] = note;
+    document.getElementById('jar-text').value = '';
+    jarKeep = {};
+    jarCheck();
+    await jarFlyIn(id, note);
+    msg.className = 'jar-msg ok';
+    msg.textContent = 'It\u2019s in the jar. Thanks for adding some good to 2027.';
+    btn.disabled = false;
+    jarBusy = false;
+  }
+
+  function jarShow(id) {
+    const n = jarNotes[id];
+    if (!n) return;
+    const modal = document.getElementById('jar-modal');
+    const paper = document.getElementById('jar-paper');
+    paper.style.background = jarSafeCol(n.colour);
+    paper.innerHTML = '<div class="jar-paper-text">' + jarEsc(n.text).replace(/\n/g, '<br>') + '</div>' +
+      '<div class="jar-paper-meta">From <b>' + (n.name ? jarEsc(n.name) : 'someone on the team') + '</b>' + (n.inst === 'mbs' ? ' (MBS)' : n.inst === 'unsw' ? ' (UNSW)' : '') + '<br>' + jarDate(n.ts, true) + '</div>' +
+      '<div class="jar-paper-acts"><button type="button" class="jar-btn alt" data-jm="close">Close</button>' +
+      (jarIds().length > 1 ? '<button type="button" class="jar-btn" data-jm="again">✨ Pull another</button>' : '') + '</div>';
+    modal.hidden = false;
+    paper.style.animation = 'none';
+    void paper.offsetWidth;
+    paper.style.animation = '';
+  }
+
+  function jarPull() {
+    const ids = jarIds();
+    if (!ids.length) {
+      const c = document.getElementById('jar-count');
+      c.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+      return;
+    }
+    let id = ids[Math.floor(Math.random() * ids.length)];
+    if (ids.length > 1 && id === jarLastPull) id = ids[(ids.indexOf(id) + 1) % ids.length];
+    jarLastPull = id;
+    document.getElementById('jar-modal').hidden = true;
+    if (jarReduced()) { jarShow(id); return; }
+    const m = jarMouth();
+    jarLid(true);
+    document.getElementById('jar-body').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0deg)' }], { duration: 380 });
+    const fly = document.createElement('div');
+    fly.className = 'jar-fly';
+    fly.style.backgroundColor = jarSafeCol(jarNotes[id].colour);
+    fly.style.left = (m.x - 23) + 'px';
+    fly.style.top = (m.y + 10) + 'px';
+    document.body.appendChild(fly);
+    const tx = window.innerWidth / 2 - m.x, ty = window.innerHeight / 2 - m.y - 10;
+    fly.animate([
+      { transform: 'translate(0,0) rotate(0deg) scale(.6)', opacity: 0.6 },
+      { transform: 'translate(0,-110px) rotate(-15deg) scale(1)', opacity: 1, offset: 0.4 },
+      { transform: 'translate(' + tx + 'px,' + ty + 'px) rotate(360deg) scale(2.4)', opacity: 1 }
+    ], { duration: 1000, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }).onfinish = function () {
+      fly.remove();
+      jarShow(id);
+      jarBurst(window.innerWidth / 2, window.innerHeight / 2 - 120, 12);
+      jarLid(false);
+    };
+  }
+
+  function jarInit() {
+    if (!jarInit._done) {
+      jarInit._done = true;
+      document.body.appendChild(document.getElementById('jar-modal'));
+      try { jarCol = localStorage.getItem('jar-col') || ''; } catch (e) {}
+      if (JAR_COLS.indexOf(jarCol) < 0) jarCol = JAR_COLS[Math.floor(Math.random() * JAR_COLS.length)];
+      const cols = document.getElementById('jar-cols');
+      const paint = function () {
+        cols.innerHTML = JAR_COLS.map(function (c) { return '<button type="button" aria-label="Paper colour" data-jc="' + c + '" class="' + (c === jarCol ? 'on' : '') + '" style="background:' + c + '"></button>'; }).join('');
+        document.getElementById('jar-text').style.background = jarCol + '55';
+      };
+      paint();
+      cols.addEventListener('click', function (e) {
+        const b = e.target.closest('[data-jc]');
+        if (!b) return;
+        jarCol = b.dataset.jc;
+        try { localStorage.setItem('jar-col', jarCol); } catch (er) {}
+        paint();
+      });
+      const nm = document.getElementById('jar-name');
+      const an = document.getElementById('jar-anon');
+      try { nm.value = localStorage.getItem('jar-name') || ''; an.checked = localStorage.getItem('jar-anon') === '1'; } catch (e) {}
+      nm.disabled = an.checked;
+      nm.addEventListener('input', function () { try { localStorage.setItem('jar-name', nm.value.trim()); } catch (e) {} jarOk = null; jarCheck(); });
+      an.addEventListener('change', function () { nm.disabled = an.checked; try { localStorage.setItem('jar-anon', an.checked ? '1' : '0'); } catch (e) {} });
+      document.getElementById('jar-text').addEventListener('input', function () { clearTimeout(jarCheckTimer); jarCheckTimer = setTimeout(jarCheck, 250); document.getElementById('jar-msg').textContent = ''; });
+      document.getElementById('jar-check').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-jk]');
+        if (!b) return;
+        jarKeep[b.dataset.jk] = !jarKeep[b.dataset.jk];
+        jarCheck();
+      });
+      document.getElementById('jar-drop').addEventListener('click', jarDropIt);
+      document.getElementById('jar-pull').addEventListener('click', jarPull);
+      document.getElementById('jar-svg').addEventListener('click', jarPull);
+      document.getElementById('jar-readall').addEventListener('click', function () {
+        jarFilter = 'all';
+        document.querySelectorAll('#jar-filters button').forEach(function (b) { b.classList.toggle('on', b.dataset.jf === 'all'); });
+        document.getElementById('jar-all').scrollIntoView({ behavior: jarReduced() ? 'auto' : 'smooth', block: 'start' });
+        jarWall(true);
+      });
+      document.getElementById('jar-filters').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-jf]');
+        if (!b) return;
+        jarFilter = b.dataset.jf;
+        document.querySelectorAll('#jar-filters button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        jarWall(true);
+      });
+      document.getElementById('jar-search').addEventListener('input', function () { jarWall(false); });
+      document.getElementById('jar-wall').addEventListener('click', async function (e) {
+        const b = e.target.closest('[data-jdel]');
+        if (!b) return;
+        const id = b.dataset.jdel;
+        if (!confirm('Take this note out of the jar? It will be gone for everyone.')) return;
+        try {
+          const r = await fetch(jarUrl(id), { method: 'DELETE' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          delete jarNotes[id];
+          try { localStorage.setItem('jar-mine', JSON.stringify(jarMine().filter(function (x) { return x !== id; }))); } catch (er) {}
+          jarRefresh('', false);
+        } catch (er) { alert('That did not work. Try again.'); }
+      });
+      document.getElementById('jar-modal').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-jm]');
+        if (b && b.dataset.jm === 'again') { jarPull(); return; }
+        if (b || e.target.id === 'jar-modal') document.getElementById('jar-modal').hidden = true;
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.getElementById('jar-modal').hidden = true; });
+      setInterval(function () { jarLoad(false); }, 30000);
+      jarCount(false);
+      jarWall(false);
+      jarCheck();
+      jarLoad(true);
+      return;
+    }
+    jarLoad(false);
+  }
+
   // Tab switching
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -8424,6 +9029,7 @@ notes,
       if (btn.dataset.tab === 'email') initEmailAssistant();
       if (btn.dataset.tab === 'schedule') initSchedule();
       if (btn.dataset.tab === 'notices') initNotices();
+      if (btn.dataset.tab === 'jar') jarInit();
     });
   });
 
@@ -15212,7 +15818,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-31-02";
+  const HUB_BUILD = "2026-12-31-03";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
