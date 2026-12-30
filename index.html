@@ -2382,6 +2382,7 @@
     .mbdr-hist { display:flex; flex-wrap:wrap; gap:5px 10px; align-items:center; font-size:0.64rem; }
     .mbdr-hist > b { font-size:0.58rem; text-transform:uppercase; letter-spacing:0.4px; color:#9ca3af; width:100%; font-weight:700; }
     .mbdr-h i { font-style:normal; color:#6b7280; margin-right:3px; }
+    .mbdr-h .mbdr-chip.sus { margin-left:4px; }
     .mbdr-warn { grid-column:1/-1; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:9px 13px; font-size:0.78rem; }
     .mbdr-src { font-size:0.58rem; color:#9ca3af; margin-top:4px; }
     .mbdr-tag { display:inline-block; margin-top:4px; margin-right:4px; font-size:0.6rem; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; padding:2px 7px; border-radius:10px; background:#f3f4f6; color:#374151; }
@@ -3057,7 +3058,7 @@
         <option value="">— Select Study Period —</option>
       </select>
       <input id="dr-search" spellcheck="false" class="dr-search" type="text" placeholder="Search units…">
-      <span class="droprate-save-note">Changes save automatically and are shared with the team</span>
+      <span class="droprate-save-note">Notes are shared with the team when you press Save</span>
     </div>
     <div class="dr-howto">
       <div class="dr-howto-hd">🧭 How to use these insights</div>
@@ -12567,27 +12568,40 @@ ${cardsHTML}
   const DROPRATE_DB = 'https://unsw-team-calendar-default-rtdb.asia-southeast1.firebasedatabase.app/unit_notes.json';
   let unitNotes = {}; // { 'ZZBU6001': { dropRates: {'H3 26':'12%'}, notes: '...' } }
   let drLoaded = false;
+  let drReady = false;
 
   async function loadUnitNotes() {
     try {
       const res = await fetch(DROPRATE_DB);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       unitNotes = (data && typeof data === 'object') ? data : {};
-    } catch(e) { unitNotes = {}; }
+      drReady = true;
+    } catch(e) {}
     drLoaded = true;
   }
 
   async function saveUnitNote(code, sp, rate, notes) {
+    if (!drReady) return false;
     if (!unitNotes[code]) unitNotes[code] = { dropRates: {}, notes: '' };
+    if (!unitNotes[code].dropRates) unitNotes[code].dropRates = {};
     if (sp) unitNotes[code].dropRates[sp] = rate;
     unitNotes[code].notes = notes;
     try {
-      await fetch(DROPRATE_DB, {
+      const res = await fetch(DROPRATE_DB.replace('.json', '/' + code + '.json'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(unitNotes)
+        body: JSON.stringify(unitNotes[code])
       });
-    } catch(e) {}
+      return res.ok;
+    } catch(e) { return false; }
+  }
+
+  function drSaveMsg(el, ok) {
+    el.textContent = ok ? '✓ Saved' : 'Not saved. Copy your notes, refresh the page and try again.';
+    el.style.color = ok ? '' : '#b91c1c';
+    el.style.display = 'inline';
+    if (ok) setTimeout(() => { el.style.display = 'none'; }, 2000);
   }
 
   function getUnitsForSP(sp) {
@@ -12970,9 +12984,7 @@ ${cardsHTML}
       const rate  = rateInput ? rateInput.value.trim() : '';
       const notes = ta.value.trim();
       const savedSpan = card.querySelector('.dr-saved');
-      await saveUnitNote(u.code, sp, rate, notes);
-      savedSpan.style.display = 'inline';
-      setTimeout(() => { savedSpan.style.display = 'none'; }, 2000);
+      drSaveMsg(savedSpan, await saveUnitNote(u.code, sp, rate, notes));
     });
 
     return card;
@@ -14759,7 +14771,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-30-03";
+  const HUB_BUILD = "2026-12-30-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -15882,6 +15894,7 @@ ${cardsHTML}
     fetch(DROPRATE_DB).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
       mbdrNotes = (d && typeof d === 'object') ? d : {};
       unitNotes = mbdrNotes;
+      drReady = true;
       mbdrRender();
     }).catch(function () { mbdrNotes = null; mbdrRender(true); });
   }
@@ -15941,10 +15954,8 @@ ${cardsHTML}
     const ri = card.querySelector('.dr-rate-input');
     const ta = card.querySelector('.dr-notes-input');
     unitNotes = mbdrNotes;
-    saveUnitNote(code, ri ? mbdrSp : null, ri ? ri.value.trim() : '', ta.value.trim()).then(function () {
-      const ok = card.querySelector('.dr-saved');
-      ok.style.display = 'inline';
-      setTimeout(function () { ok.style.display = 'none'; }, 2000);
+    saveUnitNote(code, ri ? mbdrSp : null, ri ? ri.value.trim() : '', ta.value.trim()).then(function (ok) {
+      drSaveMsg(card.querySelector('.dr-saved'), ok);
     });
   });
 
