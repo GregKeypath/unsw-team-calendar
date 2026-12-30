@@ -6351,10 +6351,12 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
 
     try {
       const sps = [];
-      if (wk) {
-        sps.push('H' + wk.hex + ' ' + String(now.getFullYear()).slice(2));
-        const nh = wk.hex === 6 ? 1 : wk.hex + 1;
-        const ny = wk.hex === 6 ? now.getFullYear()+1 : now.getFullYear();
+      const curSp = currentSP();
+      if (curSp) {
+        sps.push(curSp);
+        const curHex = parseInt(curSp.slice(1), 10);
+        const nh = curHex === 6 ? 1 : curHex + 1;
+        const ny = curHex === 6 ? now.getFullYear()+1 : now.getFullYear();
         sps.push('H' + nh + ' ' + String(ny).slice(2));
       }
       const seen = {};
@@ -6369,8 +6371,8 @@ const ALL_SSA_NAMES = ['Daljeet Sahota','Priscilla Samuel','Saravanan Rajamani',
 
     // Course digest: convenor, assessments and any significant change, for the current hex
     try {
-      if (typeof DIGEST_INFO !== 'undefined' && wk) {
-        var dsp = 'H' + wk.hex + ' ' + String(now.getFullYear()).slice(2);
+      if (typeof DIGEST_INFO !== 'undefined') {
+        var dsp = currentSP();
         var dg = DIGEST_INFO[dsp];
         if (dg) {
           var dl = [];
@@ -8222,8 +8224,9 @@ notes,
 
   // ── Kanban Board ──────────────────────────────────────────────
   const KANBAN_BASE = 'https://unsw-team-calendar-default-rtdb.asia-southeast1.firebasedatabase.app';
-  let activeKanbanHex  = 'H6'; // default hex
-  let activeKanbanYear = '26';
+  const KANBAN_OPENS = { hex: 'H6', year: '26' };
+  let activeKanbanHex  = KANBAN_OPENS.hex;
+  let activeKanbanYear = KANBAN_OPENS.year;
   let activeKanbanSchool = 'UNSW';
   // Set once someone steps to another hexamester, so the auto-detect below
   // stops dragging them back to this year.
@@ -8622,9 +8625,8 @@ notes,
         const now = new Date();
         const k = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
         const wk = UNSW_WEEKS[k];
-        if (!wk) return;
-        activeKanbanHex = 'H' + wk.hex;
-        activeKanbanYear = String(now.getFullYear()).slice(2);
+        activeKanbanHex = wk ? 'H' + wk.hex : KANBAN_OPENS.hex;
+        activeKanbanYear = wk ? String(now.getFullYear()).slice(2) : KANBAN_OPENS.year;
         kanbanPinned = false;
         kanbanBoard = null;
         loadKanban();
@@ -8641,13 +8643,6 @@ notes,
   }
 
   async function loadKanban() {
-    // Auto-detect current hex from today's date
-    const now = new Date();
-    const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-    const todayWk = UNSW_WEEKS[todayKey];
-    if (todayWk && !kanbanBoard && !kanbanPinned) {
-      activeKanbanYear = String(now.getFullYear()).slice(2);
-    }
     renderKanbanHexNav();
     try {
       const res = await fetch(getKanbanDB());
@@ -11724,7 +11719,8 @@ ${cardsHTML}
           o.textContent = `${parts[0]} 20${parts[1]}`;
           spSel.appendChild(o);
         });
-        const nextSp = prog.sps.find(sp => toNum(sp) > curNum);
+        const notStarted = !twk && now2.getMonth() === 0;
+        const nextSp = prog.sps.find(sp => notStarted ? toNum(sp) >= curNum : toNum(sp) > curNum);
         if (nextSp) spSel.value = nextSp;
         spField.style.display = 'block';
       } else {
@@ -13077,6 +13073,16 @@ ${cardsHTML}
           .some(c => c.style.display !== 'none');
         hd.style.display = hasVisible ? '' : 'none';
       });
+      const oldNone = document.getElementById('dr-none');
+      if (oldNone) oldNone.remove();
+      if (q && ![...grid.querySelectorAll('.dr-card')].some(c => c.style.display !== 'none')) {
+        const none = document.createElement('div');
+        none.id = 'dr-none';
+        none.className = 'dr-empty';
+        none.style.gridColumn = '1 / -1';
+        none.textContent = 'No units on this page match that search. Units at 5% or lower are not listed here.';
+        grid.appendChild(none);
+      }
     });
   }
 
@@ -14771,7 +14777,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-30-04";
+  const HUB_BUILD = "2026-12-31-01";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
@@ -15455,27 +15461,25 @@ ${cardsHTML}
     else if (ciFilter !== 'all') byStatus = all.filter(i => i.status === ciFilter);
     if (ciProg !== 'all' && !byStatus.some(i => i.program === ciProg)) ciProg = 'all';
 
+    const ciHit = function (i) {
+      return !ciQuery || [i.code, i.program, i.sp, i.by, i.carousel, i.other, i.notes, i.closedBy,
+              (CI_STATUS[i.status] || {}).label]
+        .filter(Boolean).join(" ").toLowerCase().indexOf(ciQuery.toLowerCase()) > -1;
+    };
     const progs = [...new Set(all.map(i => i.program).filter(Boolean))].sort()
       .filter(p => p === ciProg || byStatus.some(i => i.program === p));
     const pf = document.getElementById('ci-progfilters');
     if (pf) pf.innerHTML = progs.length
-      ? ['<button class="ci-fbtn' + (ciProg === 'all' ? ' active' : '') + '" data-ciprog="all">Every program ' + byStatus.length + '</button>']
+      ? ['<button class="ci-fbtn' + (ciProg === 'all' ? ' active' : '') + '" data-ciprog="all">Every program ' + byStatus.filter(ciHit).length + '</button>']
           .concat(progs.map(p =>
             '<button class="ci-fbtn' + (ciProg === p ? ' active' : '') + '" data-ciprog="' + ciEsc(p) + '">' +
-            ciEsc(p) + ' ' + byStatus.filter(i => i.program === p).length + '</button>')).join('')
+            ciEsc(p) + ' ' + byStatus.filter(i => i.program === p && ciHit(i)).length + '</button>')).join('')
       : '';
 
     let items = byStatus;
     if (ciProg !== 'all') items = items.filter(i => i.program === ciProg);
 
-    if (ciQuery) {
-      const q = ciQuery.toLowerCase();
-      items = items.filter(function (i) {
-        return [i.code, i.program, i.sp, i.by, i.carousel, i.other, i.notes, i.closedBy,
-                (CI_STATUS[i.status] || {}).label]
-          .filter(Boolean).join(" ").toLowerCase().indexOf(q) > -1;
-      });
-    }
+    items = items.filter(ciHit);
     items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
     if (!items.length) {
