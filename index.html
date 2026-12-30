@@ -2426,6 +2426,26 @@
     .ca-soon ul { margin:0; padding-left:18px; }
     .ca-soon li { font-size:0.8rem; color:#374151; margin:5px 0; }
     .ca-edit { min-height:220px; }
+    .rp-hint { font-size:0.68rem; color:#6b7280; margin-top:5px; line-height:1.45; white-space:normal; }
+    .rp-sent { margin-top:14px; border:1px solid #e5e7eb; border-radius:9px; background:#f9fafb; }
+    .rp-sent > summary { cursor:pointer; padding:9px 12px; font-size:0.74rem; font-weight:700; color:#1e3a5f; }
+    .rp-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+    .rp-chip { font-size:0.66rem; font-weight:700; padding:2px 8px; border-radius:10px; background:#e0e7ff; color:#3730a3; }
+    .rp-chip.p { background:#fef3c7; color:#92400e; }
+    .rp-chip.r { background:#fee2e2; color:#991b1b; }
+    .rp-sent-body { padding:0 12px 12px; font-size:0.74rem; color:#374151; white-space:pre-wrap; line-height:1.55; max-height:280px; overflow:auto; }
+    .rp-sent-body mark { background:#e0e7ff; color:#3730a3; border-radius:4px; padding:0 3px; }
+    .rp-sent-body mark.p { background:#fef3c7; color:#92400e; }
+    .rp-sent-body mark.r { background:#fee2e2; color:#991b1b; }
+    .rp-risk { background:#fef2f2; border:1.5px solid #dc2626; border-radius:10px; padding:11px 13px; margin:12px 0; font-size:0.78rem; color:#7f1d1d; line-height:1.5; }
+    .rp-set { border:1.5px solid #16a34a; background:#f0fdf4; border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+    .rp-set-hd { font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#15803d; margin-bottom:4px; }
+    .rp-set-hd .ca-n { margin-left:8px; text-transform:none; letter-spacing:0; font-weight:600; }
+    .rp-set-q { font-size:0.8rem; font-weight:700; color:#111; margin-bottom:8px; }
+    .rp-asks { font-size:0.74rem; color:#374151; background:#f9fafb; border:1px solid #e5e7eb; border-radius:9px; padding:9px 12px; margin-bottom:12px; }
+    .rp-asks b { display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin-bottom:3px; }
+    .rp-asks ul { margin:0; padding-left:18px; }
+    .rp-reply-hd { font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin-bottom:6px; }
     .sms-ver { border:1px solid #e5e7eb; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
     .sms-ver > b { display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin-bottom:6px; }
     .sms-text { min-height:110px; }
@@ -3107,6 +3127,7 @@
   <div class="ea-wrap inst-both">
     <div class="aa-nav" id="aa-nav">
       <button class="aa-navbtn active" data-aasec="email">✉️ Email Assistant</button>
+      <button class="aa-navbtn" data-aasec="reply">📨 Reply to a Student</button>
       <button class="aa-navbtn" data-aasec="sms">💬 SMS</button>
       <button class="aa-navbtn" data-aasec="answers">📋 Common Answers</button>
       <button class="aa-navbtn" data-aasec="wc">📞 Welcome Call Notes</button>
@@ -3152,6 +3173,34 @@
     </div>
     </div>
 
+    <div class="aa-sec" id="aa-sec-reply" hidden>
+      <div class="ea-header"><h2>Reply to a Student</h2></div>
+      <div class="ea-sub" id="rp-sub-line"></div>
+      <div class="ea-grid">
+        <div class="ea-card">
+          <div class="ea-card-hd">📥 The student's email</div>
+          <label class="ea-label" for="rp-in">Paste their email</label>
+          <textarea class="ea-textarea" id="rp-in" style="min-height:220px;" spellcheck="false"></textarea>
+          <label class="ea-label" for="rp-name">Student's first name</label>
+          <input class="ea-input" id="rp-name" autocomplete="off" spellcheck="false" placeholder="Found from their sign-off, or type it">
+          <div class="rp-hint">Stays in your browser. It is hidden from the AI and put back into the reply at the end.</div>
+          <label class="ea-label" for="rp-notes">What should the reply say? (optional)</label>
+          <textarea class="ea-textarea" id="rp-notes" style="min-height:70px;"></textarea>
+          <details class="rp-sent" id="rp-sent"><summary id="rp-sent-sum"></summary><div class="rp-sent-body" id="rp-sent-body"></div></details>
+          <div class="rp-risk" id="rp-risk-box" hidden><b>⚠️ This email may mention self-harm or not feeling safe.</b><br>Call the student today and speak to your Team Leader straight away. Don't rely on an email reply alone.</div>
+          <div class="wcn-btns">
+            <button class="ea-btn" id="rp-go">Write a reply</button>
+            <button class="ea-btn-sm" id="rp-clear" type="button">New email</button>
+          </div>
+          <div class="wcn-msg" id="rp-msg"></div>
+        </div>
+        <div class="ea-card">
+          <div class="ea-card-hd"><span>✉️ Reply</span><button class="ea-btn-sm" id="rp-copy" style="margin-left:auto;display:none;">📋 Copy reply</button></div>
+          <div id="rp-output"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="aa-sec" id="aa-sec-sms" hidden>
       <div class="ea-header"><h2>SMS Writer</h2></div>
       <div class="ea-sub" id="sms-sub-line"></div>
@@ -3178,7 +3227,7 @@
 
     <div class="aa-sec" id="aa-sec-answers" hidden>
       <div class="ea-header"><h2>Common Answers</h2></div>
-      <div class="ea-sub">Set replies built automatically from the emails the team rewrites in the Email Assistant. Student names, IDs and contact details are taken out before anything is saved. A question appears here once it has come up 3 times. Use Edit to fix one, or Remove if it is not right.</div>
+      <div class="ea-sub">Set replies built automatically from the emails the team rewrites in the Email Assistant or writes in Reply to a Student. Student names, IDs and contact details are taken out before anything is saved. A question appears here once it has come up 3 times. Use Edit to fix one, or Remove if it is not right.</div>
       <input class="ea-input ca-search" id="ca-search" autocomplete="off" spellcheck="false" placeholder="Search, e.g. special consideration or census">
       <div id="ca-list"></div>
     </div>
@@ -7558,6 +7607,389 @@ notes,
     document.getElementById('sms-me-wrap').hidden = smsFrom !== 'me';
   }
 
+  const RP_CATS = [
+    { k:'risk', label:'wellbeing, possible risk', rx:/\b(suicid\w*|self[- ]?harm\w*|kill(ing)? my ?self|hurt(ing)? my ?self|end(ing)? (my life|it all)|take my (own )?life|don'?t want to (be here|live|be alive)|no reason to live|overdos\w*|not safe at home)\b/i },
+    { k:'health', label:'health', rx:/\b(ill|illness|illnesses|sick|sickness|unwell|hospital\w*|surgery|surgical|diagnos\w*|doctor|doctors|doctor'?s|gp|specialist (appointment|doctor)|medical|medication|meds|injur\w*|accident|cancer|chemo\w*|tumou?r|covid|influenza|flu|pregnan\w*|miscarr\w*|ivf|maternity|paternity|parental leave|gave birth|newborn|(had|having|expecting|new) (a )?baby|disabilit\w*|adhd|autis\w*|dyslexi\w*|chronic|pain|migraine\w*|concussion|therapist|psychologist|psychiatr\w*|mental health|my health|health (issue|issues|condition|conditions|problem|problems|scare)|depress\w*|anxiety|panic attacks?|burn ?out|burnt out|breakdown|stress leave|eating disorder|rehab\w*|addiction)\b/i },
+    { k:'family', label:'family or personal', rx:/\b(passed away|died|death|dying|funeral|bereave\w*|griev\w*|grief|terminal\w*|palliative|carer|caring for|divorc\w*|separated|custody|domestic violence|family violence|abus\w*|assault\w*|broke up|breakup|relationship (breakdown|ended)|personal (issues|reasons|circumstances|matters|problems))\b/i },
+    { k:'money', label:'money', rx:/\b(financial (hardship|difficult\w*|stress|situation|issues|trouble|problems)|can'?t afford|cannot afford|unable to afford|in debt|debts|bankrupt\w*|lost my job|job loss|unemploy\w*|redundan\w*|laid off|mortgage|rent|salary|income|centrelink)\b/i },
+    { k:'visa', label:'visa or residency', rx:/\b(visa|immigration|citizenship|permanent residen\w*|deport\w*|refugee|asylum|passport)\b/i },
+    { k:'legal', label:'legal', rx:/\b(police|court|criminal|charged with|conviction|prison|jail|lawyer|legal action|apprehended violence|avo)\b/i }
+  ];
+  const RP_COMMON = /^(will|may|mark|grace|hope|faith|joy|rose|bill|sunny|summer|winter|autumn|june|april|august|art|chase|dawn|eve|frank|gene|guy|ivy|jack|max|miles|pat|ray|rich|rob|robin|sky|sue|amber|angel|bob|brook|carol|chance|cliff|crystal|daisy|dean|dot|drew|earl|ernest|fern|gale|glen|grant|hazel|heather|holly|honey|iris|jade|jay|jewel|kit|lily|lou|lucky|major|melody|misty|norm|olive|opal|pearl|penny|poppy|rocky|ruby|rusty|sage|shell|sterling|stone|ted|terry|wade|ward|warren|woody|victor|precious|patience|destiny|harmony|liberty|river|rain|storm|star|madison|paris|london|sydney|chelsea|georgia|virginia|india|asia|kenya|china|unity|august)$/i;
+  const RP_CLOSE = /^(?:thanks|thank you|many thanks|thanks so much|thanks again|thanks heaps|thank you so much|kind regards|kindest regards|warm regards|warmest regards|best regards|regards|best|best wishes|all the best|cheers|sincerely|yours sincerely|yours faithfully|warmly|thx|ta)\b[ \t,!.]*(.*)$/i;
+  const RP_NAME_LINE = /^\p{Lu}[\p{L}'\u2019\-]+(?: \p{Lu}[\p{L}'\u2019\-]+){0,2}$/u;
+  const RP_NOT_NAME = /^(sent|get|outlook|student|students|unsw|mbs|keypath|the|best|kind|regards|thanks|thank|cheers|please|hi|hello|dear|team|from|on|my|i)\b/i;
+  const RP_BOUNDARY = /^(from:|sent:|-{3,}|_{5,}|on .{4,} wrote:|original message)/i;
+  let rpRes = null;
+  let rpNameAuto = true;
+  let rpTimer = 0;
+  let rpEditing = false;
+  let rpUnits = null;
+  let rpUnitsFor = '';
+
+  function rpRx(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function rpUnitNames() {
+    const inst = caInst();
+    if (rpUnits && rpUnitsFor === inst) return rpUnits;
+    const n = [];
+    try {
+      if (inst === 'mbs') {
+        MBU_UNITS.forEach(function (u) { n.push(u.name); });
+        MCS_MBA.concat(MCS_MABA).forEach(function (t) { t.rows.forEach(function (r) { n.push(r[1]); }); });
+      } else {
+        Object.keys(COURSE_INFO).forEach(function (c) { n.push((COURSE_INFO[c] || {}).name || ''); });
+        Object.keys(PLANNER_PROGRAMS).forEach(function (p) { n.push(p); });
+      }
+    } catch (e) {}
+    rpUnits = n.filter(function (x) { return x && x.length > 3; }).map(function (x) { return x.toLowerCase(); })
+      .sort(function (a, b) { return b.length - a.length; });
+    rpUnitsFor = inst;
+    return rpUnits;
+  }
+
+  function rpNameFrom(line) {
+    const cand = String(line || '').split(/[^\p{L}'\u2019\- ]/u)[0].trim().replace(/\s+/g, ' ');
+    return cand && RP_NAME_LINE.test(cand) && !RP_NOT_NAME.test(cand) ? cand : '';
+  }
+
+  function rpFindName(t) {
+    const ls = String(t || '').replace(/\r\n?/g, '\n').split('\n').map(function (s) { return s.trim(); });
+    let end = ls.length;
+    for (let i = 3; i < ls.length; i++) { if (RP_BOUNDARY.test(ls[i])) { end = i; break; } }
+    for (let i = 0; i < end; i++) {
+      const m = RP_CLOSE.exec(ls[i]);
+      if (!m) continue;
+      const rest = rpNameFrom(m[1]);
+      if (rest) return rest;
+      let j = i + 1;
+      while (j < end && !ls[j]) j++;
+      if (j < end) { const nx = rpNameFrom(ls[j]); if (nx) return nx; }
+    }
+    const top = ls.slice(0, end).join('\n');
+    const mn = top.match(/\b(?:my name is|this is|i am|i'm)[ ]+(\p{Lu}[\p{L}'\u2019\-]+(?: \p{Lu}[\p{L}'\u2019\-]+)?)/u);
+    if (mn && !RP_NOT_NAME.test(mn[1])) return mn[1];
+    for (let i = 0; i < Math.min(3, ls.length); i++) {
+      const h = ls[i].match(/^from:[ \t]*([^<\n]+?)[ \t]*</i);
+      if (h) { const n = rpNameFrom(h[1]); if (n) return n; }
+    }
+    const tail = ls.slice(0, end).filter(Boolean);
+    if (tail.length > 2) { const last = rpNameFrom(tail[tail.length - 1]); if (last && last.split(' ').length <= 3 && last === tail[tail.length - 1]) return last; }
+    return '';
+  }
+
+  function rpHideName(x, n, label, st) {
+    const e = rpRx(n);
+    if (RP_COMMON.test(n)) {
+      return x.replace(new RegExp('(^|\\n)([ \\t]*(?:(?:hi|hello|dear|hey|thanks|thank you|kind regards|regards|cheers|best)[ \\t,]+)?)' + e + '(?=[ \\t]*[,.!]?[ \\t]*(?:\\n|$))', 'giu'), function (m, a, b) { st.name++; return a + b + label; });
+    }
+    return x.replace(new RegExp('(?<!\\p{L})' + e + '(?!\\p{L})', 'giu'), function () { st.name++; return label; });
+  }
+
+  function rpPersonal(s, st) {
+    const units = rpUnitNames();
+    return s.split('\n').map(function (line) {
+      const out = [];
+      let last = '';
+      line.split(/(?<=[.!?])\s+/).forEach(function (x) {
+        let test = x.toLowerCase();
+        units.forEach(function (u) { if (test.indexOf(u) >= 0) test = test.split(u).join(' '); });
+        const cat = RP_CATS.find(function (c) { return c.rx.test(test); });
+        if (!cat) { out.push(x); last = ''; return; }
+        st.personal++;
+        if (cat.k === 'risk') st.risk = true;
+        const mk = '[personal details removed: ' + cat.label + ']';
+        if (mk !== last) out.push(mk);
+        last = mk;
+      });
+      return out.join(' ');
+    }).join('\n');
+  }
+
+  function rpScrub(t, toks, st) {
+    if (!String(t || '').trim()) return '';
+    const tag = function (k, label) { return function () { st[k]++; return label; }; };
+    const okUrl = {};
+    eaLinkList().forEach(function (l) { okUrl[eaUrlKey(l.url)] = 1; });
+    const parts = String(t).replace(/\r\n?/g, '\n').split(/(https?:\/\/[^\s<>")\]]+)/i);
+    const s = parts.map(function (p, i) {
+      if (i % 2) {
+        const host = ((p.match(/^https?:\/\/([^\/?#:]+)/i) || [])[1] || '').toLowerCase();
+        if (okUrl[eaUrlKey(p)] || /(^|\.)(edu\.au|mbs\.edu|gov\.au)$/.test(host)) return p;
+        st.link++;
+        return '[link removed]';
+      }
+      let x = p;
+      x = x.replace(/^((?:from|to|cc|bcc|reply-to|sent by)[ \t]*:)[ \t]*\S.*$/gim, function (m, h) { st.name++; return h + ' [removed]'; });
+      x = x.replace(/[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}/g, function (m) {
+        const at = m.indexOf('@'), loc = m.slice(0, at), dom = m.slice(at + 1).toLowerCase();
+        if (loc.indexOf('.') < 0 && !/^z\d{7}$/i.test(loc) && /(^|\.)(unsw\.edu\.au|mbs\.edu|unimelb\.edu\.au)$/.test(dom)) return m;
+        st.email++;
+        return '[email removed]';
+      });
+      x = x.replace(/\bBSB\b[:\s#]*\d{3}[- ]?\d{3}/gi, tag('bank', '[bank details removed]'));
+      x = x.replace(/\b(?:account|acc|acct)\.?[ \t]*(?:number|no\.?|#)?[:\s#]*\d[\d -]{5,}\d/gi, tag('bank', '[bank details removed]'));
+      x = x.replace(/\b(?:\d[ -]?){12,18}\d\b/g, tag('bank', '[card number removed]'));
+      x = x.replace(/\b(?:d\.?o\.?b\.?|date of birth|birth ?date|born on)(?![a-z])[:\s\-]*(?:\d{1,2}(?:st|nd|rd|th)?[\s\/.\-]+(?:\d{1,2}|[A-Za-z]{3,9})[\s\/.\-,]+\d{2,4})?/gi, tag('dob', '[date of birth removed]'));
+      x = x.replace(/\bz\d{7}\b/gi, tag('id', '[zID removed]'));
+      x = x.replace(/\(0[2-478]\)[ ]?\d{4}[ -]?\d{4}/g, tag('phone', '[phone removed]'));
+      x = x.replace(/(?:\+?61[ ]?|\b0)[2-478](?:[ -]?\d){8}\b/g, tag('phone', '[phone removed]'));
+      x = x.replace(/\+\d{1,3}(?:[ -]?\d){7,12}\b/g, tag('phone', '[phone removed]'));
+      x = x.replace(/\b\d{4} \d{5} \d\b/g, tag('id', '[ID number removed]'));
+      x = x.replace(/\b\d{3} \d{3} \d{3}\b/g, tag('id', '[ID number removed]'));
+      x = x.replace(/\b(?!1[38]00)\d{6,12}\b/g, tag('id', '[ID number removed]'));
+      x = x.replace(/\b(?:(?:unit|apt|apartment|level|suite|flat|shop)[ \t]*\d+[a-z]?[ \t]*[,\/]?[ \t]*)?\d{1,5}[a-z]?(?:[\/-]\d{1,5}[a-z]?)?[ \t]+(?:[A-Z][a-zA-Z']+[ \t]+){1,3}(?:St|Street|Rd|Road|Ave|Avenue|Dr|Drive|Ct|Court|Pl|Place|Cres|Crescent|Lane|Ln|Way|Pde|Parade|Hwy|Highway|Blvd|Boulevard|Tce|Terrace|Cl|Close|Cct|Circuit|Gr|Grove|Sq|Square|Esp|Esplanade|Mews)\b\.?(?:,?[ \t]+[A-Z][a-zA-Z]+(?:[ \t][A-Z][a-zA-Z]+){0,2})?(?:,?[ \t]+(?:NSW|VIC|QLD|WA|SA|TAS|ACT|NT))?(?:,?[ \t]+\d{4})?/g, tag('address', '[address removed]'));
+      x = x.replace(/\b(?:PO|P\.O\.)[ \t]*Box[ \t]*\d+/gi, tag('address', '[address removed]'));
+      x = x.replace(/\b[A-Z][a-zA-Z]+(?:[ \t][A-Z][a-zA-Z]+){0,2},?[ \t]+(?:NSW|VIC|QLD|WA|SA|TAS|ACT|NT)[ \t]+\d{4}\b/g, tag('address', '[address removed]'));
+      x = x.replace(/\b(?:Dr|Prof|Professor|A\/Prof|Assoc Prof|Mr|Mrs|Ms|Miss|Mx)\.?[ ]+\p{Lu}[\p{L}'\u2019\-]+(?:[ ]\p{Lu}[\p{L}'\u2019\-]+)?/gu, tag('name', '[Name removed]'));
+      toks.forEach(function (n) { x = rpHideName(x, n, '[Student Name]', st); });
+      caNames(x).forEach(function (n) { if (toks.indexOf(n) < 0) x = rpHideName(x, n, '[Adviser Name]', st); });
+      return x.replace(/\[Student Name\](?:[ ]\[Student Name\])+/g, '[Student Name]');
+    }).join('');
+    return rpPersonal(s, st).replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function rpBuild() {
+    const raw = document.getElementById('rp-in').value;
+    const notes = document.getElementById('rp-notes').value;
+    const box = document.getElementById('rp-name');
+    const full = rpFindName(raw);
+    if (rpNameAuto) box.value = full ? full.split(' ')[0] : '';
+    const first = box.value.trim();
+    const toks = [];
+    (full ? full.split(' ') : []).concat(first ? first.split(/\s+/) : []).forEach(function (n) {
+      n = n.replace(/[^\p{L}'\u2019\-]/gu, '');
+      if (n.length > 1 && toks.indexOf(n) < 0) toks.push(n);
+    });
+    const st = { name:0, email:0, phone:0, id:0, bank:0, address:0, dob:0, link:0, personal:0, risk:false };
+    return { raw: raw, first: first, sent: rpScrub(raw, toks, st), notesSent: rpScrub(notes, toks, st), stats: st };
+  }
+
+  function rpMark(t) {
+    return eaEsc(t).replace(/\[(?:Student Name|Adviser Name|[^\]\n]{1,30} removed(?:: [^\]\n]{1,40})?)\]/g, function (m) {
+      return '<mark class="' + (/possible risk/.test(m) ? 'r' : /^\[personal/.test(m) ? 'p' : '') + '">' + m + '</mark>';
+    });
+  }
+
+  function rpPreview() {
+    const b = rpBuild();
+    const sum = document.getElementById('rp-sent-sum');
+    const body = document.getElementById('rp-sent-body');
+    document.getElementById('rp-risk-box').hidden = !b.stats.risk;
+    if (!b.raw.trim()) {
+      sum.innerHTML = '🔒 What gets sent <span class="rp-hint">(paste an email to see it)</span>';
+      body.innerHTML = '';
+      return b;
+    }
+    const st = b.stats;
+    const bits = [];
+    const add = function (n, one, many, cls) { if (n) bits.push('<span class="rp-chip' + (cls ? ' ' + cls : '') + '">' + n + ' ' + (n === 1 ? one : many) + '</span>'); };
+    if (st.risk) bits.push('<span class="rp-chip r">possible risk</span>');
+    add(st.personal, 'personal detail', 'personal details', 'p');
+    add(st.name, 'name', 'names');
+    add(st.email, 'email address', 'email addresses');
+    add(st.phone, 'phone number', 'phone numbers');
+    add(st.id, 'ID number', 'ID numbers');
+    add(st.bank, 'bank or card detail', 'bank or card details');
+    add(st.address, 'address', 'addresses');
+    add(st.dob, 'date of birth', 'dates of birth');
+    add(st.link, 'personal link', 'personal links');
+    sum.innerHTML = '🔒 What gets sent' + (bits.length ? ', hidden in your browser first:<div class="rp-chips">' + bits.join('') + '</div>' : ', nothing personal found');
+    body.innerHTML = rpMark(b.sent) + (b.notesSent ? '\n\n<b>Your notes</b>\n' + rpMark(b.notesSent) : '') +
+      '<div class="rp-hint">Click to open or close. Spot something that should not go? Delete it from the email above before you write the reply.</div>';
+    return b;
+  }
+
+  function rpPrompt(b, lib) {
+    const m = isMbs();
+    return [
+      m ? 'You write email replies for Student Success Advisers at Keypath Education who support MBS Online students (Melbourne Business School, University of Melbourne). A student has emailed the team. Write the reply the adviser will send back.'
+        : 'You write email replies for Student Success Advisors at Keypath Education who support UNSW Online students. A student has emailed the team. Write the reply the advisor will send back.',
+      '',
+      eaRules(),
+      '',
+      'THIS IS A REPLY, SO SOME RULES ABOVE CHANGE:',
+      '- No subject line. The reply goes back in the student\u2019s own email thread.',
+      '- Open with "Hi [Student Name]," exactly. The first line acknowledges what they asked or told us, specifically, then you answer it.',
+      '- Answer every question the student asked, each in its own short paragraph, in their order. If you cannot answer one from the reference data, the common answers or the adviser\u2019s notes, write a [placeholder] for the adviser and add a flag. Never guess.',
+      '- Do not add a signature, a name or contact details at the end. Outlook adds the signature. End after the closing line.',
+      '- Never promise an outcome someone else decides, such as an approval, a refund, a grade change or an exception. Say who decides and what the student does next.',
+      '',
+      'PRIVACY MARKERS. Personal details were taken out in the adviser\u2019s browser before you got this email and replaced with markers in square brackets:',
+      '- [Student Name] is the student. Always write [Student Name] for them, never a made up name. [Adviser Name] and [Name removed] are other people; leave them out of the reply.',
+      '- [personal details removed: health] (or family or personal, money, visa or residency, legal) marks a sentence where the student shared something personal. You do not know what it said and you must not guess. Acknowledge it once, warmly and in general terms, for example "I\u2019m sorry to hear things have been tough" or "thank you for letting us know what has been going on". Never name or describe a condition, event or situation. If it matters to the answer, for example special consideration or fee remission, explain the process and the evidence usually needed, and leave the judgement to the adviser with a flag.',
+      '- [personal details removed: wellbeing, possible risk] means the student may not be safe. Put their safety first: keep the reply short and kind, say we would like to call them to check in, and include the emergency and after-hours support link if it is on the list. Add an error flag telling the adviser to call the student and speak to their Team Leader today.',
+      '- Other markers such as [phone removed], [zID removed], [email removed], [address removed] or [link removed] are details that were hidden. Never repeat a marker in the reply, and never ask the student to resend something just because it was hidden.',
+      '',
+      'COMMON ANSWERS. These are the team\u2019s approved set replies (id | question | approved reply, with / for line breaks). If one answers the student\u2019s main question, put its id in "match" and build your reply on its facts, links and wording, adapted to what this student actually asked. If none fits, leave "match" empty. Do not force a match.',
+      lib.length ? lib.join('\n\n') : '(none yet)',
+      '',
+      (m ? 'MBS' : 'UNSW') + ' REFERENCE DATA. Use it to answer the student accurately. Only state a date, deadline, process or link that is in this data, the common answers or the adviser\u2019s notes. If you are not certain, flag it for the adviser rather than asserting it.',
+      eaFacts(),
+      '',
+      b.notesSent ? 'THE ADVISER\u2019S NOTES. This is what the adviser wants the reply to say. Follow it. It outranks your own view on what to say, as long as it does not break Keypath policy above:\n"""\n' + b.notesSent.slice(0, 2000) + '\n"""' : 'The adviser added no notes, so answer from the reference data and the common answers.',
+      '',
+      'THE STUDENT\u2019S EMAIL. It may include earlier messages in the thread underneath; use them as context. The newest message is at the top:',
+      '"""',
+      b.sent.slice(0, 7000),
+      '"""',
+      '',
+      'Respond ONLY with valid JSON, no markdown fences, no commentary:',
+      '{"match": "a common answer id, or empty", "asks": ["each thing the student asked or needs, in a few words"], "reply": "the full reply as plain text with real line breaks between paragraphs, starting Hi [Student Name],", "flags": [{"level": "error or warn or ok", "text": "something the adviser must check, fill in or decide before sending"}]}',
+      'Give 0 to 4 flags. If everything in the reply comes straight from the reference data, the common answers or the notes, return one flag with level "ok" saying so.'
+    ].join('\n');
+  }
+
+  async function rpWrite() {
+    const b = rpPreview();
+    const msg = document.getElementById('rp-msg');
+    msg.textContent = b.raw.trim() ? '' : 'Paste the student\u2019s email first.';
+    if (!b.raw.trim()) return;
+    const wasMbs = isMbs();
+    const inst = caInst();
+    const btn = document.getElementById('rp-go');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ea-spin"></span>Writing...';
+    try {
+      let lib = {};
+      try { const r0 = await fetch(CA_DB + inst + '.json'); if (r0.ok) lib = (await r0.json()) || {}; } catch (e) {}
+      const live = Object.keys(lib).filter(function (id) { const x = lib[id]; return x && x.question && x.body && !x.hidden && (x.count || 0) >= CA_LIVE; })
+        .sort(function (a, c) { return (lib[c].count || 0) - (lib[a].count || 0); }).slice(0, 30);
+      const libLines = live.map(function (id) { return id + ' | ' + lib[id].question + ' | ' + eaPlain(lib[id].body).replace(/\s*\n\s*/g, ' / ').slice(0, 1200); });
+      const r = await aaAsk(rpPrompt(b, libLines), 0.35, true);
+      if (isMbs() !== wasMbs) throw new Error(AA_SWITCHED);
+      const body = String((r && r.reply) || '').replace(/[ \t]*\u2014[ \t]*/g, ', ').trim();
+      if (!body) throw new Error('Nothing came back. Try again.');
+      let flags = (Array.isArray(r.flags) ? r.flags : []).filter(function (f) { return f && f.text; })
+        .map(function (f) { return { level: String(f.level || 'warn').toLowerCase(), text: String(f.text) }; });
+      const res = { versions: [{ body: body }], additions: [], flags: flags };
+      eaLinkGuard(res, SMS_OK_LINKS[inst].map(function (l) { return l.url; }).join('\n') + '\n' + b.sent + '\n' + b.notesSent + '\n' + live.map(function (id) { return lib[id].body; }).join('\n'));
+      flags = res.flags;
+      if (/\[(?:personal details|[a-zA-Z ]{1,20}) removed/i.test(body)) flags.unshift({ level: 'error', text: 'The reply repeats a hidden-detail marker. Find the line in square brackets and rewrite it before sending.' });
+      if (b.stats.risk && !flags.some(function (f) { return f.level === 'error'; })) flags.unshift({ level: 'error', text: 'This email may mention self-harm or not feeling safe. Call the student today and speak to your Team Leader straight away.' });
+      const set = r.match && lib[r.match] && live.indexOf(r.match) >= 0 ? { question: lib[r.match].question, body: lib[r.match].body, count: lib[r.match].count || 0 } : null;
+      rpRes = { body: body, flags: flags, asks: (Array.isArray(r.asks) ? r.asks : []).map(String).filter(Boolean).slice(0, 6), set: set, risk: b.stats.risk, custom: null };
+      rpEditing = false;
+      if (!b.stats.risk) caLearn(b.sent + (b.notesSent ? '\n\nAdviser notes: ' + b.notesSent : ''), { subject: '', body: body }, true);
+    } catch (e) {
+      rpRes = { error: (e && e.message) ? e.message : String(e) };
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Write a reply';
+    }
+    rpRender();
+  }
+
+  function rpNamed(t) {
+    const n = (document.getElementById('rp-name').value || '').trim();
+    return n ? String(t).replace(/\[Student(?: First)? Name\]/gi, n) : String(t);
+  }
+
+  function rpText() { return rpRes.custom != null ? rpRes.custom : rpNamed(rpRes.body); }
+
+  function rpRender() {
+    const box = document.getElementById('rp-output');
+    const copy = document.getElementById('rp-copy');
+    if (!box) return;
+    if (!rpRes) {
+      box.innerHTML = '<div class="ea-out-empty">The reply will appear here, with the student\u2019s name put back in.<br>If a Common Answers set reply fits, you\u2019ll see it first.</div>';
+      copy.style.display = 'none';
+      return;
+    }
+    if (rpRes.error) {
+      box.innerHTML = '<div class="ea-flag"><div class="ea-flag-t"><b>Could not write the reply.</b><br>' + eaEsc(rpRes.error) + '</div></div>';
+      copy.style.display = 'none';
+      return;
+    }
+    const text = rpText();
+    let h = '';
+    if (rpRes.risk) h += '<div class="rp-risk"><b>⚠️ This email may mention self-harm or not feeling safe.</b><br>Call the student today and speak to your Team Leader straight away. Don\u2019t rely on an email reply alone.</div>';
+    if (rpRes.set) h += '<div class="rp-set"><div class="rp-set-hd">📋 Common answer for this<span class="ca-n">Asked ' + rpRes.set.count + ' times</span></div>' +
+      '<div class="rp-set-q">' + eaEsc(rpRes.set.question) + '</div><div class="ea-mail-body">' + eaHtmlBody(rpNamed(rpRes.set.body)) + '</div>' +
+      '<div class="ca-acts"><button class="ea-btn-sm" data-rp="set">📋 Copy set reply</button></div></div>';
+    if (rpRes.asks.length) h += '<div class="rp-asks"><b>What they asked</b><ul>' + rpRes.asks.map(function (a) { return '<li>' + eaEsc(a) + '</li>'; }).join('') + '</ul></div>';
+    if (rpRes.set) h += '<div class="rp-reply-hd">Written for this email</div>';
+    h += rpEditing ? '<textarea class="ea-textarea" id="rp-edit" style="min-height:320px;">' + eaEsc(text) + '</textarea>'
+                   : '<div class="ea-mail-body">' + eaHtmlBody(text) + '</div>';
+    h += '<div class="ca-acts"><button class="ea-btn-sm" data-rp="edit">' + (rpEditing ? 'Done' : 'Edit') + '</button><button class="ea-btn-sm" data-rp="again">Write it again</button></div>';
+    const flags = rpRes.flags.slice();
+    if (/\[Student(?: First)? Name\]/i.test(text)) flags.unshift({ level: 'warn', text: 'Add the student\u2019s first name in the box on the left, or where the reply says [Student Name].' });
+    const seen = {};
+    (text.match(/\[([^\]\n]{2,40})\](?!\()/g) || []).forEach(function (p) {
+      if (/student(?: first)? name|removed/i.test(p) || seen[p]) return;
+      seen[p] = 1;
+      flags.push({ level: 'warn', text: 'Fill in ' + p + ' before sending.' });
+    });
+    if (flags.length) h += '<div class="ea-card-hd" style="margin-top:14px;">🔎 Check before sending</div>' + flags.map(function (f) {
+      const lv = f.level === 'ok' ? ' ok' : f.level === 'error' ? '' : ' warn';
+      return '<div class="ea-flag' + lv + '"><div class="ea-flag-t">' + eaEsc(f.text) + '</div></div>';
+    }).join('');
+    h += '<div class="ea-note">AI drafted from a copy of the email with personal details taken out. Read it before sending and check any date, link or promise.</div>';
+    box.innerHTML = h;
+    copy.style.display = '';
+  }
+
+  function rpInstText() {
+    const m = isMbs();
+    const s = document.getElementById('rp-sub-line');
+    if (s) s.textContent = 'Paste an email from a student and get a reply in the ' + (m ? 'MBS Online' : 'UNSW Online') + ' style. Names, IDs, contact details and personal circumstances are taken out in your browser before anything is sent, and the student\u2019s first name goes back into the reply at the end. If a Common Answers set reply fits, you\u2019ll see it first.';
+    const i = document.getElementById('rp-in');
+    if (i) i.placeholder = m
+      ? 'Paste the student\u2019s email here, their sign-off included.\n\ne.g. Hi team, when does early access open for Financial Accounting in SP1? I enrolled last week but can\u2019t see anything in Canvas yet. Thanks, Priya'
+      : 'Paste the student\u2019s email here, their sign-off included.\n\ne.g. Hi, I can\u2019t see my H1 class in Moodle and I\u2019m not sure if I\u2019m enrolled in ZZBU6501. Can you help? Thanks, Sam';
+    const n = document.getElementById('rp-notes');
+    if (n) n.placeholder = m
+      ? 'e.g. confirm they are enrolled, early access opens Wednesday 30th December'
+      : 'e.g. confirm they are enrolled, class registration is in myUNSW';
+  }
+
+  function rpReset(clear) {
+    rpRes = null;
+    rpEditing = false;
+    rpUnits = null;
+    if (clear) {
+      document.getElementById('rp-in').value = '';
+      document.getElementById('rp-notes').value = '';
+      document.getElementById('rp-name').value = '';
+      document.getElementById('rp-msg').textContent = '';
+      rpNameAuto = true;
+    }
+    rpPreview();
+    rpRender();
+  }
+
+  function rpBind() {
+    rpInstText();
+    const later = function () { clearTimeout(rpTimer); rpTimer = setTimeout(rpPreview, 200); };
+    document.getElementById('rp-in').addEventListener('input', later);
+    document.getElementById('rp-notes').addEventListener('input', later);
+    document.getElementById('rp-name').addEventListener('input', function () {
+      rpNameAuto = !this.value.trim();
+      later();
+      if (rpRes && !rpRes.error && rpRes.custom == null && !rpEditing) rpRender();
+    });
+    document.getElementById('rp-go').addEventListener('click', rpWrite);
+    document.getElementById('rp-clear').addEventListener('click', function () { rpReset(true); document.getElementById('rp-in').focus(); });
+    document.getElementById('rp-copy').addEventListener('click', function () {
+      if (!rpRes || rpRes.error) return;
+      const t = rpText();
+      eaToClipboard(eaPlain(t), eaHtmlBody(t), this, '📋 Copy reply');
+    });
+    document.getElementById('rp-output').addEventListener('input', function (e) {
+      if (e.target.id === 'rp-edit' && rpRes) rpRes.custom = e.target.value;
+    });
+    document.getElementById('rp-output').addEventListener('click', function (e) {
+      const b = e.target.closest('[data-rp]');
+      if (!b || !rpRes) return;
+      const a = b.dataset.rp;
+      if (a === 'set' && rpRes.set) { const t = rpNamed(rpRes.set.body); eaToClipboard(eaPlain(t), eaHtmlBody(t), b, '📋 Copy set reply'); return; }
+      if (a === 'edit') { if (!rpEditing && rpRes.custom == null) rpRes.custom = rpNamed(rpRes.body); rpEditing = !rpEditing; rpRender(); return; }
+      if (a === 'again') rpWrite();
+    });
+    rpPreview();
+    rpRender();
+  }
+
   const CA_DB = 'https://unsw-team-calendar-default-rtdb.asia-southeast1.firebasedatabase.app/common_answers/';
   const CA_LIVE = 3;
   let caData = {};
@@ -7598,7 +8030,7 @@ notes,
     const soon = all.filter(function (x) { return (x.count || 0) < CA_LIVE && hit(x); }).sort(byCount);
     let h = '';
     if (!live.length) h += '<div class="ea-card"><div class="ea-out-empty">' + (q ? 'No set replies match that search.' :
-      'No set replies yet.<br>They build up from the emails the team rewrites in the Email Assistant.<br>A question appears here once it has come up ' + CA_LIVE + ' times.') + '</div></div>';
+      'No set replies yet.<br>They build up from the emails the team rewrites in the Email Assistant or writes in Reply to a Student.<br>A question appears here once it has come up ' + CA_LIVE + ' times.') + '</div></div>';
     live.forEach(function (x) {
       const ed = caEditing === x.id;
       h += '<div class="ea-card ca-item">' +
@@ -7690,9 +8122,9 @@ notes,
     }).join('').replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  async function caLearn(draft, ver) {
+  async function caLearn(draft, ver, always) {
     try {
-      if (!ver || !ver.body || eaType === 'Internal / stakeholder') return;
+      if (!ver || !ver.body || (!always && eaType === 'Internal / stakeholder')) return;
       const key = eaKeyQuiet();
       if (key === null) return;
       const inst = caInst();
@@ -7826,6 +8258,7 @@ notes,
 
   function aaInstText() {
     const m = isMbs();
+    rpInstText();
     const s = document.getElementById('ea-sub-line');
     if (s) s.textContent = m
       ? 'Paste a draft. It gets rewritten in the MBS Online adviser voice, checked against our MBS key dates, subjects and processes, and you get told what changed and why.'
@@ -7846,6 +8279,7 @@ notes,
     document.getElementById('ea-copy').style.display = 'none';
     smsRes = null;
     smsRender();
+    rpReset(false);
     caData = {}; caEditing = '';
     if (!document.getElementById('aa-sec-answers').hidden) caLoad();
     if (wcnInit._done) wcnLoad();
@@ -7875,10 +8309,11 @@ notes,
     document.getElementById('ca-search').addEventListener('input', caRender);
     document.getElementById('ca-list').addEventListener('click', caClick);
     smsRender();
+    rpBind();
   }
 
   function aaShow(sec) {
-    if (['email', 'sms', 'answers', 'wc'].indexOf(sec) < 0) sec = 'email';
+    if (['email', 'reply', 'sms', 'answers', 'wc'].indexOf(sec) < 0) sec = 'email';
     document.querySelectorAll('#aa-nav .aa-navbtn').forEach(function (b) { b.classList.toggle('active', b.dataset.aasec === sec); });
     document.querySelectorAll('#tab-email .aa-sec').forEach(function (el) { el.hidden = el.id !== 'aa-sec-' + sec; });
     wcnLS('aa-sec', sec);
@@ -14777,7 +15212,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-31-01";
+  const HUB_BUILD = "2026-12-31-02";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
