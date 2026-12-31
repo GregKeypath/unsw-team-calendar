@@ -132,30 +132,36 @@
     .tab-btn[data-tab="chg27"]::before     { content: '🆕'; }
 
     .tab-btn[data-tab="jar"]::before { content: '🫙'; }
-    .jar-wrap { padding:18px 22px 60px; max-width:1180px; }
+    .jar-wrap { padding:18px 22px 60px; max-width:1180px; --jar-hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive; }
     .jar-head h2 { margin:0 0 4px; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
-    .jar-head p { margin:0 0 18px; font-size:0.84rem; color:#4b5563; line-height:1.55; max-width:760px; }
-    .jar-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:stretch; }
+    .jar-head p { margin:0 0 10px; font-size:0.84rem; color:#4b5563; line-height:1.55; max-width:760px; }
+    .jar-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:26px; align-items:center; }
     @media (max-width:980px){ .jar-grid { grid-template-columns:1fr; } }
-    .jar-stage { position:relative; border-radius:18px; padding:18px 18px 20px; background:radial-gradient(ellipse at 50% 38%, #fff7e6 0%, #fdeccd 45%, #f6dcb4 100%); border:1px solid #f1d3a5; box-shadow:0 2px 12px rgba(146,64,14,0.08); text-align:center; overflow:hidden; }
-    .jar-svg { width:min(300px, 80%); height:auto; display:block; margin:6px auto 0; overflow:visible; position:relative; z-index:1; cursor:pointer; }
+    .jar-stage { position:relative; padding:6px 0 10px; text-align:center; }
+    .jar-stage::before { content:''; position:absolute; left:50%; top:46%; width:420px; height:420px; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(253,230,138,0.38) 0%, rgba(253,230,138,0) 62%); pointer-events:none; }
+    .jar-3d { position:relative; z-index:1; width:min(310px, 82%); margin:0 auto; transform:perspective(900px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition:transform .25s ease-out; transform-style:preserve-3d; }
+    .jar-float { animation:jarFloat 5.5s ease-in-out infinite; }
+    @keyframes jarFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
+    .jar-svg { width:100%; height:auto; display:block; overflow:visible; cursor:pointer; filter:drop-shadow(0 10px 14px rgba(15,23,42,0.12)); }
+    .jar-shadow { width:72%; height:22px; margin:-14px auto 0; border-radius:50%; background:radial-gradient(ellipse, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0) 70%); animation:jarShadow 5.5s ease-in-out infinite; }
+    @keyframes jarShadow { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(0.86); opacity:0.7; } }
     #jar-body { transform-box:fill-box; transform-origin:50% 100%; }
     #jar-lid { transform-box:fill-box; transform-origin:100% 100%; }
     #jar-tag { transform-box:fill-box; transform-origin:0% 0%; animation:jarSwing 4.5s ease-in-out infinite; }
     @keyframes jarSwing { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(5deg); } }
     .jar-svg:hover #jar-lid { transform:translateY(-3px); transition:transform .2s; }
-    .jar-drop-in { transform-box:fill-box; transform-origin:50% 50%; animation:jarFall .75s cubic-bezier(.3,1.35,.5,1) both; }
-    @keyframes jarFall { from { transform:translateY(var(--d)) rotate(var(--r)); opacity:.4; } to { transform:none; opacity:1; } }
+    .jar-drop-in { transform-box:fill-box; transform-origin:50% 50%; animation:jarFall .8s cubic-bezier(.3,1.35,.5,1) both; }
+    @keyframes jarFall { from { transform:translateY(var(--d)) rotate(var(--r)); opacity:0; } 15% { opacity:1; } to { transform:none; opacity:1; } }
     .jar-twinkles { position:absolute; inset:0; pointer-events:none; z-index:0; }
     .jar-twinkles span { position:absolute; color:#f59e0b; font-size:16px; opacity:0; animation:jarTwinkle 3.6s ease-in-out infinite; }
     .jar-twinkles span:nth-child(1) { left:14%; top:22%; animation-delay:0s; }
-    .jar-twinkles span:nth-child(2) { left:82%; top:18%; animation-delay:.7s; font-size:12px; }
-    .jar-twinkles span:nth-child(3) { left:88%; top:55%; animation-delay:1.4s; }
-    .jar-twinkles span:nth-child(4) { left:9%; top:60%; animation-delay:2.1s; font-size:12px; }
-    .jar-twinkles span:nth-child(5) { left:22%; top:8%; animation-delay:2.8s; font-size:11px; }
-    .jar-twinkles span:nth-child(6) { left:72%; top:76%; animation-delay:1s; font-size:13px; }
+    .jar-twinkles span:nth-child(2) { left:82%; top:16%; animation-delay:.7s; font-size:12px; }
+    .jar-twinkles span:nth-child(3) { left:86%; top:52%; animation-delay:1.4s; }
+    .jar-twinkles span:nth-child(4) { left:10%; top:58%; animation-delay:2.1s; font-size:12px; }
+    .jar-twinkles span:nth-child(5) { left:24%; top:6%; animation-delay:2.8s; font-size:11px; }
+    .jar-twinkles span:nth-child(6) { left:74%; top:74%; animation-delay:1s; font-size:13px; }
     @keyframes jarTwinkle { 0%,100% { opacity:0; transform:scale(.4) rotate(0deg); } 50% { opacity:.9; transform:scale(1.1) rotate(25deg); } }
-    .jar-count { position:relative; z-index:1; margin-top:8px; font-size:0.95rem; font-weight:800; color:#78350f; min-height:1.4em; }
+    .jar-count { position:relative; z-index:1; margin-top:6px; font-size:0.95rem; font-weight:800; color:#78350f; min-height:1.4em; }
     .jar-count b { display:inline-block; font-size:1.5rem; color:#b45309; margin-right:4px; }
     .jar-count b.bump { animation:jarBump .6s cubic-bezier(.3,1.6,.5,1); }
     @keyframes jarBump { 0% { transform:scale(1); } 40% { transform:scale(1.45); } 100% { transform:scale(1); } }
@@ -165,19 +171,23 @@
     .jar-btn:hover { transform:translateY(-2px); background:#92400e; }
     .jar-btn.alt { background:#fff; color:#92400e; border:1.5px solid #f1d3a5; box-shadow:none; }
     .jar-btn.alt:hover { background:#fffbeb; }
-    .jar-btn:disabled { opacity:.5; cursor:default; transform:none; }
-    .jar-form { background:#fff; border:1px solid #e5e7eb; border-radius:18px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,0.04); display:flex; flex-direction:column; }
-    .jar-form-hd { font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#92400e; margin-bottom:10px; }
-    .jar-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:#6b7280; margin:10px 0 5px; display:block; }
-    .jar-text { width:100%; min-height:120px; border:1.5px solid #e5e7eb; border-radius:10px; padding:11px 13px; font-size:0.86rem; font-family:inherit; line-height:1.5; resize:vertical; background:#fffdf7; transition:background .2s; }
-    .jar-text:focus, .jar-name:focus, .jar-search:focus { outline:none; border-color:#d97706; box-shadow:0 0 0 3px rgba(217,119,6,0.12); }
-    .jar-len { text-align:right; font-size:0.66rem; color:#9ca3af; margin-top:3px; }
-    .jar-cols { display:flex; gap:8px; }
-    .jar-cols button { width:30px; height:30px; border-radius:8px; border:2px solid rgba(0,0,0,0.08); cursor:pointer; transition:transform .12s; transform:rotate(-4deg); }
-    .jar-cols button:nth-child(even) { transform:rotate(5deg); }
-    .jar-cols button.on { border-color:#1e3a5f; transform:scale(1.15) rotate(0deg); }
-    .jar-who { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
-    .jar-name { flex:1; min-width:140px; border:1.5px solid #e5e7eb; border-radius:9px; padding:9px 11px; font-size:0.82rem; font-family:inherit; }
+    .jar-form { display:flex; flex-direction:column; }
+    .jar-form-hd { display:flex; align-items:center; justify-content:space-between; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#92400e; margin-bottom:12px; }
+    .jar-shuffle { font-size:0.72rem; font-weight:700; text-transform:none; letter-spacing:0; border:1.5px solid #f1d3a5; background:#fff; color:#92400e; border-radius:16px; padding:4px 11px; cursor:pointer; font-family:inherit; }
+    .jar-shuffle:hover { background:#fffbeb; }
+    .jar-sticky { position:relative; border-radius:2px 2px 4px 14px / 2px 2px 4px 6px; box-shadow:0 1px 1px rgba(0,0,0,0.08), 0 10px 16px -8px rgba(0,0,0,0.3), 0 2px 0 -1px rgba(0,0,0,0.04); font-family:var(--jar-hand); color:#1f2937; }
+    .jar-sticky::before { content:''; position:absolute; left:0; right:0; top:0; height:24px; background:linear-gradient(rgba(0,0,0,0.07), rgba(0,0,0,0.02)); border-radius:2px 2px 0 0; pointer-events:none; }
+    .jar-sticky::after { content:''; position:absolute; right:0; bottom:0; width:46px; height:46px; background:linear-gradient(135deg, rgba(255,255,255,0) 50%, rgba(0,0,0,0.07) 51%, rgba(255,255,255,0.35) 100%); border-radius:0 0 4px 0; pointer-events:none; }
+    .jar-pad { min-height:250px; padding:34px 22px 26px; transform:rotate(-1.2deg); transition:transform .2s; }
+    .jar-pad:focus-within { transform:rotate(0deg) scale(1.01); }
+    .jar-pad.peel { animation:jarPeel .55s cubic-bezier(.3,1.3,.5,1) both; }
+    @keyframes jarPeel { from { transform:translate(30px,-26px) rotate(8deg); opacity:0; } to { transform:rotate(-1.2deg); opacity:1; } }
+    .jar-text { display:block; width:100%; min-height:200px; border:none; background:transparent; resize:none; font-family:var(--jar-hand); font-size:1rem; line-height:24px; color:#1f2937; padding:0; outline:none; }
+    .jar-text::placeholder { color:rgba(31,41,55,0.45); }
+    .jar-len { position:absolute; right:14px; bottom:8px; font-size:0.66rem; color:rgba(31,41,55,0.5); font-family:system-ui, sans-serif; }
+    .jar-who { display:flex; gap:10px; align-items:center; margin-top:18px; flex-wrap:wrap; }
+    .jar-name { flex:1; min-width:140px; border:1.5px solid #e5e7eb; border-radius:9px; padding:9px 11px; font-size:0.82rem; font-family:inherit; background:#fff; }
+    .jar-name:focus, .jar-search:focus { outline:none; border-color:#d97706; box-shadow:0 0 0 3px rgba(217,119,6,0.12); }
     .jar-name:disabled { background:#f3f4f6; color:#9ca3af; }
     .jar-anon { font-size:0.78rem; color:#374151; display:flex; align-items:center; gap:6px; cursor:pointer; }
     .jar-check { margin-top:12px; border:1px solid #c7d2fe; background:#eef2ff; border-radius:10px; padding:10px 12px; font-size:0.76rem; color:#312e81; line-height:1.5; }
@@ -191,38 +201,46 @@
     .jar-drop:disabled { opacity:.6; cursor:default; transform:none; }
     .jar-msg { font-size:0.76rem; color:#b91c1c; min-height:1.2em; margin-top:6px; }
     .jar-msg.ok { color:#15803d; }
-    .jar-hint { font-size:0.68rem; color:#6b7280; line-height:1.45; margin-top:auto; padding-top:8px; }
-    .jar-fly { position:fixed; z-index:9999; width:46px; height:30px; border-radius:5px; pointer-events:none; box-shadow:0 4px 10px rgba(0,0,0,0.18); background-image:linear-gradient(transparent 46%, rgba(0,0,0,0.09) 48%, transparent 52%); }
+    .jar-hint { font-size:0.68rem; color:#6b7280; line-height:1.45; padding-top:4px; }
+    .jar-fold { position:fixed; z-index:9999; pointer-events:none; perspective:1400px; transform-style:preserve-3d; }
+    .jar-fhalf { position:absolute; overflow:visible; transform-style:preserve-3d; }
+    .jar-fside { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+    .jar-fside.back { transform:rotateX(180deg); filter:brightness(0.9); }
+    .jar-fside.backy { transform:rotateY(180deg); filter:brightness(0.9); }
+    .jar-fface { position:absolute; }
+    .jar-ftext { padding:34px 22px 26px; font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive; font-size:1rem; line-height:24px; color:#1f2937; white-space:pre-wrap; word-wrap:break-word; }
+    .jar-fblock { position:absolute; inset:0; border-radius:3px; box-shadow:0 6px 14px rgba(0,0,0,0.22); }
+    .jar-fblock::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent 49%, rgba(0,0,0,0.12) 50%, transparent 51%), linear-gradient(transparent 49%, rgba(0,0,0,0.1) 50%, transparent 51%); }
+    .jar-fly { position:fixed; z-index:9999; width:40px; height:40px; border-radius:3px; pointer-events:none; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
     .jar-spark { position:fixed; z-index:9999; pointer-events:none; font-size:16px; color:#f59e0b; }
-    .jar-all { margin-top:26px; }
-    .jar-all-hd { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .jar-all { margin-top:30px; }
+    .jar-all-hd { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
     .jar-all-hd h3 { margin:0; font-size:1.05rem; font-weight:800; color:#1b2b3d; }
     .jar-filters { display:flex; gap:6px; }
     .jar-filters button { padding:5px 13px; border-radius:16px; border:1.5px solid #e5e7eb; background:#fff; font-size:0.74rem; font-weight:700; color:#6b7280; cursor:pointer; font-family:inherit; }
     .jar-filters button.on { background:#92400e; border-color:#92400e; color:#fff; }
     .jar-search { margin-left:auto; min-width:200px; border:1.5px solid #e5e7eb; border-radius:9px; padding:7px 11px; font-size:0.8rem; font-family:inherit; }
-    .jar-wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:18px; }
-    .jar-note-card { position:relative; border-radius:6px; padding:20px 16px 14px; box-shadow:0 3px 10px rgba(0,0,0,0.08); font-size:0.84rem; color:#1f2937; line-height:1.5; transform:rotate(var(--rot)); animation:jarCardIn .5s cubic-bezier(.3,1.3,.5,1) both; animation-delay:var(--dl); transition:transform .18s, box-shadow .18s; word-wrap:break-word; }
-    .jar-note-card:hover { transform:rotate(0deg) translateY(-4px) scale(1.02); box-shadow:0 8px 20px rgba(0,0,0,0.12); z-index:2; }
-    .jar-note-card::before { content:''; position:absolute; top:-8px; left:50%; width:62px; height:18px; transform:translateX(-50%) rotate(-3deg); background:rgba(255,255,255,0.6); border:1px solid rgba(0,0,0,0.05); }
-    @keyframes jarCardIn { from { opacity:0; transform:translateY(16px) rotate(0deg) scale(.9); } to { opacity:1; transform:rotate(var(--rot)); } }
-    .jar-note-meta { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; margin-top:12px; font-size:0.68rem; color:#6b7280; }
-    .jar-note-meta b { color:#374151; }
-    .jar-note-del { border:none; background:none; color:#9ca3af; font-size:0.66rem; cursor:pointer; padding:0; font-family:inherit; text-decoration:underline; }
+    .jar-wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:22px; }
+    .jar-note-card { min-height:190px; padding:32px 16px 14px; font-size:0.9rem; line-height:1.5; display:flex; flex-direction:column; transform:rotate(var(--rot)); animation:jarCardIn .5s cubic-bezier(.3,1.3,.5,1) both; animation-delay:var(--dl); transition:transform .18s, box-shadow .18s; word-wrap:break-word; }
+    .jar-note-card:hover { transform:rotate(0deg) translateY(-5px) scale(1.03); z-index:2; box-shadow:0 2px 2px rgba(0,0,0,0.08), 0 18px 24px -10px rgba(0,0,0,0.35); }
+    @keyframes jarCardIn { from { opacity:0; transform:translateY(18px) rotate(0deg) scale(.88); } to { opacity:1; transform:rotate(var(--rot)); } }
+    .jar-note-meta { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; margin-top:auto; padding-top:12px; font-size:0.68rem; color:#4b5563; font-family:system-ui, sans-serif; position:relative; z-index:1; }
+    .jar-note-meta b { color:#1f2937; }
+    .jar-note-del { border:none; background:none; color:#6b7280; font-size:0.66rem; cursor:pointer; padding:0; font-family:inherit; text-decoration:underline; }
     .jar-note-del:hover { color:#b91c1c; }
-    .jar-inst { font-size:0.6rem; font-weight:800; letter-spacing:0.4px; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,0.7); color:#6b7280; margin-left:4px; }
+    .jar-inst { font-size:0.6rem; font-weight:800; letter-spacing:0.4px; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,0.75); color:#6b7280; margin-left:4px; }
     .jar-empty { grid-column:1/-1; text-align:center; padding:36px 20px; color:#9ca3af; font-size:0.86rem; }
     .jar-modal { position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.45); display:flex; align-items:center; justify-content:center; padding:20px; animation:jarFade .25s ease both; }
     .jar-modal[hidden] { display:none; }
     @keyframes jarFade { from { opacity:0; } to { opacity:1; } }
-    .jar-paper { position:relative; width:min(440px, 92vw); border-radius:8px; padding:34px 30px 22px; box-shadow:0 20px 50px rgba(0,0,0,0.3); transform-origin:50% 0; animation:jarUnfold .65s cubic-bezier(.3,1.25,.5,1) both; }
-    .jar-paper::before { content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(0,0,0,0.07); }
-    @keyframes jarUnfold { 0% { transform:perspective(800px) rotateX(-88deg) scale(.4); opacity:0; } 60% { opacity:1; } 100% { transform:perspective(800px) rotateX(0deg) scale(1); } }
-    .jar-paper-text { position:relative; font-size:1.12rem; line-height:1.55; color:#1f2937; font-weight:600; }
-    .jar-paper-meta { position:relative; margin-top:16px; font-size:0.76rem; color:#4b5563; }
-    .jar-paper-acts { position:relative; display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+    .jar-paper { width:min(400px, 92vw); min-height:300px; padding:46px 30px 20px; display:flex; flex-direction:column; transform-origin:50% 0; animation:jarUnfold .65s cubic-bezier(.3,1.25,.5,1) both; font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive; }
+    @keyframes jarUnfold { 0% { transform:perspective(800px) rotateX(-88deg) scale(.4); opacity:0; } 60% { opacity:1; } 100% { transform:perspective(800px) rotateX(0deg) scale(1) rotate(-1deg); } }
+    .jar-paper-text { position:relative; font-size:1.2rem; line-height:1.55; }
+    .jar-paper-meta { position:relative; margin-top:auto; padding-top:18px; font-size:0.78rem; color:#374151; font-family:system-ui, sans-serif; }
+    .jar-paper-acts { position:relative; z-index:1; display:flex; gap:8px; justify-content:flex-end; margin-top:16px; font-family:system-ui, sans-serif; }
     @media (prefers-reduced-motion: reduce) {
-      #jar-tag, .jar-twinkles span, .jar-note-card, .jar-paper, .jar-drop-in, .jar-count b.bump { animation:none !important; }
+      #jar-tag, .jar-twinkles span, .jar-note-card, .jar-paper, .jar-drop-in, .jar-count b.bump, .jar-float, .jar-shadow, .jar-pad.peel { animation:none !important; }
+      .jar-3d { transform:none !important; }
     }
     .ov-wrap { padding:18px 22px 50px; max-width:1180px; }
     .ov-head h2 { margin:0 0 4px; font-size:1.35rem; font-weight:800; color:#1b2b3d; letter-spacing:-0.3px; }
@@ -3888,47 +3906,81 @@ Kind regards,</div>
   <div class="jar-wrap inst-both">
     <div class="jar-head">
       <h2>🫙 Our 2027 Jar</h2>
-      <p>Every time something good happens at work, write it on a note and drop it in. A student win, a kind email, a call that went well, a colleague who helped you out. Open it any time you need a lift, and at the end of the year we look back at all of it together.</p>
+      <p>Every time something good happens at work, write it on a sticky note and drop it in. A student win, a kind email, a call that went well, a colleague who helped you out. Open it any time you need a lift, and at the end of the year we look back at all of it together.</p>
     </div>
     <div class="jar-grid">
       <div class="jar-stage" id="jar-stage">
         <div class="jar-twinkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
-        <svg class="jar-svg" id="jar-svg" viewBox="0 0 300 360" role="img" aria-label="The 2027 jar">
-          <defs>
-            <linearGradient id="jar-glass" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.28"/>
-              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
-              <stop offset="1" stop-color="#bae6fd" stop-opacity="0.24"/>
-            </linearGradient>
-            <linearGradient id="jar-gold" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="#fcd34d"/>
-              <stop offset="1" stop-color="#d97706"/>
-            </linearGradient>
-            <clipPath id="jar-clip"><path d="M99,86 L99,94 C99,106 56,114 56,140 L56,310 C56,326 68,334 84,334 L216,334 C232,334 244,326 244,310 L244,140 C244,114 201,106 201,94 L201,86 Z"/></clipPath>
-          </defs>
-          <ellipse cx="150" cy="346" rx="100" ry="9" fill="rgba(15,23,42,0.13)"/>
-          <g id="jar-body">
-            <path d="M95,80 L95,92 C95,104 52,112 52,140 L52,312 C52,330 66,338 84,338 L216,338 C234,338 248,330 248,312 L248,140 C248,112 205,104 205,92 L205,80 Z" fill="#f8fafc" fill-opacity="0.55"/>
-            <g id="jar-notes" clip-path="url(#jar-clip)"></g>
-            <path d="M95,80 L95,92 C95,104 52,112 52,140 L52,312 C52,330 66,338 84,338 L216,338 C234,338 248,330 248,312 L248,140 C248,112 205,104 205,92 L205,80 Z" fill="url(#jar-glass)" stroke="#94a3b8" stroke-width="2.5"/>
-            <rect x="66" y="142" width="9" height="150" rx="4.5" fill="#fff" opacity="0.55"/>
-            <rect x="80" y="150" width="4" height="60" rx="2" fill="#fff" opacity="0.4"/>
-            <rect x="90" y="72" width="120" height="14" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-          </g>
-          <g id="jar-lid">
-            <rect x="84" y="44" width="132" height="30" rx="8" fill="url(#jar-gold)" stroke="#b45309" stroke-width="2"/>
-            <rect x="92" y="52" width="116" height="3" rx="1.5" fill="#fff" opacity="0.45"/>
-            <rect x="92" y="61" width="116" height="2" rx="1" fill="#92400e" opacity="0.25"/>
-          </g>
-          <g id="jar-tag">
-            <path d="M206,82 C222,90 228,100 232,112" fill="none" stroke="#a16207" stroke-width="1.6"/>
-            <g transform="translate(232 112) rotate(14)">
-              <rect x="-24" y="0" width="48" height="28" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
-              <circle cx="0" cy="5" r="2.2" fill="#d97706"/>
-              <text x="0" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e" font-family="inherit">2027</text>
-            </g>
-          </g>
-        </svg>
+        <div class="jar-3d" id="jar-3d">
+          <div class="jar-float">
+            <svg class="jar-svg" id="jar-svg" viewBox="0 0 300 370" role="img" aria-label="The 2027 jar">
+              <defs>
+                <radialGradient id="jar-back" cx="50%" cy="45%" r="65%">
+                  <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.25"/>
+                  <stop offset="0.7" stop-color="#bae6fd" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#64748b" stop-opacity="0.32"/>
+                </radialGradient>
+                <linearGradient id="jar-front" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+                  <stop offset="0.07" stop-color="#ffffff" stop-opacity="0.2"/>
+                  <stop offset="0.28" stop-color="#ffffff" stop-opacity="0.02"/>
+                  <stop offset="0.72" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="0.9" stop-color="#cbd5e1" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#64748b" stop-opacity="0.5"/>
+                </linearGradient>
+                <linearGradient id="jar-lidside" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#92400e"/>
+                  <stop offset="0.22" stop-color="#f59e0b"/>
+                  <stop offset="0.4" stop-color="#fde68a"/>
+                  <stop offset="0.55" stop-color="#fbbf24"/>
+                  <stop offset="0.85" stop-color="#b45309"/>
+                  <stop offset="1" stop-color="#78350f"/>
+                </linearGradient>
+                <radialGradient id="jar-lidtop" cx="40%" cy="35%" r="75%">
+                  <stop offset="0" stop-color="#fffbeb"/>
+                  <stop offset="0.45" stop-color="#fcd34d"/>
+                  <stop offset="1" stop-color="#d97706"/>
+                </radialGradient>
+                <pattern id="jp-lines" width="22" height="4" patternUnits="userSpaceOnUse"><line x1="0" y1="3.5" x2="22" y2="3.5" stroke="rgba(30,64,175,0.28)" stroke-width="0.7"/></pattern>
+                <pattern id="jp-grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4,0 L0,0 0,4" fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="0.5"/></pattern>
+                <pattern id="jp-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.7" fill="rgba(0,0,0,0.22)"/></pattern>
+                <pattern id="jp-stripes" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="5" fill="rgba(255,255,255,0.6)"/></pattern>
+                <pattern id="jp-checks" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="6" fill="rgba(255,255,255,0.45)"/><rect width="6" height="3" fill="rgba(255,255,255,0.45)"/></pattern>
+                <clipPath id="jar-clip"><path d="M103,94 C103,106 60,112 60,142 L60,316 C60,330 72,337 89,337 L211,337 C228,337 240,330 240,316 L240,142 C240,112 197,106 197,94 Z"/></clipPath>
+              </defs>
+              <g id="jar-body">
+                <path d="M100,92 C100,104 56,110 56,140 L56,318 C56,334 70,342 88,342 L212,342 C230,342 244,334 244,318 L244,140 C244,110 200,104 200,92 Z" fill="url(#jar-back)"/>
+                <ellipse cx="150" cy="330" rx="86" ry="11" fill="rgba(100,116,139,0.18)"/>
+                <g id="jar-notes" clip-path="url(#jar-clip)"></g>
+                <path d="M100,92 C100,104 56,110 56,140 L56,318 C56,334 70,342 88,342 L212,342 C230,342 244,334 244,318 L244,140 C244,110 200,104 200,92 Z" fill="url(#jar-front)" stroke="rgba(71,85,105,0.75)" stroke-width="2.2"/>
+                <path d="M62,326 C80,346 220,346 238,326" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.5"/>
+                <path d="M66,333 C90,352 210,352 234,333" fill="none" stroke="rgba(71,85,105,0.35)" stroke-width="1.5"/>
+                <path d="M72,152 C65,200 65,262 72,310" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="8" stroke-linecap="round"/>
+                <path d="M87,146 L86,186" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M229,162 C234,205 234,250 229,292" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+                <path d="M78,124 C98,110 126,106 148,106" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+                <path d="M100,78 L100,94 C110,100 190,100 200,94 L200,78 Z" fill="url(#jar-front)" stroke="rgba(71,85,105,0.75)" stroke-width="2"/>
+                <path d="M100,84 C120,90 180,90 200,84 M100,89 C120,95 180,95 200,89" fill="none" stroke="rgba(71,85,105,0.3)" stroke-width="1.2"/>
+                <ellipse cx="150" cy="78" rx="50" ry="8" fill="rgba(51,65,85,0.32)" stroke="rgba(71,85,105,0.8)" stroke-width="2"/>
+              </g>
+              <g id="jar-lid">
+                <path d="M86,50 L86,72 A64,10 0 0 0 214,72 L214,50 Z" fill="url(#jar-lidside)" stroke="#92400e" stroke-width="1.5"/>
+                <path d="M94,55 L94,78 M102,56 L102,80 M110,57 L110,81 M118,57 L118,82 M126,58 L126,82 M134,58 L134,82 M142,58 L142,82 M150,58 L150,82 M158,58 L158,82 M166,58 L166,82 M174,58 L174,82 M182,57 L182,82 M190,57 L190,81 M198,56 L198,80 M206,55 L206,78" stroke="rgba(120,53,15,0.28)" stroke-width="1.2"/>
+                <ellipse cx="150" cy="50" rx="64" ry="10" fill="url(#jar-lidtop)" stroke="#b45309" stroke-width="1.5"/>
+                <ellipse cx="128" cy="48" rx="24" ry="3" fill="#ffffff" opacity="0.55"/>
+              </g>
+              <g id="jar-tag">
+                <path d="M201,86 C220,92 228,102 232,114" fill="none" stroke="#a16207" stroke-width="1.6"/>
+                <g transform="translate(232 114) rotate(14)">
+                  <rect x="-24" y="0" width="48" height="28" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+                  <circle cx="0" cy="5" r="2.2" fill="#d97706"/>
+                  <text x="0" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e" font-family="inherit">2027</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="jar-shadow"></div>
+        </div>
         <div class="jar-count" id="jar-count"></div>
         <div class="jar-acts">
           <button class="jar-btn" id="jar-pull" type="button">✨ Pull out a good thing</button>
@@ -3936,18 +3988,17 @@ Kind regards,</div>
         </div>
       </div>
       <div class="jar-form">
-        <div class="jar-form-hd">✍️ Add a good thing</div>
-        <label class="jar-label" for="jar-text">What good thing happened?</label>
-        <textarea class="jar-text" id="jar-text" maxlength="300" placeholder="e.g. A student who nearly dropped out passed their first unit and emailed to say thank you."></textarea>
-        <div class="jar-len" id="jar-len">0 / 300</div>
-        <label class="jar-label">Paper</label>
-        <div class="jar-cols" id="jar-cols"></div>
+        <div class="jar-form-hd"><span>✍️ Write a good thing</span><button class="jar-shuffle" id="jar-shuffle" type="button" title="Swap for a different sticky note">🎲 New paper</button></div>
+        <div class="jar-pad jar-sticky" id="jar-pad">
+          <textarea class="jar-text" id="jar-text" maxlength="300" aria-label="What good thing happened?" placeholder="What good thing happened?&#10;&#10;e.g. A student who nearly dropped out passed their first unit and emailed to say thank you."></textarea>
+          <div class="jar-len" id="jar-len">0 / 300</div>
+        </div>
         <div class="jar-who">
           <input class="jar-name" id="jar-name" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your first name">
           <label class="jar-anon"><input type="checkbox" id="jar-anon"> Stay anonymous</label>
         </div>
         <div class="jar-check" id="jar-check" hidden></div>
-        <button class="jar-drop" id="jar-drop" type="button">🫙 Drop it in</button>
+        <button class="jar-drop" id="jar-drop" type="button">🫙 Fold it and drop it in</button>
         <div class="jar-msg" id="jar-msg"></div>
         <div class="jar-hint">Never name a student. Possible names, IDs and contact details are hidden before your note goes in, and you can see exactly what will be saved.</div>
       </div>
@@ -3965,7 +4016,7 @@ Kind regards,</div>
       <div class="jar-wall" id="jar-wall"></div>
     </div>
     <div class="jar-modal" id="jar-modal" hidden>
-      <div class="jar-paper" id="jar-paper"></div>
+      <div class="jar-paper jar-sticky" id="jar-paper"></div>
     </div>
   </div>
 </div>
@@ -8582,7 +8633,8 @@ notes,
     eaKeyNote();
   }
 
-  const JAR_COLS = ['#fde68a', '#fbcfe8', '#bfdbfe', '#bbf7d0', '#ddd6fe', '#fed7aa'];
+  const JAR_COLS = ['#fde68a', '#fbcfe8', '#bfdbfe', '#bbf7d0', '#ddd6fe', '#fed7aa', '#a5f3fc', '#fecaca', '#d9f99d'];
+  const JAR_PATS = ['plain', 'lines', 'grid', 'dots', 'stripes', 'checks'];
   const JAR_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const JAR_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const JAR_TEAM = ['milly', 'james', 'priscilla', 'daljeet', 'kimmi', 'andrew', 'steph', 'greg', 'robyn'];
@@ -8597,7 +8649,8 @@ notes,
   const JAR_AFTER = /^(?:['\u2019]s\b|\s+(?:and\s+\p{Lu}|passed|has|had|was|is|got|finally|just|called|emailed|said|told|sent|enrolled|re-enrolled|graduated|submitted|came|made|thanked|reached|replied|rang|messaged|from|who|left|wrote|completed|finished|smashed|aced|nailed|received|booked|started|returned|decided|chose|agreed|loved|shared|asked|managed|achieved|topped|rocked|did|is|will|can|says|texted)\b)/u;
   let jarNotes = {};
   let jarLoaded = false;
-  let jarCol = '';
+  let jarCol = JAR_COLS[0];
+  let jarPat = 'plain';
   let jarKeep = {};
   let jarFilter = 'all';
   let jarLastPull = '';
@@ -8609,6 +8662,7 @@ notes,
   function jarEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function jarHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function jarSafeCol(c) { return JAR_COLS.indexOf(c) >= 0 ? c : JAR_COLS[0]; }
+  function jarSafePat(p) { return JAR_PATS.indexOf(p) >= 0 ? p : 'plain'; }
   function jarReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function jarMine() { try { return JSON.parse(localStorage.getItem('jar-mine') || '[]'); } catch (e) { return []; } }
   function jarOrd(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
@@ -8623,6 +8677,36 @@ notes,
     return diff <= 0 ? 'today' : diff === 1 ? 'yesterday' : 'on ' + jarDate(ts, true);
   }
   function jarIds() { return Object.keys(jarNotes).filter(function (id) { return jarNotes[id] && jarNotes[id].text; }); }
+
+  function jarBg(c, p) {
+    const L = {
+      plain: '',
+      lines: 'linear-gradient(transparent 23px, rgba(30,64,175,0.17) 23px) 0 10px / 100% 24px,',
+      grid: 'linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px) 0 0 / 16px 16px,',
+      dots: 'radial-gradient(rgba(0,0,0,0.13) 1.6px, transparent 1.9px) 0 0 / 14px 14px,',
+      stripes: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0 8px, transparent 8px 18px),',
+      checks: 'linear-gradient(90deg, rgba(255,255,255,0.42) 50%, transparent 50%) 0 0 / 22px 22px, linear-gradient(rgba(255,255,255,0.42) 50%, transparent 50%) 0 0 / 22px 22px,'
+    };
+    return (L[jarSafePat(p)] || '') + jarSafeCol(c);
+  }
+
+  function jarNewPaper(peel) {
+    let c = jarCol, p = jarPat, n = 0;
+    while ((c === jarCol || p === jarPat) && n++ < 40) {
+      c = JAR_COLS[Math.floor(Math.random() * JAR_COLS.length)];
+      p = JAR_PATS[Math.floor(Math.random() * JAR_PATS.length)];
+    }
+    jarCol = c;
+    jarPat = p;
+    const pad = document.getElementById('jar-pad');
+    pad.style.background = jarBg(jarCol, jarPat);
+    pad.style.visibility = '';
+    if (peel && !jarReduced()) {
+      pad.classList.remove('peel');
+      void pad.offsetWidth;
+      pad.classList.add('peel');
+    }
+  }
 
   function jarOkSet() {
     if (jarOk) return jarOk;
@@ -8690,19 +8774,33 @@ notes,
   function jarPile(newId, intro) {
     const g = document.getElementById('jar-notes');
     if (!g) return;
-    const ids = jarIds().sort(function (a, b) { return (jarNotes[a].ts || 0) - (jarNotes[b].ts || 0); }).slice(-126);
+    const ids = jarIds().sort(function (a, b) { return (jarNotes[a].ts || 0) - (jarNotes[b].ts || 0); }).slice(-168);
     const calm = jarReduced();
-    g.innerHTML = ids.map(function (id, i) {
+    const items = ids.map(function (id, i) {
       const h = jarHash(id);
-      const row = Math.floor(i / 6), col = i % 6;
-      const x = 75 + col * 30 + (row % 2 ? 15 : 0) + (h % 11) - 5;
-      const y = 322 - row * 11 + ((h >>> 4) % 7) - 3;
-      const r = ((h >>> 8) % 70) - 35;
-      const anim = !calm && (id === newId || intro);
-      const delay = intro ? Math.min(i * 22, 1400) : 0;
-      return '<g' + (anim ? ' class="jar-drop-in" style="--d:' + (70 - y) + 'px;--r:' + (r * 3) + 'deg;animation-delay:' + delay + 'ms"' : '') + '>' +
-        '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><rect x="-15" y="-9" width="30" height="18" rx="3" fill="' + jarSafeCol(jarNotes[id].colour) + '" stroke="rgba(0,0,0,0.13)" stroke-width="0.8"/>' +
-        '<line x1="-15" y1="0" x2="15" y2="0" stroke="rgba(0,0,0,0.1)" stroke-width="0.8"/></g></g>';
+      const row = Math.floor(i / 7), col = i % 7;
+      const d = ((h >>> 3) % 100) / 100;
+      return {
+        id: id, i: i, d: d, key: row * 2 + d,
+        s: 0.8 + d * 0.32,
+        x: 80 + col * 23.5 + (row % 2 ? 11 : 0) + (h % 9) - 4,
+        y: 318 - row * 9 - (1 - d) * 6 + ((h >>> 5) % 5) - 2,
+        r: ((h >>> 9) % 80) - 40
+      };
+    }).sort(function (a, b) { return a.key - b.key; });
+    g.innerHTML = items.map(function (it) {
+      const n = jarNotes[it.id];
+      const pat = jarSafePat(n.pattern);
+      const anim = !calm && (it.id === newId || intro);
+      const delay = intro ? Math.min(it.i * 20, 1500) : 0;
+      return '<g' + (anim ? ' class="jar-drop-in" style="--d:' + Math.round(70 - it.y) + 'px;--r:' + (it.r * 3) + 'deg;animation-delay:' + delay + 'ms"' : '') + '>' +
+        '<g transform="translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ') rotate(' + it.r + ') scale(' + it.s.toFixed(2) + ')">' +
+        '<rect x="-11" y="-11" width="22" height="22" rx="1.5" fill="' + jarSafeCol(n.colour) + '" stroke="rgba(0,0,0,0.12)" stroke-width="0.6"/>' +
+        (pat !== 'plain' ? '<rect x="-11" y="-11" width="22" height="22" rx="1.5" fill="url(#jp-' + pat + ')"/>' : '') +
+        '<rect x="-11" y="-11" width="22" height="5" fill="rgba(0,0,0,0.08)"/>' +
+        '<path d="M11,4 L11,11 L4,11 Z" fill="rgba(0,0,0,0.1)"/>' +
+        '<rect x="-11" y="-11" width="22" height="22" fill="#0f172a" opacity="' + ((1 - it.d) * 0.16).toFixed(2) + '"/>' +
+        '</g></g>';
     }).join('');
   }
 
@@ -8739,8 +8837,8 @@ notes,
       const n = jarNotes[id];
       const h = jarHash(id);
       const rot = (((h % 50) - 25) / 10).toFixed(1);
-      return '<div class="jar-note-card" style="background:' + jarSafeCol(n.colour) + ';--rot:' + rot + 'deg;--dl:' + Math.min(i * 45, 700) + 'ms' + (calm ? ';animation:none' : '') + '">' +
-        jarEsc(n.text).replace(/\n/g, '<br>') +
+      return '<div class="jar-note-card jar-sticky" style="background:' + jarBg(n.colour, n.pattern) + ';--rot:' + rot + 'deg;--dl:' + Math.min(i * 45, 700) + 'ms' + (calm ? ';animation:none' : '') + '">' +
+        '<div style="position:relative">' + jarEsc(n.text).replace(/\n/g, '<br>') + '</div>' +
         '<div class="jar-note-meta"><span><b>' + (n.name ? jarEsc(n.name) : 'Anonymous') + '</b>' + (n.inst === 'mbs' ? '<span class="jar-inst">MBS</span>' : n.inst === 'unsw' ? '<span class="jar-inst">UNSW</span>' : '') +
         '<br>' + jarDate(n.ts, false) + '</span>' +
         (mine.indexOf(id) >= 0 ? '<button type="button" class="jar-note-del" data-jdel="' + jarEsc(id) + '">Take it out</button>' : '') + '</div></div>';
@@ -8755,10 +8853,12 @@ notes,
 
   async function jarLoad(intro) {
     if (!intro && (document.hidden || !document.getElementById('tab-jar').classList.contains('active'))) return;
+    if (jarBusy) return;
     try {
       const r = await fetch(jarUrl());
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const d = (await r.json()) || {};
+      if (jarBusy) return;
       const changed = JSON.stringify(d) !== JSON.stringify(jarNotes);
       const first = !jarLoaded;
       jarNotes = d;
@@ -8772,15 +8872,14 @@ notes,
   function jarMouth() {
     const r = document.getElementById('jar-svg').getBoundingClientRect();
     const k = r.width / 300;
-    return { x: r.left + 150 * k, y: r.top + 70 * k, k: k };
+    return { x: r.left + 150 * k, y: r.top + 78 * k, k: k };
   }
 
   function jarLid(open) {
     const lid = document.getElementById('jar-lid');
     if (lid.getAnimations) lid.getAnimations().forEach(function (a) { a.cancel(); });
-    if (open) return lid.animate([{ transform: 'none' }, { transform: 'translate(4px,-8px) rotate(-32deg)' }], { duration: 320, fill: 'forwards', easing: 'ease-out' });
-    const a = lid.animate([{ transform: 'translate(4px,-8px) rotate(-32deg)' }, { transform: 'translateY(4px)', offset: 0.75 }, { transform: 'none' }], { duration: 400, easing: 'ease-in' });
-    return a;
+    if (open) return lid.animate([{ transform: 'none' }, { transform: 'translate(4px,-10px) rotate(-30deg)' }], { duration: 320, fill: 'forwards', easing: 'ease-out' });
+    return lid.animate([{ transform: 'translate(4px,-10px) rotate(-30deg)' }, { transform: 'translateY(3px)', offset: 0.75 }, { transform: 'none' }], { duration: 420, easing: 'ease-in' });
   }
 
   function jarBurst(x, y, n) {
@@ -8804,35 +8903,64 @@ notes,
     }
   }
 
-  function jarFlyIn(id, note) {
+  function jarLanded(id, m, done) {
+    jarPile(id, false);
+    jarCount(true);
+    jarWall(false);
+    jarNewPaper(true);
+    if (!m) { done(); return; }
+    setTimeout(function () {
+      jarLid(false);
+      document.getElementById('jar-body').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(2.5deg)' }, { transform: 'rotate(-1.5deg)' }, { transform: 'rotate(0deg)' }], { duration: 700, delay: 200 });
+      jarBurst(m.x, m.y - 20 * m.k, 14);
+      done();
+    }, 560);
+  }
+
+  function jarFoldFly(id, note, typed) {
     return new Promise(function (done) {
-      if (jarReduced() || !document.getElementById('tab-jar').classList.contains('active')) { jarRefresh(id, true); done(); return; }
-      const btn = document.getElementById('jar-drop').getBoundingClientRect();
-      const m = jarMouth();
-      const fly = document.createElement('div');
-      fly.className = 'jar-fly';
-      fly.style.backgroundColor = jarSafeCol(note.colour);
-      const sx = btn.left + btn.width / 2 - 23, sy = btn.top - 8;
-      fly.style.left = sx + 'px';
-      fly.style.top = sy + 'px';
-      document.body.appendChild(fly);
-      const dx = m.x - 23 - sx, dy = m.y - 15 - sy;
-      setTimeout(function () { jarLid(true); }, 450);
-      fly.animate([
-        { transform: 'translate(0,0) rotate(0deg) scale(1)' },
-        { transform: 'translate(' + dx * 0.5 + 'px,' + (Math.min(dy, 0) - 130) + 'px) rotate(200deg) scale(1.15)', offset: 0.5 },
-        { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(380deg) scale(0.55)' }
-      ], { duration: 950, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }).onfinish = function () {
-        fly.remove();
-        jarPile(id, false);
-        jarCount(true);
-        jarWall(false);
-        setTimeout(function () {
-          jarLid(false);
-          document.getElementById('jar-body').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(2.5deg)' }, { transform: 'rotate(-1.5deg)' }, { transform: 'rotate(0deg)' }], { duration: 700, delay: 200 });
-          jarBurst(m.x, m.y - 20 * m.k, 14);
-          done();
-        }, 560);
+      const pad = document.getElementById('jar-pad');
+      if (jarReduced() || !document.getElementById('tab-jar').classList.contains('active')) { jarLanded(id, null, done); return; }
+      const r = pad.getBoundingClientRect();
+      const W = Math.round(r.width), H = Math.round(r.height);
+      const h2 = Math.round(H / 2), w2 = Math.round(W / 2);
+      const bg = jarBg(note.colour, note.pattern);
+      const txt = jarEsc(typed);
+      const face = function (dy) { return '<div class="jar-fface" style="left:0;top:' + (-dy) + 'px;width:' + W + 'px;height:' + H + 'px;background:' + bg + '"><div class="jar-ftext">' + txt + '</div></div>'; };
+      const plain = '<div style="position:absolute;inset:0;background:' + bg + '"></div>';
+      const ease = 'cubic-bezier(.55,.05,.35,1)';
+      const wrap = document.createElement('div');
+      wrap.className = 'jar-fold';
+      wrap.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + W + 'px;height:' + H + 'px;';
+      wrap.innerHTML =
+        '<div class="jar-fhalf" style="left:0;top:0;width:' + W + 'px;height:' + h2 + 'px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,0.12)">' + face(0) + '</div>' +
+        '<div class="jar-fhalf" id="jar-f1" style="left:0;top:' + h2 + 'px;width:' + W + 'px;height:' + (H - h2) + 'px;transform-origin:50% 0">' +
+          '<div class="jar-fside">' + face(h2) + '</div><div class="jar-fside back">' + plain + '</div></div>';
+      document.body.appendChild(wrap);
+      pad.style.visibility = 'hidden';
+      document.getElementById('jar-f1').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }], { duration: 520, easing: ease, fill: 'forwards' }).onfinish = function () {
+        wrap.style.height = h2 + 'px';
+        wrap.innerHTML =
+          '<div class="jar-fhalf" style="left:0;top:0;width:' + w2 + 'px;height:' + h2 + 'px;overflow:hidden;filter:brightness(0.9)">' + plain + '</div>' +
+          '<div class="jar-fhalf" id="jar-f2" style="left:' + w2 + 'px;top:0;width:' + (W - w2) + 'px;height:' + h2 + 'px;transform-origin:0 50%">' +
+            '<div class="jar-fside" style="filter:brightness(0.9)">' + plain + '</div><div class="jar-fside backy">' + plain + '</div></div>';
+        document.getElementById('jar-f2').animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], { duration: 460, easing: ease, fill: 'forwards' }).onfinish = function () {
+          wrap.style.width = w2 + 'px';
+          wrap.innerHTML = '<div class="jar-fblock" style="background:' + bg + '"></div>';
+          const m = jarMouth();
+          const dx = m.x - (r.left + w2 / 2), dy = m.y - (r.top + h2 / 2);
+          const sc = 30 / w2;
+          setTimeout(function () { jarLid(true); }, 420);
+          wrap.animate([
+            { transform: 'translate(0,0) rotate(0deg) scale(1)' },
+            { transform: 'translate(0,-18px) rotate(-6deg) scale(1.04)', offset: 0.12 },
+            { transform: 'translate(' + dx * 0.5 + 'px,' + (Math.min(dy, 0) - 130) + 'px) rotate(170deg) scale(' + Math.max(sc * 2, 0.3).toFixed(3) + ')', offset: 0.55 },
+            { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(330deg) scale(' + sc.toFixed(3) + ')' }
+          ], { duration: 1000, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }).onfinish = function () {
+            wrap.remove();
+            jarLanded(id, m, done);
+          };
+        };
       };
     });
   }
@@ -8841,14 +8969,15 @@ notes,
     if (jarBusy) return;
     const msg = document.getElementById('jar-msg');
     msg.className = 'jar-msg';
-    const raw = document.getElementById('jar-text').value.trim();
+    const typed = document.getElementById('jar-text').value;
+    const raw = typed.trim();
     if (!raw) { msg.textContent = 'Write your good thing first.'; return; }
     const anon = document.getElementById('jar-anon').checked;
     const name = anon ? '' : (document.getElementById('jar-name').value || '').trim().slice(0, 30);
     if (!anon && !name) { msg.textContent = 'Add your first name, or tick Stay anonymous.'; return; }
     const c = jarClean(raw);
     if (!c.text) { msg.textContent = 'Nothing was left after the privacy check. Try writing it another way.'; return; }
-    const note = { text: c.text.slice(0, 300), name: name, colour: jarSafeCol(jarCol), ts: Date.now(), inst: caInst() };
+    const note = { text: c.text.slice(0, 300), name: name, colour: jarSafeCol(jarCol), pattern: jarSafePat(jarPat), ts: Date.now(), inst: caInst() };
     const btn = document.getElementById('jar-drop');
     jarBusy = true;
     btn.disabled = true;
@@ -8869,10 +8998,11 @@ notes,
     mine.push(id);
     try { localStorage.setItem('jar-mine', JSON.stringify(mine)); } catch (e) {}
     jarNotes[id] = note;
+    const shown = c.cands.some(function (w) { return !jarKeep[w]; }) || c.hidden ? c.text : typed;
     document.getElementById('jar-text').value = '';
     jarKeep = {};
     jarCheck();
-    await jarFlyIn(id, note);
+    await jarFoldFly(id, note, shown);
     msg.className = 'jar-msg ok';
     msg.textContent = 'It\u2019s in the jar. Thanks for adding some good to 2027.';
     btn.disabled = false;
@@ -8884,7 +9014,7 @@ notes,
     if (!n) return;
     const modal = document.getElementById('jar-modal');
     const paper = document.getElementById('jar-paper');
-    paper.style.background = jarSafeCol(n.colour);
+    paper.style.background = jarBg(n.colour, n.pattern);
     paper.innerHTML = '<div class="jar-paper-text">' + jarEsc(n.text).replace(/\n/g, '<br>') + '</div>' +
       '<div class="jar-paper-meta">From <b>' + (n.name ? jarEsc(n.name) : 'someone on the team') + '</b>' + (n.inst === 'mbs' ? ' (MBS)' : n.inst === 'unsw' ? ' (UNSW)' : '') + '<br>' + jarDate(n.ts, true) + '</div>' +
       '<div class="jar-paper-acts"><button type="button" class="jar-btn alt" data-jm="close">Close</button>' +
@@ -8898,8 +9028,7 @@ notes,
   function jarPull() {
     const ids = jarIds();
     if (!ids.length) {
-      const c = document.getElementById('jar-count');
-      c.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+      document.getElementById('jar-count').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
       return;
     }
     let id = ids[Math.floor(Math.random() * ids.length)];
@@ -8912,8 +9041,8 @@ notes,
     document.getElementById('jar-body').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0deg)' }], { duration: 380 });
     const fly = document.createElement('div');
     fly.className = 'jar-fly';
-    fly.style.backgroundColor = jarSafeCol(jarNotes[id].colour);
-    fly.style.left = (m.x - 23) + 'px';
+    fly.style.background = jarBg(jarNotes[id].colour, jarNotes[id].pattern);
+    fly.style.left = (m.x - 20) + 'px';
     fly.style.top = (m.y + 10) + 'px';
     document.body.appendChild(fly);
     const tx = window.innerWidth / 2 - m.x, ty = window.innerHeight / 2 - m.y - 10;
@@ -8924,7 +9053,7 @@ notes,
     ], { duration: 1000, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }).onfinish = function () {
       fly.remove();
       jarShow(id);
-      jarBurst(window.innerWidth / 2, window.innerHeight / 2 - 120, 12);
+      jarBurst(window.innerWidth / 2, window.innerHeight / 2 - 140, 12);
       jarLid(false);
     };
   }
@@ -8933,26 +9062,22 @@ notes,
     if (!jarInit._done) {
       jarInit._done = true;
       document.body.appendChild(document.getElementById('jar-modal'));
-      try { jarCol = localStorage.getItem('jar-col') || ''; } catch (e) {}
-      if (JAR_COLS.indexOf(jarCol) < 0) jarCol = JAR_COLS[Math.floor(Math.random() * JAR_COLS.length)];
-      const cols = document.getElementById('jar-cols');
-      const paint = function () {
-        cols.innerHTML = JAR_COLS.map(function (c) { return '<button type="button" aria-label="Paper colour" data-jc="' + c + '" class="' + (c === jarCol ? 'on' : '') + '" style="background:' + c + '"></button>'; }).join('');
-        document.getElementById('jar-text').style.background = jarCol + '55';
-      };
-      paint();
-      cols.addEventListener('click', function (e) {
-        const b = e.target.closest('[data-jc]');
-        if (!b) return;
-        jarCol = b.dataset.jc;
-        try { localStorage.setItem('jar-col', jarCol); } catch (er) {}
-        paint();
+      jarNewPaper(false);
+      document.getElementById('jar-shuffle').addEventListener('click', function () { jarNewPaper(true); });
+      const stage = document.getElementById('jar-stage');
+      const j3 = document.getElementById('jar-3d');
+      stage.addEventListener('mousemove', function (e) {
+        if (jarReduced()) return;
+        const r = j3.getBoundingClientRect();
+        j3.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 22).toFixed(1) + 'deg');
+        j3.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - 0.5) * 12).toFixed(1) + 'deg');
       });
+      stage.addEventListener('mouseleave', function () { j3.style.setProperty('--ry', '0deg'); j3.style.setProperty('--rx', '0deg'); });
       const nm = document.getElementById('jar-name');
       const an = document.getElementById('jar-anon');
       try { nm.value = localStorage.getItem('jar-name') || ''; an.checked = localStorage.getItem('jar-anon') === '1'; } catch (e) {}
       nm.disabled = an.checked;
-      nm.addEventListener('input', function () { try { localStorage.setItem('jar-name', nm.value.trim()); } catch (e) {} jarOk = null; jarCheck(); });
+      nm.addEventListener('input', function () { try { localStorage.setItem('jar-name', nm.value.trim()); } catch (e) {} jarCheck(); });
       an.addEventListener('change', function () { nm.disabled = an.checked; try { localStorage.setItem('jar-anon', an.checked ? '1' : '0'); } catch (e) {} });
       document.getElementById('jar-text').addEventListener('input', function () { clearTimeout(jarCheckTimer); jarCheckTimer = setTimeout(jarCheck, 250); document.getElementById('jar-msg').textContent = ''; });
       document.getElementById('jar-check').addEventListener('click', function (e) {
@@ -15818,7 +15943,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-31-03";
+  const HUB_BUILD = "2026-12-31-04";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
