@@ -2977,7 +2977,7 @@
             <div class="wform-field">
               <label class="wform-label">Your name <span class="wform-req">*</span></label>
               <select class="wform-input" name="author" required>
-                <option value="" disabled selected>— Select your name —</option>
+                <option value="" disabled selected>Select your name</option>
                 <option>Amelia Mosley</option>
                 <option>Daljeet Sahota</option>
                 <option>Greg Banks</option>
@@ -3010,19 +3010,19 @@
         <div class="planner-control-group">
           <label class="planner-label">Program</label>
           <select id="planner-program" class="planner-select">
-            <option value="">— Select program —</option>
+            <option value="">Select program</option>
           </select>
         </div>
         <div class="planner-control-group" id="planner-qual-group" style="display:none;">
           <label class="planner-label">Qualification Level</label>
           <select id="planner-qual" class="planner-select">
-            <option value="">— Select level —</option>
+            <option value="">Select level</option>
           </select>
         </div>
         <div class="planner-control-group">
           <label class="planner-label">Starting study period</label>
           <select id="planner-sp" class="planner-select">
-            <option value="">— Select program first —</option>
+            <option value="">Select program first</option>
           </select>
         </div>
         <div class="planner-control-group">
@@ -3187,7 +3187,7 @@
     <div class="droprate-header">
       <h2>Historical Drop Rate</h2>
       <select id="dr-sp-select" class="droprate-sp-select">
-        <option value="">— Select Study Period —</option>
+        <option value="">Select Study Period</option>
       </select>
       <input id="dr-search" spellcheck="false" class="dr-search" type="text" placeholder="Search units…">
       <span class="droprate-save-note">Notes are shared with the team when you press Save</span>
@@ -4123,18 +4123,18 @@ Kind regards,</div>
 
       <div class="triage-field">
         <label>Program</label>
-        <select id="tr-program"><option value="">— Select Program —</option></select>
+        <select id="tr-program"><option value="">Select Program</option></select>
       </div>
 
       <div class="triage-field" id="tr-level-field" style="display:none;">
         <label>Qualification Level</label>
-        <select id="tr-level"><option value="">— Select Level —</option></select>
+        <select id="tr-level"><option value="">Select Level</option></select>
         <div class="tr-rule-box" id="tr-rule-box" style="display:none;"></div>
       </div>
 
       <div class="triage-field" id="tr-sp-field" style="display:none;">
         <label>Enrolling HEX <span class="triage-hint">pick the HEX to see the best unit running in it</span></label>
-        <select id="tr-sp"><option value="">— All study periods —</option></select>
+        <select id="tr-sp"><option value="">All study periods</option></select>
       </div>
 
       <div class="triage-field">
@@ -4152,7 +4152,7 @@ Kind regards,</div>
       <div class="triage-field">
         <label>Industry</label>
         <select id="tr-industry">
-          <option value="">— Select Industry —</option>
+          <option value="">Select Industry</option>
           <option>Finance &amp; Banking</option>
           <option>Technology &amp; IT</option>
           <option>Healthcare &amp; Medical</option>
@@ -7985,6 +7985,7 @@ notes,
     const notes = document.getElementById('rp-notes').value;
     const box = document.getElementById('rp-name');
     const full = rpFindName(raw);
+    if (rpRes && !rpRes.error && rpRes.custom == null && rpRes.raw !== raw && box.value.trim()) rpRes.custom = rpNamed(rpRes.body);
     if (rpNameAuto) box.value = full ? full.split(' ')[0] : '';
     const first = box.value.trim();
     const toks = [];
@@ -8089,6 +8090,7 @@ notes,
       const libLines = live.map(function (id) { return id + ' | ' + lib[id].question + ' | ' + eaPlain(lib[id].body).replace(/\s*\n\s*/g, ' / ').slice(0, 1200); });
       const r = await aaAsk(rpPrompt(b, libLines), 0.35, true);
       if (isMbs() !== wasMbs) throw new Error(AA_SWITCHED);
+      if (document.getElementById('rp-in').value !== b.raw) throw new Error('The email changed while the reply was being written. Press Write a reply again.');
       const body = String((r && r.reply) || '').replace(/[ \t]*\u2014[ \t]*/g, ', ').trim();
       if (!body) throw new Error('Nothing came back. Try again.');
       let flags = (Array.isArray(r.flags) ? r.flags : []).filter(function (f) { return f && f.text; })
@@ -8099,7 +8101,7 @@ notes,
       if (/\[(?:personal details|[a-zA-Z ]{1,20}) removed/i.test(body)) flags.unshift({ level: 'error', text: 'The reply repeats a hidden-detail marker. Find the line in square brackets and rewrite it before sending.' });
       if (b.stats.risk && !flags.some(function (f) { return f.level === 'error'; })) flags.unshift({ level: 'error', text: 'This email may mention self-harm or not feeling safe. Call the student today and speak to your Team Leader straight away.' });
       const set = r.match && lib[r.match] && live.indexOf(r.match) >= 0 ? { question: lib[r.match].question, body: lib[r.match].body, count: lib[r.match].count || 0 } : null;
-      rpRes = { body: body, flags: flags, asks: (Array.isArray(r.asks) ? r.asks : []).map(String).filter(Boolean).slice(0, 6), set: set, risk: b.stats.risk, custom: null };
+      rpRes = { raw: b.raw, body: body, flags: flags, asks: (Array.isArray(r.asks) ? r.asks : []).map(String).filter(Boolean).slice(0, 6), set: set, risk: b.stats.risk, custom: null };
       rpEditing = false;
       if (!b.stats.risk) caLearn(b.sent + (b.notesSent ? '\n\nAdviser notes: ' + b.notesSent : ''), { subject: '', body: body }, true);
     } catch (e) {
@@ -8646,7 +8648,7 @@ notes,
     'thank thanks shout shoutout love loved such best first last another one two three all every each some many most few not no yes oh wow omg lol haha happy proud grateful feeling felt went came did do does can could would should will ' +
     'also plus even still now after before during since because when while had having one another small little quick really very super so much more less had got received student\u2019s students\u2019 well good bad hard tough ' +
     'congrats congratulations welcome hello hi dear cheers team\u2019s friday\u2019s monday\u2019s week\u2019s years\u2019 pass passed fail graduation graduated enrolled enrolment census results result grade grades distinction credit hd').split(/\s+/);
-  const JAR_AFTER = /^(?:['\u2019]s\b|\s+(?:and\s+\p{Lu}|passed|has|had|was|is|got|finally|just|called|emailed|said|told|sent|enrolled|re-enrolled|graduated|submitted|came|made|thanked|reached|replied|rang|messaged|from|who|left|wrote|completed|finished|smashed|aced|nailed|received|booked|started|returned|decided|chose|agreed|loved|shared|asked|managed|achieved|topped|rocked|did|is|will|can|says|texted)\b)/u;
+  const JAR_AFTER = /^(?:['\u2019]s\b|\s+(?:and\s+(?:\p{Lu}|her\b|his\b|their\b)|thanks|passed|has|had|was|is|got|finally|just|called|emailed|said|told|sent|enrolled|re-enrolled|graduated|submitted|came|made|thanked|reached|replied|rang|messaged|from|who|left|wrote|completed|finished|smashed|aced|nailed|received|booked|started|returned|decided|chose|agreed|loved|shared|asked|managed|achieved|topped|rocked|did|is|will|can|says|texted)\b)/u;
   let jarNotes = {};
   let jarLoaded = false;
   let jarCol = JAR_COLS[0];
@@ -8724,18 +8726,19 @@ notes,
 
   function jarClean(raw) {
     const st = { name:0, email:0, phone:0, id:0, bank:0, address:0, dob:0, link:0, personal:0, risk:false };
-    let s = rpScrub(raw, [], st, true).replace(/\[(?:Adviser Name|Name removed)\]/g, '\u0001a student\u0002');
+    let s = rpScrub(String(raw).normalize('NFC'), [], st, true).replace(/\[(?:Adviser Name|Name removed)\]/g, '\u0001a student\u0002');
     s = s.replace(/\[([^\]\n]{1,30} removed)\]/g, '\u0001[$1]\u0002');
     const ok = jarOkSet();
     const me = (document.getElementById('jar-name').value || '').trim().toLowerCase();
     const cands = [];
-    s = s.replace(/\p{Lu}[\p{Ll}\-]+(?:['\u2019]s)?/gu, function (m, off, str) {
+    s = s.replace(/(?<!\p{L})\p{Lu}(?:['\u2019]\p{Lu})?[\p{Ll}\-]+(?:\p{Lu}[\p{Ll}\-]+)*(?:['\u2019]s)?/gu, function (m, off, str) {
       const w = m.replace(/['\u2019]s$/, '');
       const lw = w.toLowerCase();
       if (ok.has(lw) || lw === me || w.length < 2) return m;
       const before = str.slice(0, off);
       const start = !before.trim() || /[.!?:\n\u0002]\s*$/.test(before) || /^\s*$/.test(before.split('\n').pop());
-      if (start && !JAR_AFTER.test(str.slice(off + w.length))) return m;
+      const next = str.slice(off + w.length).match(/^ +(\p{Lu}(?:['\u2019]\p{Lu})?\p{Ll}[\p{L}\-]*)/u);
+      if (start && !(next && !ok.has(next[1].toLowerCase())) && !JAR_AFTER.test(str.slice(off + w.length))) return m;
       if (cands.indexOf(w) < 0) cands.push(w);
       if (jarKeep[w]) return m;
       const rep = (start ? 'A student' : 'a student') + (m.length > w.length ? m.slice(w.length) : '');
@@ -8745,6 +8748,7 @@ notes,
       const before = str.slice(0, off);
       return (!before.trim() || /[.!?:\n]\s*$/.test(before)) ? '\u0001A student\u0002' : m;
     });
+    s = s.replace(/(\u0001[Aa] student)\u0002(?: +\u0001[Aa] student((?:['\u2019]s)?)\u0002)+/g, '$1$2\u0002');
     const hidden = (s.match(/\u0001/g) || []).length;
     return {
       text: s.replace(/[\u0001\u0002]/g, '').replace(/[ \t]{2,}/g, ' ').trim(),
@@ -8977,7 +8981,7 @@ notes,
     if (!anon && !name) { msg.textContent = 'Add your first name, or tick Stay anonymous.'; return; }
     const c = jarClean(raw);
     if (!c.text) { msg.textContent = 'Nothing was left after the privacy check. Try writing it another way.'; return; }
-    const note = { text: c.text.slice(0, 300), name: name, colour: jarSafeCol(jarCol), pattern: jarSafePat(jarPat), ts: Date.now(), inst: caInst() };
+    const note = { text: c.text.slice(0, 600), name: name, colour: jarSafeCol(jarCol), pattern: jarSafePat(jarPat), ts: Date.now(), inst: caInst() };
     const btn = document.getElementById('jar-drop');
     jarBusy = true;
     btn.disabled = true;
@@ -9091,6 +9095,7 @@ notes,
       document.getElementById('jar-svg').addEventListener('click', jarPull);
       document.getElementById('jar-readall').addEventListener('click', function () {
         jarFilter = 'all';
+        document.getElementById('jar-search').value = '';
         document.querySelectorAll('#jar-filters button').forEach(function (b) { b.classList.toggle('on', b.dataset.jf === 'all'); });
         document.getElementById('jar-all').scrollIntoView({ behavior: jarReduced() ? 'auto' : 'smooth', block: 'start' });
         jarWall(true);
@@ -11285,8 +11290,8 @@ notes,
       const prog = PLANNER_PROGRAMS[progSel.value];
       spSel.innerHTML = '';
       if (!prog || prog.sps.length === 0) {
-        spSel.innerHTML = '<option value="">— ' + (prog ? 'No current study periods' : 'Select program first') + ' —</option>';
-        document.getElementById('planner-qual').innerHTML = '<option value="">— Select level —</option>';
+        spSel.innerHTML = '<option value="">' + (prog ? 'No current study periods' : 'Select program first') + '</option>';
+        document.getElementById('planner-qual').innerHTML = '<option value="">Select level</option>';
         document.getElementById('planner-qual-group').style.display = 'none';
         planData = {}; breakSPs = {};
         renderPlanner(); renderPlanMap(); return;
@@ -11319,7 +11324,7 @@ notes,
       const qualSel = document.getElementById('planner-qual');
       const qualGrp = document.getElementById('planner-qual-group');
       const progRules = PROGRAM_RULES[progSel.value];
-      qualSel.innerHTML = '<option value="">— Select level —</option>';
+      qualSel.innerHTML = '<option value="">Select level</option>';
       if (progRules && progRules.levels) {
         progRules.levels.forEach(lv => {
           const o = document.createElement('option');
@@ -12851,7 +12856,7 @@ ${cardsHTML}
       const prog     = PLANNER_PROGRAMS[progName];
 
       // Level dropdown
-      levelSel.innerHTML = '<option value="">— Select Level —</option>';
+      levelSel.innerHTML = '<option value="">Select Level</option>';
       document.getElementById('tr-planner-empty-sps').value = '';
       ruleBox.style.display = 'none';
       if (rules) {
@@ -12871,7 +12876,7 @@ ${cardsHTML}
       }
 
       // SP dropdown — show only current and future SPs
-      spSel.innerHTML = '<option value="">— All study periods —</option>';
+      spSel.innerHTML = '<option value="">All study periods</option>';
       if (prog && prog.sps) {
         const now2 = new Date();
         const tk = `${now2.getFullYear()}-${String(now2.getMonth()+1).padStart(2,'0')}-${String(now2.getDate()).padStart(2,'0')}`;
@@ -13429,10 +13434,10 @@ ${cardsHTML}
     // Clear
     function clearTriage() {
       document.getElementById('tr-program').value = '';
-      document.getElementById('tr-level').innerHTML = '<option value="">— Select Level —</option>';
+      document.getElementById('tr-level').innerHTML = '<option value="">Select Level</option>';
       document.getElementById('tr-level-field').style.display = 'none';
       document.getElementById('tr-rule-box').style.display = 'none';
-      document.getElementById('tr-sp').innerHTML = '<option value="">— All study periods —</option>';
+      document.getElementById('tr-sp').innerHTML = '<option value="">All study periods</option>';
       document.getElementById('tr-sp-field').style.display = 'none';
       document.getElementById('tr-industry').value = '';
       document.getElementById('tr-role').value = '';
@@ -15943,7 +15948,7 @@ ${cardsHTML}
 
   // Bumped on every deploy. The page asks the live copy what its build is
   // and tells whoever has the hub open that there is a newer one.
-  const HUB_BUILD = "2026-12-31-04";
+  const HUB_BUILD = "2026-12-31-05";
 
   // Built when it is needed, with its styles inline, so nothing in the
   // page stylesheet can hide it.
